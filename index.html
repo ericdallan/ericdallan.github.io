@@ -24,22 +24,99 @@
     <div class="nav-wrapper" id="stickyNav">
       <div class="progress-bar" id="progressBar"></div>
       <div class="nav-inner">
-        <nav class="nav">
-          <a href="#demos" class="nav-pill" data-section="demos"
-            data-i18n="nav-demos"></a>
-          <a href="#sync" class="nav-pill" data-section="sync"
-            data-i18n="nav-sync"></a>
-          <a href="#wac" class="nav-pill" data-section="wac"
-            data-i18n="nav-wac"></a>
-          <a href="#licensing" class="nav-pill" data-section="licensing"
-            data-i18n="nav-licensing"></a>
-          <a href="#obfuscation" class="nav-pill" data-section="obfuscation"
-            data-i18n="nav-obfuscation"></a>
-          <a href="#desktop" class="nav-pill" data-section="desktop"
-            data-i18n="nav-desktop"></a>
-          <a href="#analyst" class="nav-pill" data-section="analyst"
+        <a href="#" class="nav-brand" aria-label="Back to top">
+          <span class="nav-brand-dot" aria-hidden="true"></span>
+          <span>ED<span class="nav-brand-accent">_</span></span>
+        </a>
+
+        <nav class="nav" id="mainNav" aria-label="Primary navigation">
+          <a href="#experience" class="nav-link" data-section="experience"
+            data-i18n="nav-experience"></a>
+
+          <!-- Sub-menu: PT Niramas Utama -->
+          <div class="nav-dropdown" data-dropdown="enterprise">
+            <button type="button" class="nav-link nav-dropdown-trigger"
+              data-section="enterprise" aria-expanded="false"
+              aria-haspopup="true">
+              <span data-i18n="nav-enterprise"></span>
+              <i data-lucide="chevron-down" class="nav-chevron"
+                style="width:13px;height:13px;"></i>
+            </button>
+            <div class="nav-submenu" role="menu">
+              <div class="nav-submenu-header"
+                data-i18n="nav-sub-ent-hdr"></div>
+              <a href="#enterprise" class="nav-submenu-item active"
+                role="menuitem" data-tab-group="enterprise"
+                data-tab-target="exp-logistics">
+                <span class="nav-submenu-num num-green">E1</span>
+                <span data-i18n="nav-e1"></span>
+              </a>
+              <a href="#enterprise" class="nav-submenu-item" role="menuitem"
+                data-tab-group="enterprise" data-tab-target="exp-timeline">
+                <span class="nav-submenu-num num-cyan">E2</span>
+                <span data-i18n="nav-e2"></span>
+              </a>
+              <a href="#enterprise" class="nav-submenu-item" role="menuitem"
+                data-tab-group="enterprise" data-tab-target="exp-sap-naming">
+                <span class="nav-submenu-num num-indigo">E3</span>
+                <span data-i18n="nav-e3"></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Sub-menu: Products & Case Studies -->
+          <div class="nav-dropdown" data-dropdown="cases">
+            <button type="button" class="nav-link nav-dropdown-trigger"
+              data-section="demos" aria-expanded="false" aria-haspopup="true">
+              <span data-i18n="nav-products"></span>
+              <i data-lucide="chevron-down" class="nav-chevron"
+                style="width:13px;height:13px;"></i>
+            </button>
+            <div class="nav-submenu nav-submenu--wide" role="menu">
+              <div class="nav-submenu-header"
+                data-i18n="nav-sub-demo-hdr"></div>
+              <a href="#demos" class="nav-submenu-item" role="menuitem"
+                data-scroll-target="demos">
+                <span class="nav-submenu-num num-orange">00</span>
+                <span data-i18n="nav-demos"></span>
+              </a>
+              <div class="nav-submenu-divider"></div>
+              <div class="nav-submenu-header"
+                data-i18n="nav-sub-cases-hdr"></div>
+              <a href="#cases" class="nav-submenu-item active" role="menuitem"
+                data-tab-group="integrasindo" data-tab-target="sync">
+                <span class="nav-submenu-num num-green">01</span>
+                <span data-i18n="nav-sync"></span>
+              </a>
+              <a href="#cases" class="nav-submenu-item" role="menuitem"
+                data-tab-group="integrasindo" data-tab-target="wac">
+                <span class="nav-submenu-num num-indigo">02</span>
+                <span data-i18n="nav-wac"></span>
+              </a>
+              <a href="#cases" class="nav-submenu-item" role="menuitem"
+                data-tab-group="integrasindo" data-tab-target="licensing">
+                <span class="nav-submenu-num num-pink">03</span>
+                <span data-i18n="nav-licensing"></span>
+              </a>
+              <a href="#cases" class="nav-submenu-item" role="menuitem"
+                data-tab-group="integrasindo" data-tab-target="obfuscation">
+                <span class="nav-submenu-num num-cyan">04</span>
+                <span data-i18n="nav-obfuscation"></span>
+              </a>
+              <a href="#cases" class="nav-submenu-item" role="menuitem"
+                data-tab-group="integrasindo" data-tab-target="desktop">
+                <span class="nav-submenu-num num-yellow">05</span>
+                <span data-i18n="nav-desktop"></span>
+              </a>
+            </div>
+          </div>
+
+          <a href="#analyst" class="nav-link" data-section="analyst"
             data-i18n="nav-analyst"></a>
+          <a href="#connect" class="nav-link" data-section="connect"
+            data-i18n="nav-connect"></a>
         </nav>
+
         <div class="nav-controls">
           <button class="theme-toggle" id="langBtn" title="Switch language">
             <span class="t-opt" id="optEN">EN</span>
@@ -48,6 +125,13 @@
           <button class="theme-toggle" id="themeBtn" title="Switch theme">
             <span class="t-opt" id="optDark">🌙</span>
             <span class="t-opt" id="optLight">☀️</span>
+          </button>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button"
+            aria-label="Toggle navigation menu" aria-expanded="false">
+            <i data-lucide="menu" class="icon-menu"
+              style="width:16px;height:16px;"></i>
+            <i data-lucide="x" class="icon-close"
+              style="width:16px;height:16px;"></i>
           </button>
         </div>
       </div>
@@ -60,11 +144,26 @@
         <div class="tag" data-i18n="tag"></div>
         <h1>Subagja <span>Eric</span> Dallan</h1>
         <p class="subtitle" data-i18n="subtitle"></p>
+        <div class="hero-highlights">
+          <span class="hero-pill">
+            <i data-lucide="layers" style="width:12px;height:12px;"></i>
+            <span data-i18n="hero-stat1"></span>
+          </span>
+          <span class="hero-pill">
+            <i data-lucide="code-2" style="width:12px;height:12px;"></i>
+            <span data-i18n="hero-stat2"></span>
+          </span>
+          <span class="hero-pill hero-pill--accent">
+            <i data-lucide="globe" style="width:12px;height:12px;"></i>
+            <span data-i18n="hero-stat3"></span>
+          </span>
+        </div>
         <div class="link-row">
           <a href="https://inniakundigi.co.id" target="_blank"
-            class="link-btn orange" data-i18n="link-company"
+            class="link-btn orange"
             data-tooltip="tip-company">
             <i data-lucide="globe" style="width:14px;height:14px;"></i>
+            <span data-i18n="link-company"></span>
           </a>
           <a href="https://www.linkedin.com/in/subagja-eric-dallan-5723811b9/"
             target="_blank" class="link-btn indigo" data-tooltip="tip-linkedin">
@@ -78,9 +177,10 @@
           </a>
           <a
             href="https://drive.google.com/drive/folders/1x9OoRcKJd_ROL3LBcFxqNqrdwLxVhBLb"
-            target="_blank" class="link-btn primary" data-i18n="link-gdrive"
+            target="_blank" class="link-btn primary"
             data-tooltip="tip-gdrive">
             <i data-lucide="folder-open" style="width:14px;height:14px;"></i>
+            <span data-i18n="link-gdrive"></span>
           </a>
         </div>
       </header>
@@ -94,6 +194,558 @@
       </section>
 
       <main>
+
+        <!-- ══ SECTION EXP — WORK EXPERIENCE / JOB HISTORY ══════════════════════ -->
+        <section class="demo-section history-section" id="experience">
+          <div class="section-header">
+            <span class="section-num">EXP</span>
+            <div>
+              <div class="section-label exp-section-label"
+                data-i18n="hist-label"></div>
+              <h2 class="section-title" data-i18n="hist-title"></h2>
+              <p class="section-sub" data-i18n="hist-sub"></p>
+            </div>
+          </div>
+
+          <div class="timeline">
+
+            <!-- Job 01 — PT Niramas Utama (Current) -->
+            <article class="timeline-item timeline-item--current">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3 class="timeline-card__role" data-i18n="h1-role"></h3>
+                    <div class="timeline-card__company"
+                      data-i18n="h1-company"></div>
+                  </div>
+                  <div class="timeline-card__badges">
+                    <span class="exp-badge exp-badge--live">
+                      <span class="exp-live-dot" aria-hidden="true"></span>
+                      <span data-i18n="h1-status"></span>
+                    </span>
+                    <span class="exp-badge exp-badge--type"
+                      data-i18n="h1-type"></span>
+                  </div>
+                </div>
+                <div class="timeline-card__meta">
+                  <span>
+                    <i data-lucide="calendar"
+                      style="width:12px;height:12px;flex-shrink:0;"></i>
+                    <span data-i18n="h1-period"></span>
+                  </span>
+                  <span>
+                    <i data-lucide="map-pin"
+                      style="width:12px;height:12px;flex-shrink:0;"></i>
+                    <span data-i18n="h1-location"></span>
+                  </span>
+                </div>
+                <ul class="timeline-card__list">
+                  <li data-i18n="h1-b1"></li>
+                  <li data-i18n="h1-b2"></li>
+                  <li data-i18n="h1-b3"></li>
+                </ul>
+                <div class="timeline-card__footer">
+                  <div class="timeline-card__skills">
+                    <span class="timeline-skill">PHP</span>
+                    <span class="timeline-skill">Laravel</span>
+                    <span class="timeline-skill">MySQL</span>
+                    <span class="timeline-skill">JavaScript</span>
+                    <span class="timeline-skill">Tailwind CSS</span>
+                    <span class="timeline-skill">Leaflet.js</span>
+                    <span class="timeline-skill">ERP / SAP</span>
+                    <span class="timeline-skill">CI/CD</span>
+                    <span class="timeline-skill">Postman API</span>
+                  </div>
+                  <a href="#enterprise" class="timeline-card__link"
+                    data-i18n="h1-link"></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Job 02 — PT. Integrasindo Multi Kreasi -->
+            <article class="timeline-item timeline-item--prev">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3 class="timeline-card__role" data-i18n="h2-role"></h3>
+                    <div class="timeline-card__company"
+                      data-i18n="h2-company"></div>
+                  </div>
+                  <div class="timeline-card__badges">
+                    <span class="exp-badge exp-badge--type"
+                      data-i18n="h2-type"></span>
+                  </div>
+                </div>
+                <div class="timeline-card__meta">
+                  <span>
+                    <i data-lucide="calendar"
+                      style="width:12px;height:12px;flex-shrink:0;"></i>
+                    <span data-i18n="h2-period"></span>
+                  </span>
+                  <span>
+                    <i data-lucide="map-pin"
+                      style="width:12px;height:12px;flex-shrink:0;"></i>
+                    <span data-i18n="h2-location"></span>
+                  </span>
+                </div>
+                <ul class="timeline-card__list">
+                  <li data-i18n="h2-b1"></li>
+                  <li data-i18n="h2-b2"></li>
+                  <li data-i18n="h2-b3"></li>
+                </ul>
+                <div class="timeline-card__footer">
+                  <div class="timeline-card__skills">
+                    <span class="timeline-skill">PHP / Laravel</span>
+                    <span class="timeline-skill">MySQL</span>
+                    <span class="timeline-skill">Accounting Software</span>
+                    <span class="timeline-skill">Journal Entries</span>
+                    <span class="timeline-skill">PHPExeDesktop</span>
+                    <span class="timeline-skill">InnoSetup</span>
+                    <span class="timeline-skill">CI/CD</span>
+                    <span class="timeline-skill">SDLC</span>
+                  </div>
+                  <div class="timeline-card__links">
+                    <a href="#demos" class="timeline-card__link timeline-card__link--indigo"
+                      data-i18n="h2-link-cases"></a>
+                    <a href="https://inniakundigi.co.id" target="_blank"
+                      class="timeline-card__link timeline-card__link--orange"
+                      data-i18n="h2-link-site" data-tooltip="tip-h2-site"></a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Job 03 — PT Jasamarga Related Business -->
+            <article class="timeline-item timeline-item--intern">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-card__top">
+                  <div>
+                    <h3 class="timeline-card__role" data-i18n="h3-role"></h3>
+                    <div class="timeline-card__company"
+                      data-i18n="h3-company"></div>
+                  </div>
+                  <div class="timeline-card__badges">
+                    <span class="exp-badge exp-badge--type"
+                      data-i18n="h3-type"></span>
+                  </div>
+                </div>
+                <div class="timeline-card__meta">
+                  <span>
+                    <i data-lucide="calendar"
+                      style="width:12px;height:12px;flex-shrink:0;"></i>
+                    <span data-i18n="h3-period"></span>
+                  </span>
+                  <span>
+                    <i data-lucide="map-pin"
+                      style="width:12px;height:12px;flex-shrink:0;"></i>
+                    <span data-i18n="h3-location"></span>
+                  </span>
+                </div>
+                <ul class="timeline-card__list">
+                  <li data-i18n="h3-b1"></li>
+                  <li data-i18n="h3-b2"></li>
+                  <li data-i18n="h3-b3"></li>
+                </ul>
+                <div class="timeline-card__footer">
+                  <div class="timeline-card__skills">
+                    <span class="timeline-skill">PHP / Laravel</span>
+                    <span class="timeline-skill">Bootstrap</span>
+                    <span class="timeline-skill">HTML</span>
+                    <span class="timeline-skill">UML</span>
+                    <span class="timeline-skill">ERD</span>
+                    <span class="timeline-skill">Figma</span>
+                    <span class="timeline-skill">GitHub</span>
+                    <span class="timeline-skill">Software Documentation</span>
+                  </div>
+                  <a href="#analyst"
+                    class="timeline-card__link timeline-card__link--purple"
+                    data-i18n="h3-link"></a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- ══ SECTION NOW — PT NIRAMAS UTAMA CASE STUDIES ══════════════════════ -->
+        <section class="demo-section exp-section" id="enterprise">
+          <div class="section-header">
+            <span class="section-num">NOW</span>
+            <div>
+              <div class="section-label exp-section-label"
+                data-i18n="exp-label"></div>
+              <h2 class="section-title" data-i18n="exp-title"></h2>
+              <p class="section-sub" data-i18n="exp-sub"></p>
+            </div>
+          </div>
+
+          <div class="case-tabs-bar" data-tab-bar="enterprise">
+            <div class="case-tabs" role="tablist"
+              aria-label="Enterprise Projects">
+              <button type="button" class="case-tab active" role="tab"
+                aria-selected="true" data-tab-group="enterprise"
+                data-tab-target="exp-logistics">
+                <span class="case-tab-num num-green">E1</span>
+                <span data-i18n="tab-e1"></span>
+              </button>
+              <button type="button" class="case-tab" role="tab"
+                aria-selected="false" data-tab-group="enterprise"
+                data-tab-target="exp-timeline">
+                <span class="case-tab-num num-cyan">E2</span>
+                <span data-i18n="tab-e2"></span>
+              </button>
+              <button type="button" class="case-tab" role="tab"
+                aria-selected="false" data-tab-group="enterprise"
+                data-tab-target="exp-sap-naming">
+                <span class="case-tab-num num-indigo">E3</span>
+                <span data-i18n="tab-e3"></span>
+              </button>
+            </div>
+            <button type="button" class="case-view-toggle"
+              data-toggle-group="enterprise" aria-pressed="false">
+              <span data-i18n="lbl-show-all"></span>
+            </button>
+          </div>
+
+          <div class="exp-cases case-panels" data-tab-group="enterprise">
+
+            <!-- ── ENTERPRISE CASE E1 — LOGISTICS ANOMALY & CAR PORTAL ──────── -->
+            <article class="case c1 exp-case active" id="exp-logistics"
+              data-tab-panel="exp-logistics">
+              <div class="case-header">
+                <span class="case-number">E1</span>
+                <div class="case-title-wrap">
+                  <div class="case-label" data-i18n="e1-label"></div>
+                  <h3 class="case-title" data-i18n="e1-title"></h3>
+                  <div class="case-meta-pills">
+                    <span class="case-meta-pill case-meta-pill--lock">
+                      <i data-lucide="lock" style="width:11px;height:11px;"></i>
+                      <span data-i18n="lbl-internal-app"></span>
+                    </span>
+                    <span class="case-meta-pill case-meta-pill--collab">
+                      <i data-lucide="users"
+                        style="width:11px;height:11px;"></i>
+                      <span data-i18n="e1-scope"></span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="case-body">
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-problem"></div>
+                  <p data-i18n="e1-problem"></p>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-built"></div>
+                  <p data-i18n="e1-built"></p>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-flow"></div>
+                  <div class="flow">
+                    <div class="flow-row">
+                      <div class="flow-node" data-i18n="e1-flow1"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e1-flow2"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e1-flow3"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e1-flow4"></div>
+                    </div>
+                  </div>
+                  <div class="flow-spacer"></div>
+                  <div class="flow">
+                    <div class="flow-row">
+                      <div class="flow-node" data-i18n="e1-flow5"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e1-flow6"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e1-flow7"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e1-flow8"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="e1-lbl-caps"></div>
+                  <div class="stack">
+                    <span class="badge" data-i18n="e1-cap1"></span>
+                    <span class="badge" data-i18n="e1-cap2"></span>
+                    <span class="badge" data-i18n="e1-cap3"></span>
+                    <span class="badge" data-i18n="e1-cap4"></span>
+                    <span class="badge" data-i18n="e1-cap5"></span>
+                    <span class="badge" data-i18n="e1-cap6"></span>
+                    <span class="badge" data-i18n="e1-cap7"></span>
+                    <span class="badge" data-i18n="e1-cap8"></span>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-challenge"></div>
+                  <div class="challenge-box">
+                    <p data-i18n="e1-challenge"></p>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-stack"></div>
+                  <div class="stack">
+                    <span class="badge" data-i18n="e1-badge1"></span>
+                    <span class="badge" data-i18n="e1-badge2"></span>
+                    <span class="badge" data-i18n="e1-badge3"></span>
+                    <span class="badge" data-i18n="e1-badge4"></span>
+                    <span class="badge" data-i18n="e1-badge5"></span>
+                    <span class="badge" data-i18n="e1-badge6"></span>
+                    <span class="badge" data-i18n="e1-badge7"></span>
+                    <span class="badge" data-i18n="e1-badge8"></span>
+                    <span class="badge" data-i18n="e1-badge9"></span>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-result"></div>
+                  <div class="metrics">
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me1-val1"></div>
+                      <div class="metric-label" data-i18n="me1-1"></div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me1-val2"></div>
+                      <div class="metric-label" data-i18n="me1-2"></div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me1-val3"></div>
+                      <div class="metric-label" data-i18n="me1-3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <hr class="divider exp-case-divider">
+
+            <!-- ── ENTERPRISE CASE E2 — PROJECT TIMELINE & GANTT ENGINE ─────── -->
+            <article class="case c4 exp-case" id="exp-timeline"
+              data-tab-panel="exp-timeline">
+              <div class="case-header">
+                <span class="case-number">E2</span>
+                <div class="case-title-wrap">
+                  <div class="case-label" data-i18n="e2-label"></div>
+                  <h3 class="case-title" data-i18n="e2-title"></h3>
+                  <div class="case-meta-pills">
+                    <span class="case-meta-pill case-meta-pill--lock">
+                      <i data-lucide="lock" style="width:11px;height:11px;"></i>
+                      <span data-i18n="lbl-internal-app"></span>
+                    </span>
+                    <span class="case-meta-pill case-meta-pill--scope">
+                      <i data-lucide="wrench"
+                        style="width:11px;height:11px;"></i>
+                      <span data-i18n="e2-scope"></span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="case-body">
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-problem"></div>
+                  <p data-i18n="e2-problem"></p>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-built"></div>
+                  <p data-i18n="e2-built"></p>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-flow"></div>
+                  <div class="flow">
+                    <div class="flow-row">
+                      <div class="flow-node" data-i18n="e2-flow1"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e2-flow2"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e2-flow3"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e2-flow4"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e2-flow5"></div>
+                    </div>
+                  </div>
+                  <div class="flow-spacer"></div>
+                  <div class="flow">
+                    <div class="flow-row">
+                      <div class="flow-node" data-i18n="e2-gantt1"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e2-gantt2"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e2-gantt3"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e2-gantt4"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-challenge"></div>
+                  <div class="challenge-box">
+                    <p data-i18n="e2-challenge"></p>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-stack"></div>
+                  <div class="stack">
+                    <span class="badge" data-i18n="e2-badge1"></span>
+                    <span class="badge" data-i18n="e2-badge2"></span>
+                    <span class="badge" data-i18n="e2-badge3"></span>
+                    <span class="badge" data-i18n="e2-badge4"></span>
+                    <span class="badge" data-i18n="e2-badge5"></span>
+                    <span class="badge" data-i18n="e2-badge6"></span>
+                    <span class="badge" data-i18n="e2-badge7"></span>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-result"></div>
+                  <div class="metrics">
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me2-val1"></div>
+                      <div class="metric-label" data-i18n="me2-1"></div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me2-val2"></div>
+                      <div class="metric-label" data-i18n="me2-2"></div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me2-val3"></div>
+                      <div class="metric-label" data-i18n="me2-3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <hr class="divider exp-case-divider">
+
+            <!-- ── ENTERPRISE CASE E3 — SAP MATERIAL NAMING GENERATOR ───────── -->
+            <article class="case c2 exp-case" id="exp-sap-naming"
+              data-tab-panel="exp-sap-naming">
+              <div class="case-header">
+                <span class="case-number">E3</span>
+                <div class="case-title-wrap">
+                  <div class="case-label" data-i18n="e3-label"></div>
+                  <h3 class="case-title" data-i18n="e3-title"></h3>
+                  <div class="case-meta-pills">
+                    <span class="case-meta-pill case-meta-pill--lock">
+                      <i data-lucide="lock" style="width:11px;height:11px;"></i>
+                      <span data-i18n="lbl-internal-app"></span>
+                    </span>
+                    <span class="case-meta-pill case-meta-pill--owner">
+                      <i data-lucide="code-2"
+                        style="width:11px;height:11px;"></i>
+                      <span data-i18n="e3-scope"></span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="case-body">
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-problem"></div>
+                  <p data-i18n="e3-problem"></p>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-built"></div>
+                  <p data-i18n="e3-built"></p>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-flow"></div>
+                  <div class="flow">
+                    <div class="flow-row">
+                      <div class="flow-node" data-i18n="e3-flow1"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e3-flow2"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e3-flow3"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e3-flow4"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e3-flow5"></div>
+                    </div>
+                  </div>
+                  <div class="flow-spacer"></div>
+                  <div class="flow">
+                    <div class="flow-row">
+                      <div class="flow-node" data-i18n="e3-excel1"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e3-excel2"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e3-excel3"></div>
+                      <div class="flow-arrow">→</div>
+                      <div class="flow-node" data-i18n="e3-excel4"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="e3-lbl-caps"></div>
+                  <div class="stack">
+                    <span class="badge" data-i18n="e3-cap1"></span>
+                    <span class="badge" data-i18n="e3-cap2"></span>
+                    <span class="badge" data-i18n="e3-cap3"></span>
+                    <span class="badge" data-i18n="e3-cap4"></span>
+                    <span class="badge" data-i18n="e3-cap5"></span>
+                    <span class="badge" data-i18n="e3-cap6"></span>
+                    <span class="badge" data-i18n="e3-cap7"></span>
+                    <span class="badge" data-i18n="e3-cap8"></span>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-challenge"></div>
+                  <div class="challenge-box">
+                    <p data-i18n="e3-challenge"></p>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-stack"></div>
+                  <div class="stack">
+                    <span class="badge" data-i18n="e3-badge1"></span>
+                    <span class="badge" data-i18n="e3-badge2"></span>
+                    <span class="badge" data-i18n="e3-badge3"></span>
+                    <span class="badge" data-i18n="e3-badge4"></span>
+                    <span class="badge" data-i18n="e3-badge5"></span>
+                    <span class="badge" data-i18n="e3-badge6"></span>
+                    <span class="badge" data-i18n="e3-badge7"></span>
+                    <span class="badge" data-i18n="e3-badge8"></span>
+                    <span class="badge" data-i18n="e3-badge9"></span>
+                  </div>
+                </div>
+                <div class="block">
+                  <div class="block-label" data-i18n="lbl-result"></div>
+                  <div class="metrics">
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me3-val1"></div>
+                      <div class="metric-label" data-i18n="me3-1"></div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me3-val2"></div>
+                      <div class="metric-label" data-i18n="me3-2"></div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="me3-val3"></div>
+                      <div class="metric-label" data-i18n="me3-3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="case-pager" data-pager-group="enterprise">
+            <button type="button" class="case-pager-btn" data-pager-dir="-1"
+              data-i18n="lbl-prev-case"></button>
+            <span class="case-pager-status">1 / 3</span>
+            <button type="button" class="case-pager-btn" data-pager-dir="1"
+              data-i18n="lbl-next-case"></button>
+          </div>
+        </section>
+
+        <hr class="divider">
 
         <!-- ══ SECTION 00 — LIVE DEMO ═══════════════════════════════════════════ -->
         <section class="demo-section" id="demos">
@@ -157,15 +809,70 @@
 
         <hr class="divider">
 
-        <!-- ══ CASE 01 — POS SYNC ════════════════════════════════════════════════ -->
-        <section class="case c1" id="sync">
-          <div class="case-header">
-            <span class="case-number">01</span>
-            <div class="case-title-wrap">
-              <div class="case-label" data-i18n="c1-label"></div>
-              <h2 class="case-title" data-i18n="c1-title"></h2>
+        <!-- ══ SECTION CS — COMMERCIAL PRODUCT CASE STUDIES ═════════════════════ -->
+        <section class="demo-section cases-section" id="cases">
+          <div class="section-header">
+            <span class="section-num">CS</span>
+            <div>
+              <div class="section-label cases-section-label"
+                data-i18n="cases-label"></div>
+              <h2 class="section-title" data-i18n="cases-title"></h2>
+              <p class="section-sub" data-i18n="cases-sub"></p>
             </div>
           </div>
+
+          <div class="case-tabs-bar" data-tab-bar="integrasindo">
+            <div class="case-tabs" role="tablist"
+              aria-label="Product Case Studies">
+              <button type="button" class="case-tab active" role="tab"
+                aria-selected="true" data-tab-group="integrasindo"
+                data-tab-target="sync">
+                <span class="case-tab-num num-green">01</span>
+                <span data-i18n="tab-c1"></span>
+              </button>
+              <button type="button" class="case-tab" role="tab"
+                aria-selected="false" data-tab-group="integrasindo"
+                data-tab-target="wac">
+                <span class="case-tab-num num-indigo">02</span>
+                <span data-i18n="tab-c2"></span>
+              </button>
+              <button type="button" class="case-tab" role="tab"
+                aria-selected="false" data-tab-group="integrasindo"
+                data-tab-target="licensing">
+                <span class="case-tab-num num-pink">03</span>
+                <span data-i18n="tab-c3"></span>
+              </button>
+              <button type="button" class="case-tab" role="tab"
+                aria-selected="false" data-tab-group="integrasindo"
+                data-tab-target="obfuscation">
+                <span class="case-tab-num num-cyan">04</span>
+                <span data-i18n="tab-c4"></span>
+              </button>
+              <button type="button" class="case-tab" role="tab"
+                aria-selected="false" data-tab-group="integrasindo"
+                data-tab-target="desktop">
+                <span class="case-tab-num num-yellow">05</span>
+                <span data-i18n="tab-c5"></span>
+              </button>
+            </div>
+            <button type="button" class="case-view-toggle"
+              data-toggle-group="integrasindo" aria-pressed="false">
+              <span data-i18n="lbl-show-all"></span>
+            </button>
+          </div>
+
+          <div class="exp-cases case-panels" data-tab-group="integrasindo">
+
+            <!-- ══ CASE 01 — POS SYNC ════════════════════════════════════════════ -->
+            <article class="case c1 exp-case active" id="sync"
+              data-tab-panel="sync">
+              <div class="case-header">
+                <span class="case-number">01</span>
+                <div class="case-title-wrap">
+                  <div class="case-label" data-i18n="c1-label"></div>
+                  <h3 class="case-title" data-i18n="c1-title"></h3>
+                </div>
+              </div>
           <div class="case-body">
             <div class="block">
               <div class="block-label" data-i18n="lbl-problem"></div>
@@ -225,19 +932,19 @@
               </div>
             </div>
           </div>
-        </section>
+            </article>
 
-        <hr class="divider">
+            <hr class="divider exp-case-divider">
 
-        <!-- ══ CASE 02 — WAC ════════════════════════════════════════════════════ -->
-        <section class="case c2" id="wac">
-          <div class="case-header">
-            <span class="case-number">02</span>
-            <div class="case-title-wrap">
-              <div class="case-label" data-i18n="c2-label"></div>
-              <h2 class="case-title" data-i18n="c2-title"></h2>
-            </div>
-          </div>
+            <!-- ══ CASE 02 — WAC ════════════════════════════════════════════════ -->
+            <article class="case c2 exp-case" id="wac" data-tab-panel="wac">
+              <div class="case-header">
+                <span class="case-number">02</span>
+                <div class="case-title-wrap">
+                  <div class="case-label" data-i18n="c2-label"></div>
+                  <h3 class="case-title" data-i18n="c2-title"></h3>
+                </div>
+              </div>
           <div class="case-body">
             <div class="block">
               <div class="block-label" data-i18n="lbl-problem"></div>
@@ -303,19 +1010,20 @@
               </div>
             </div>
           </div>
-        </section>
+            </article>
 
-        <hr class="divider">
+            <hr class="divider exp-case-divider">
 
-        <!-- ══ CASE 03 — LICENSING ══════════════════════════════════════════════ -->
-        <section class="case c3" id="licensing">
-          <div class="case-header">
-            <span class="case-number">03</span>
-            <div class="case-title-wrap">
-              <div class="case-label" data-i18n="c3-label"></div>
-              <h2 class="case-title" data-i18n="c3-title"></h2>
-            </div>
-          </div>
+            <!-- ══ CASE 03 — LICENSING ══════════════════════════════════════════ -->
+            <article class="case c3 exp-case" id="licensing"
+              data-tab-panel="licensing">
+              <div class="case-header">
+                <span class="case-number">03</span>
+                <div class="case-title-wrap">
+                  <div class="case-label" data-i18n="c3-label"></div>
+                  <h3 class="case-title" data-i18n="c3-title"></h3>
+                </div>
+              </div>
           <div class="case-body">
             <div class="block">
               <div class="block-label" data-i18n="lbl-problem"></div>
@@ -404,19 +1112,20 @@
               </div>
             </div>
           </div>
-        </section>
+            </article>
 
-        <hr class="divider">
+            <hr class="divider exp-case-divider">
 
-        <!-- ══ CASE 04 — OBFUSCATION ════════════════════════════════════════════ -->
-        <section class="case c4" id="obfuscation">
-          <div class="case-header">
-            <span class="case-number">04</span>
-            <div class="case-title-wrap">
-              <div class="case-label" data-i18n="c4-label"></div>
-              <h2 class="case-title" data-i18n="c4-title"></h2>
-            </div>
-          </div>
+            <!-- ══ CASE 04 — OBFUSCATION ════════════════════════════════════════ -->
+            <article class="case c4 exp-case" id="obfuscation"
+              data-tab-panel="obfuscation">
+              <div class="case-header">
+                <span class="case-number">04</span>
+                <div class="case-title-wrap">
+                  <div class="case-label" data-i18n="c4-label"></div>
+                  <h3 class="case-title" data-i18n="c4-title"></h3>
+                </div>
+              </div>
           <div class="case-body">
             <div class="block">
               <div class="block-label" data-i18n="lbl-problem"></div>
@@ -485,19 +1194,20 @@
               </div>
             </div>
           </div>
-        </section>
+            </article>
 
-        <hr class="divider">
+            <hr class="divider exp-case-divider">
 
-        <!-- ══ CASE 05 — HYBRID DESKTOP ═════════════════════════════════════════ -->
-        <section class="case c5" id="desktop">
-          <div class="case-header">
-            <span class="case-number">05</span>
-            <div class="case-title-wrap">
-              <div class="case-label" data-i18n="c5-label"></div>
-              <h2 class="case-title" data-i18n="c5-title"></h2>
-            </div>
-          </div>
+            <!-- ══ CASE 05 — HYBRID DESKTOP ═════════════════════════════════════ -->
+            <article class="case c5 exp-case" id="desktop"
+              data-tab-panel="desktop">
+              <div class="case-header">
+                <span class="case-number">05</span>
+                <div class="case-title-wrap">
+                  <div class="case-label" data-i18n="c5-label"></div>
+                  <h3 class="case-title" data-i18n="c5-title"></h3>
+                </div>
+              </div>
           <div class="case-body">
             <div class="block">
               <div class="block-label" data-i18n="lbl-problem"></div>
@@ -574,14 +1284,27 @@
                   <div class="metric-value" data-i18n="m5-val2"></div>
                   <div class="metric-label" data-i18n="m4-2"></div>
                 </div>
-                <div class="metric">
-                  <div class="metric-value" data-i18n="m5-val3"></div>
-                  <div class="metric-label" data-i18n="m4-3"></div>
+                    <div class="metric">
+                      <div class="metric-value" data-i18n="m5-val3"></div>
+                      <div class="metric-label" data-i18n="m4-3"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            </article>
+
+          </div>
+
+          <div class="case-pager" data-pager-group="integrasindo">
+            <button type="button" class="case-pager-btn" data-pager-dir="-1"
+              data-i18n="lbl-prev-case"></button>
+            <span class="case-pager-status">1 / 5</span>
+            <button type="button" class="case-pager-btn" data-pager-dir="1"
+              data-i18n="lbl-next-case"></button>
           </div>
         </section>
+
+        <hr class="divider">
 
         <!-- ══ SECTION SA — SYSTEM ANALYST ══════════════════════════════════════ -->
         <section class="demo-section" id="analyst">
@@ -720,24 +1443,25 @@
                 </div>
                 <a
                   href="https://drive.google.com/drive/folders/1x9OoRcKJd_ROL3LBcFxqNqrdwLxVhBLb"
-                  target="_blank" class="sa-card__link" data-i18n="sa4-docs"
+                  target="_blank" class="sa-card__link"
                   data-tooltip="tip-sa4-docs">
                   <i data-lucide="folder-open"
                     style="width:12px;height:12px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>
+                  <span data-i18n="sa4-docs"></span>
                 </a>
               </div>
             </div>
 
-            <div>
-              <a
-                href="https://drive.google.com/drive/folders/1x9OoRcKJd_ROL3LBcFxqNqrdwLxVhBLb"
-                target="_blank" class="link-btn primary" data-i18n="sa-gdrive"
-                data-tooltip="tip-sa-gdrive">
-                <i data-lucide="folder-open"
-                  style="width:14px;height:14px;"></i>
-              </a>
-            </div>
-
+          </div>
+          <div class="sa-actions">
+            <a
+              href="https://drive.google.com/drive/folders/1x9OoRcKJd_ROL3LBcFxqNqrdwLxVhBLb"
+              target="_blank" class="link-btn primary"
+              data-tooltip="tip-sa-gdrive">
+              <i data-lucide="folder-open"
+                style="width:14px;height:14px;"></i>
+              <span data-i18n="sa-gdrive"></span>
+            </a>
           </div>
         </section>
 
