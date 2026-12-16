@@ -235,25 +235,6 @@ export const UI_COPY = {
   },
   printResume: {
     buttonLabel: { en: "Print / PDF CV", id: "Cetak / PDF CV" },
-    documentTitle: {
-      en: "Subagja Eric Dallan — Curriculum Vitae",
-      id: "Subagja Eric Dallan — Daftar Riwayat Hidup",
-    },
-    summaryHeading: { en: "Professional Summary", id: "Ringkasan Profil" },
-    experienceHeading: { en: "Work Experience", id: "Pengalaman Kerja" },
-    enterpriseHeading: {
-      en: "Enterprise Internal Systems (PT Niramas Utama — NDA Sanitized)",
-      id: "Sistem Enterprise Internal (PT Niramas Utama — NDA Aman)",
-    },
-    commercialHeading: {
-      en: "Commercial Products & Architecture (PT. Integrasindo Multi Kreasi)",
-      id: "Produk Komersial & Arsitektur (PT. Integrasindo Multi Kreasi)",
-    },
-    liveDemosLabel: { en: "Public Links", id: "Tautan Publik" },
-    analystHeading: {
-      en: "System Analysis & Blueprints",
-      id: "Analisis Sistem & Blueprint",
-    },
   },
   simulator: {
     buttonLabel: { en: "Interactive Simulator", id: "Simulasi Interaktif" },

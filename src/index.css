@@ -197,14 +197,15 @@
 @media print {
   @page {
     size: A4;
-    margin: 12mm 14mm;
+    margin: 13mm 15mm;
   }
 
   html,
   body {
     background: #ffffff !important;
-    color: #09090b !important;
+    color: #111827 !important;
     color-scheme: light !important;
+    font-family: "Geist Variable", Calibri, Arial, sans-serif !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
