@@ -3,7 +3,12 @@ import {
   AlertTriangleIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  CircleAlertIcon,
+  GaugeIcon,
+  GitBranchIcon,
+  LayersIcon,
   LockIcon,
+  WrenchIcon,
 } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -61,7 +66,7 @@ function FlowSchematic({
               {idx > 0 && (
                 <span
                   aria-hidden="true"
-                  className="font-mono text-xs text-muted-foreground"
+                  className="font-mono text-xs text-brand"
                 >
                   {prevOperator}
                 </span>
@@ -119,7 +124,10 @@ export function CaseStudyView({
           {t(study.title)}
         </h2>
         <div className="flex flex-wrap items-center gap-1.5">
-          <Badge variant="outline" className="font-mono text-[11px]">
+          <Badge
+            variant="outline"
+            className="border-brand-border bg-brand-soft font-mono text-[11px] text-brand"
+          >
             {study.code}
           </Badge>
           <Badge variant="secondary" className="text-[11px]">
@@ -144,8 +152,9 @@ export function CaseStudyView({
           <Card size="sm" className="py-2.5">
             <CardContent className="flex flex-col gap-2.5">
               <div className="flex flex-col gap-1">
-                <h3 className="text-xs font-semibold text-foreground">
-                  {t(labels.problem)}
+                <h3 className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                  <CircleAlertIcon className="size-3.5 text-muted-foreground" />
+                  <span>{t(labels.problem)}</span>
                 </h3>
                 <p className="text-[13px] leading-[1.45] text-muted-foreground">
                   {t(study.problem)}
@@ -153,8 +162,9 @@ export function CaseStudyView({
               </div>
               <Separator />
               <div className="flex flex-col gap-1">
-                <h3 className="text-xs font-semibold text-foreground">
-                  {t(labels.built)}
+                <h3 className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                  <WrenchIcon className="size-3.5 text-brand" />
+                  <span>{t(labels.built)}</span>
                 </h3>
                 <p className="text-[13px] leading-[1.45] text-muted-foreground">
                   {t(study.built)}
@@ -165,7 +175,10 @@ export function CaseStudyView({
 
           <Card size="sm" className="gap-2 py-2.5">
             <CardHeader>
-              <CardTitle>{t(study.flowHeading)}</CardTitle>
+              <CardTitle className="flex items-center gap-1.5">
+                <GitBranchIcon className="size-3.5 text-brand" />
+                <span>{t(study.flowHeading)}</span>
+              </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
               {study.flows.map((flow, index) => (
@@ -181,12 +194,15 @@ export function CaseStudyView({
         <div className="flex flex-col gap-2.5 lg:col-span-5">
           <Card size="sm" className="gap-0 py-0">
             <CardHeader className="border-b py-2">
-              <CardTitle>{t(labels.result)}</CardTitle>
+              <CardTitle className="flex items-center gap-1.5">
+                <GaugeIcon className="size-3.5 text-brand" />
+                <span>{t(labels.result)}</span>
+              </CardTitle>
             </CardHeader>
             <CardContent className="grid grid-cols-3 divide-x divide-border p-0">
               {study.metrics.map((metric, idx) => (
                 <div key={idx} className="flex flex-col gap-0.5 px-3 py-2">
-                  <span className="font-mono text-base font-semibold tracking-tight text-foreground tabular-nums">
+                  <span className="font-mono text-base font-semibold tracking-tight text-brand tabular-nums">
                     {t(metric.value)}
                   </span>
                   <span className="text-[11px] leading-snug text-muted-foreground">
@@ -198,7 +214,7 @@ export function CaseStudyView({
           </Card>
 
           <Alert className="py-2">
-            <AlertTriangleIcon />
+            <AlertTriangleIcon className="text-brand" />
             <AlertTitle className="text-xs font-semibold">
               {t(labels.challenge)}
             </AlertTitle>
@@ -209,7 +225,10 @@ export function CaseStudyView({
 
           <Card size="sm" className="gap-2 py-2.5">
             <CardHeader>
-              <CardTitle>{t(labels.stack)}</CardTitle>
+              <CardTitle className="flex items-center gap-1.5">
+                <LayersIcon className="size-3.5 text-muted-foreground" />
+                <span>{t(labels.stack)}</span>
+              </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
               <div className="flex flex-wrap gap-1">
@@ -231,7 +250,7 @@ export function CaseStudyView({
                         <li key={item} className="flex items-start gap-1.5">
                           <span
                             aria-hidden="true"
-                            className="mt-[5px] size-[5px] shrink-0 rounded-full bg-muted-foreground/80"
+                            className="mt-[5px] size-[5px] shrink-0 rounded-full bg-brand"
                           />
                           <span className="leading-snug">{item}</span>
                         </li>

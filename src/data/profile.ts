@@ -187,6 +187,51 @@ export const UI_COPY = {
   themeLabel: { en: "Theme", id: "Tema" } satisfies LocalizedText,
   darkMode: { en: "Dark", id: "Gelap" } satisfies LocalizedText,
   lightMode: { en: "Light", id: "Terang" } satisfies LocalizedText,
+  themeTooltips: {
+    darkActive: { en: "Dark mode (Active)", id: "Mode Gelap (Aktif)" },
+    lightActive: { en: "Light mode (Active)", id: "Mode Terang (Aktif)" },
+    switchDark: { en: "Switch to Dark mode", id: "Ganti ke Mode Gelap" },
+    switchLight: { en: "Switch to Light mode", id: "Ganti ke Mode Terang" },
+  },
+  toasts: {
+    localeEn: { en: "Language set to English", id: "Language set to English" },
+    localeId: {
+      en: "Bahasa diubah ke Indonesia",
+      id: "Bahasa diubah ke Indonesia",
+    },
+    themeDark: { en: "Dark theme enabled", id: "Tema Gelap aktif" },
+    themeLight: { en: "Light theme enabled", id: "Tema Terang aktif" },
+    emailCopied: {
+      en: "Email copied to clipboard",
+      id: "Alamat email tersalin",
+    },
+    emailCopyFailed: {
+      en: "Unable to copy email",
+      id: "Gagal menyalin email",
+    },
+  },
+  commandPalette: {
+    triggerLabel: { en: "Jump to…", id: "Cari cepat…" },
+    dialogTitle: { en: "Quick Navigation", id: "Navigasi Cepat" },
+    dialogDescription: {
+      en: "Jump to any page, case study, demo, or toggle preferences.",
+      id: "Buka halaman, studi kasus, demo, atau ubah preferensi dengan cepat.",
+    },
+    placeholder: {
+      en: "Search pages, case studies (E1–E5, 01–05), demos, or actions…",
+      id: "Cari halaman, studi kasus (E1–E5, 01–05), demo, atau aksi…",
+    },
+    empty: { en: "No matching results.", id: "Tidak ada hasil yang cocok." },
+    groups: {
+      pages: { en: "Pages", id: "Halaman" },
+      enterprise: { en: "Enterprise Case Studies", id: "Studi Kasus Enterprise" },
+      commercial: { en: "Commercial Demos & Cases", id: "Demo & Kasus Komersial" },
+      actions: { en: "Quick Actions", id: "Aksi Cepat" },
+    },
+    actions: {
+      copyEmail: { en: "Copy email address", id: "Salin alamat email" },
+    },
+  },
   footer: {
     en: "© 2026 Subagja Eric Dallan",
     id: "© 2026 Subagja Eric Dallan",

@@ -38,11 +38,11 @@ export function AnalystPage() {
           return (
             <div
               key={project.id}
-              className="flex flex-col gap-2.5 p-4 md:flex-row md:items-start md:justify-between md:gap-6 md:px-5"
+              className="flex flex-col gap-2.5 p-4 transition-colors hover:bg-muted/30 md:flex-row md:items-start md:justify-between md:gap-6 md:px-5"
             >
               <div className="flex max-w-3xl flex-col gap-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                  <span className="font-mono text-xs font-medium text-brand tabular-nums">
                     {indexCode}
                   </span>
                   <h2 className="text-base font-semibold tracking-tight text-foreground">

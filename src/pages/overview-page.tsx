@@ -14,6 +14,54 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { useLanguage } from "@/context/language-context"
 import { PROFILE, PROFILE_FACTS, QUICK_ENTRIES } from "@/data/profile"
+import type { QuickEntry } from "@/types/portfolio"
+
+function QuickEntryCard({ entry }: { entry: QuickEntry }) {
+  const { t } = useLanguage()
+  const Icon = entry.icon
+  const isCodeCount = entry.path === "/enterprise"
+
+  return (
+    <Link
+      to={entry.path}
+      className="group/entry block rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+    >
+      <Card className="h-full justify-between transition-all duration-150 group-hover/entry:bg-muted/30 group-hover/entry:ring-brand-border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors group-hover/entry:bg-brand-soft group-hover/entry:text-brand">
+              <Icon className="size-4" />
+            </span>
+            <span>{t(entry.title)}</span>
+          </CardTitle>
+          <CardAction>
+            <Badge
+              variant="outline"
+              className={
+                isCodeCount
+                  ? "border-brand-border bg-brand-soft font-mono text-brand"
+                  : undefined
+              }
+            >
+              {t(entry.count)}
+            </Badge>
+          </CardAction>
+        </CardHeader>
+        <CardContent className="flex-1">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {t(entry.description)}
+          </p>
+        </CardContent>
+        <CardFooter className="justify-between">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground transition-colors group-hover/entry:text-brand">
+            <span>{t(entry.actionLabel)}</span>
+            <ArrowRightIcon className="size-3.5 transition-transform duration-150 group-hover/entry:translate-x-0.5" />
+          </span>
+        </CardFooter>
+      </Card>
+    </Link>
+  )
+}
 
 export function OverviewPage() {
   const { locale, t } = useLanguage()
@@ -27,8 +75,8 @@ export function OverviewPage() {
           </h1>
           <div className="flex max-w-full flex-wrap items-center gap-2">
             <Badge
-              variant="secondary"
-              className="h-auto max-w-full gap-2 py-1 text-left text-xs font-medium whitespace-normal"
+              variant="outline"
+              className="h-auto max-w-full gap-2 border-brand-border bg-brand-soft py-1 text-left text-xs font-medium text-foreground whitespace-normal"
             >
               <span
                 aria-hidden="true"
@@ -83,41 +131,9 @@ export function OverviewPage() {
       <Separator />
 
       <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {QUICK_ENTRIES.map((entry) => {
-          const Icon = entry.icon
-          const isCodeCount = entry.path === "/enterprise"
-          return (
-            <Card key={entry.path} className="justify-between">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Icon className="size-4 shrink-0 text-muted-foreground" />
-                  <span>{t(entry.title)}</span>
-                </CardTitle>
-                <CardAction>
-                  <Badge
-                    variant="outline"
-                    className={isCodeCount ? "font-mono" : undefined}
-                  >
-                    {t(entry.count)}
-                  </Badge>
-                </CardAction>
-              </CardHeader>
-              <CardContent className="flex-1">
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {t(entry.description)}
-                </p>
-              </CardContent>
-              <CardFooter className="justify-between">
-                <Button variant="ghost" size="sm" asChild className="-ml-2">
-                  <Link to={entry.path}>
-                    {t(entry.actionLabel)}
-                    <ArrowRightIcon data-icon="inline-end" />
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          )
-        })}
+        {QUICK_ENTRIES.map((entry) => (
+          <QuickEntryCard key={entry.path} entry={entry} />
+        ))}
       </section>
     </div>
   )

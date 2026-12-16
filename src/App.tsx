@@ -1,6 +1,7 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom"
 
 import { AppShell } from "@/components/app-shell"
+import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { LanguageProvider } from "@/context/language-context"
 import { AnalystPage } from "@/pages/analyst-page"
@@ -29,6 +30,7 @@ export function App() {
             </Route>
           </Routes>
         </HashRouter>
+        <Toaster position="bottom-right" />
       </TooltipProvider>
     </LanguageProvider>
   )

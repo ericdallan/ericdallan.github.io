@@ -1,6 +1,7 @@
 import * as React from "react"
 import { CheckIcon, CopyIcon, ExternalLinkIcon } from "lucide-react"
 import { cn } from "cn"
+import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -16,9 +17,11 @@ export function ContactPage() {
     try {
       await navigator.clipboard.writeText(PROFILE.email)
       setCopied(true)
+      toast.success(t(UI_COPY.toasts.emailCopied))
       window.setTimeout(() => setCopied(false), 2000)
     } catch {
       setCopied(false)
+      toast.error(t(UI_COPY.toasts.emailCopyFailed))
     }
   }
 
@@ -38,10 +41,10 @@ export function ContactPage() {
             return (
               <div
                 key={channel.id}
-                className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
+                className="group/row flex flex-col gap-3 p-4 transition-colors hover:bg-muted/30 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
               >
                 <div className="flex items-start gap-3">
-                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors group-hover/row:bg-brand-soft group-hover/row:text-brand">
                     <Icon className="size-4" />
                   </div>
                   <div className="flex flex-col gap-0.5">

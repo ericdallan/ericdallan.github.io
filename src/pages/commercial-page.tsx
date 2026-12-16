@@ -66,7 +66,7 @@ export function CommercialPage() {
               return (
                 <div
                   key={demo.id}
-                  className="flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between md:gap-6"
+                  className="flex flex-col gap-3 p-5 transition-colors hover:bg-muted/30 md:flex-row md:items-center md:justify-between md:gap-6"
                 >
                   <div className="flex max-w-2xl flex-col gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -132,9 +132,9 @@ export function CommercialPage() {
                 <TabsTrigger
                   key={item.slug}
                   value={item.slug}
-                  className="gap-1.5 px-2.5 py-1.5"
+                  className="group/tab gap-1.5 px-2.5 py-1.5"
                 >
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="font-mono text-xs text-muted-foreground group-data-active/tab:text-brand">
                     {item.code}
                   </span>
                   <span>{t(item.tabLabel)}</span>

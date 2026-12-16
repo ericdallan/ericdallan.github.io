@@ -43,9 +43,9 @@ export function EnterprisePage() {
             <TabsTrigger
               key={item.slug}
               value={item.slug}
-              className="gap-1.5 px-2.5 py-1.5"
+              className="group/tab gap-1.5 px-2.5 py-1.5"
             >
-              <span className="font-mono text-xs text-muted-foreground">
+              <span className="font-mono text-xs text-muted-foreground group-data-active/tab:text-brand">
                 {item.code}
               </span>
               <span>{t(item.tabLabel)}</span>

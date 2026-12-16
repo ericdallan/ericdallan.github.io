@@ -59,10 +59,10 @@ export function ExperiencePage() {
                 aria-selected={isSelected}
                 onClick={() => setSelectedId(item.id)}
                 className={cn(
-                  "flex flex-col gap-1.5 rounded-xl border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                  "flex flex-col gap-1.5 rounded-xl border p-4 text-left transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                   isSelected
-                    ? "border-foreground/30 bg-secondary text-foreground shadow-xs"
-                    : "border-border/70 bg-transparent text-muted-foreground hover:bg-muted/40 hover:text-foreground"
+                    ? "border-brand-border bg-card text-foreground shadow-xs"
+                    : "border-border/70 bg-transparent text-muted-foreground hover:border-foreground/20 hover:bg-muted/40 hover:text-foreground"
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -81,10 +81,10 @@ export function ExperiencePage() {
                     </span>
                     <ChevronRightIcon
                       className={cn(
-                        "size-3.5 transition-opacity",
+                        "size-3.5 transition-all",
                         isSelected
-                          ? "text-foreground opacity-100"
-                          : "opacity-0"
+                          ? "translate-x-0 text-brand opacity-100"
+                          : "-translate-x-1 opacity-0"
                       )}
                     />
                   </div>
@@ -105,7 +105,10 @@ export function ExperiencePage() {
             <CardTitle className="text-xl">{t(activeRole.role)}</CardTitle>
             <CardAction className="flex items-center gap-1.5">
               {activeRole.isCurrent && (
-                <Badge variant="secondary" className="gap-1.5">
+                <Badge
+                  variant="outline"
+                  className="gap-1.5 border-brand-border bg-brand-soft text-foreground"
+                >
                   <span
                     aria-hidden="true"
                     className="size-2 rounded-full bg-status-live"
@@ -143,7 +146,7 @@ export function ExperiencePage() {
                     key={idx}
                     className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground"
                   >
-                    <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-foreground/70" />
+                    <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-brand" />
                     <span>{bullet}</span>
                   </li>
                 ))}
