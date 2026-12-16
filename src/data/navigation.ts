@@ -3,6 +3,7 @@ import {
   Building2Icon,
   FileCode2Icon,
   FolderKanbanIcon,
+  Gamepad2Icon,
   HomeIcon,
   MailIcon,
 } from "lucide-react"
@@ -44,6 +45,13 @@ export const NAV_ITEMS: NavItem[] = [
     label: { en: "System Analyst", id: "Analis Sistem" },
     meta: { en: "4 docs", id: "4 proyek" },
     icon: FileCode2Icon,
+  },
+  {
+    id: "arcade",
+    path: "/arcade",
+    label: { en: "Arcade", id: "Arcade" },
+    meta: { en: "5 games", id: "5 game" },
+    icon: Gamepad2Icon,
   },
   {
     id: "contact",

@@ -230,7 +230,49 @@ export const UI_COPY = {
     },
     actions: {
       copyEmail: { en: "Copy email address", id: "Salin alamat email" },
+      printCv: { en: "Print / Save PDF CV", id: "Cetak / Simpan PDF CV" },
     },
+  },
+  printResume: {
+    buttonLabel: { en: "Print / PDF CV", id: "Cetak / PDF CV" },
+    documentTitle: {
+      en: "Subagja Eric Dallan — Curriculum Vitae",
+      id: "Subagja Eric Dallan — Daftar Riwayat Hidup",
+    },
+    summaryHeading: { en: "Professional Summary", id: "Ringkasan Profil" },
+    experienceHeading: { en: "Work Experience", id: "Pengalaman Kerja" },
+    enterpriseHeading: {
+      en: "Enterprise Internal Systems (PT Niramas Utama — NDA Sanitized)",
+      id: "Sistem Enterprise Internal (PT Niramas Utama — NDA Aman)",
+    },
+    commercialHeading: {
+      en: "Commercial Products & Architecture (PT. Integrasindo Multi Kreasi)",
+      id: "Produk Komersial & Arsitektur (PT. Integrasindo Multi Kreasi)",
+    },
+    liveDemosLabel: { en: "Public Links", id: "Tautan Publik" },
+    analystHeading: {
+      en: "System Analysis & Blueprints",
+      id: "Analisis Sistem & Blueprint",
+    },
+  },
+  simulator: {
+    buttonLabel: { en: "Interactive Simulator", id: "Simulasi Interaktif" },
+    badgeLabel: { en: "Live Sandbox", id: "Sandbox Interaktif" },
+  },
+  arcadePage: {
+    title: { en: "Arcade", id: "Arcade" },
+    subtitle: {
+      en: "Five interactive minigames — featuring enterprise SLA & SAP challenges from my current work alongside classic arcade games.",
+      id: "Lima minigame interaktif — mulai dari simulasi SLA & SAP yang terinspirasi dari kerjaan saat ini sampai game klasik.",
+    },
+    dispatchTab: { en: "Ops Dispatch", id: "Ops Dispatch" },
+    sapTab: { en: "SAP 40-Char", id: "SAP 40-Char" },
+    auditTab: { en: "Audit Catch", id: "Audit Catch" },
+    hopperTab: { en: "Bug Hopper", id: "Bug Hopper" },
+    snakeTab: { en: "Snake", id: "Snake" },
+    controlsHeading: { en: "Controls & Rules", id: "Kontrol & Aturan" },
+    scoringHeading: { en: "Scoring", id: "Poin" },
+    currentWorkBadge: { en: "Current Work", id: "Kerjaan Saat Ini" },
   },
   footer: {
     en: "© 2026 Subagja Eric Dallan",

@@ -90,7 +90,7 @@ export function AppShell() {
   }, [pathname])
 
   return (
-    <SidebarProvider>
+    <SidebarProvider className="print:hidden">
       <Sidebar collapsible="icon">
         <SidebarHeader className="p-3">
           <SidebarMenu>
@@ -196,6 +196,6 @@ export function AppShell() {
           </div>
         </main>
       </SidebarInset>
-    </SidebarProvider>
+      </SidebarProvider>
   )
 }

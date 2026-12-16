@@ -11,11 +11,13 @@ import {
   WrenchIcon,
 } from "lucide-react"
 
+import { ArchitectureSimulatorDialog } from "@/components/simulators/architecture-simulator-dialog"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
+  CardAction,
   CardContent,
   CardHeader,
   CardTitle,
@@ -179,6 +181,9 @@ export function CaseStudyView({
                 <GitBranchIcon className="size-3.5 text-brand" />
                 <span>{t(study.flowHeading)}</span>
               </CardTitle>
+              <CardAction>
+                <ArchitectureSimulatorDialog slug={study.slug} />
+              </CardAction>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
               {study.flows.map((flow, index) => (

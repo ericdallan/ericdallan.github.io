@@ -1,10 +1,12 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom"
 
 import { AppShell } from "@/components/app-shell"
+import { PrintableResume } from "@/components/printable-resume"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { LanguageProvider } from "@/context/language-context"
 import { AnalystPage } from "@/pages/analyst-page"
+import { ArcadePage } from "@/pages/arcade-page"
 import { CommercialPage } from "@/pages/commercial-page"
 import { ContactPage } from "@/pages/contact-page"
 import { EnterprisePage } from "@/pages/enterprise-page"
@@ -26,10 +28,12 @@ export function App() {
               <Route path="/commercial/:slug" element={<CommercialPage />} />
               <Route path="/analyst" element={<AnalystPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/arcade" element={<ArcadePage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
         </HashRouter>
+        <PrintableResume />
         <Toaster position="bottom-right" />
       </TooltipProvider>
     </LanguageProvider>

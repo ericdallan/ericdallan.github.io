@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, PrinterIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { useLanguage } from "@/context/language-context"
-import { PROFILE, PROFILE_FACTS, QUICK_ENTRIES } from "@/data/profile"
+import { PROFILE, PROFILE_FACTS, QUICK_ENTRIES, UI_COPY } from "@/data/profile"
 import type { QuickEntry } from "@/types/portfolio"
 
 function QuickEntryCard({ entry }: { entry: QuickEntry }) {
@@ -109,6 +109,10 @@ export function OverviewPage() {
           </Button>
           <Button variant="secondary" asChild>
             <Link to="/contact">{t(PROFILE.contactCta)}</Link>
+          </Button>
+          <Button variant="outline" onClick={() => window.print()}>
+            <PrinterIcon data-icon="inline-start" />
+            {t(UI_COPY.printResume.buttonLabel)}
           </Button>
         </div>
 

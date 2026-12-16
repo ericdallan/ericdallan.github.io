@@ -7,6 +7,7 @@ import {
   FolderKanbanIcon,
   GlobeIcon,
   MoonIcon,
+  PrinterIcon,
   SearchIcon,
   SunIcon,
 } from "lucide-react"
@@ -170,6 +171,17 @@ export function CommandMenu() {
             <CommandSeparator />
 
             <CommandGroup heading={t(copy.groups.actions)}>
+              <CommandItem
+                onSelect={() =>
+                  runAction(() => {
+                    window.setTimeout(() => window.print(), 120)
+                  })
+                }
+              >
+                <PrinterIcon />
+                <span>{t(copy.actions.printCv)}</span>
+                <CommandShortcut>PDF</CommandShortcut>
+              </CommandItem>
               <CommandItem onSelect={() => runAction(() => void copyEmail())}>
                 <CopyIcon />
                 <span>{t(copy.actions.copyEmail)}</span>
