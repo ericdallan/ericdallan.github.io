@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T06:24:00Z",
+  "title": "Design System: Subagja Eric Dallan Technical Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "zinc-action": {
+        "role": "primary",
+        "displayName": "Zinc Action",
+        "canonical": "oklch(0.965 0.002 286.375)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 286.375)",
+          "oklch(0.27 0.002 286.375)",
+          "oklch(0.39 0.003 286.375)",
+          "oklch(0.52 0.003 286.375)",
+          "oklch(0.65 0.003 286.375)",
+          "oklch(0.77 0.003 286.375)",
+          "oklch(0.87 0.002 286.375)",
+          "oklch(0.95 0.002 286.375)"
+        ]
+      },
+      "charcoal-action": {
+        "role": "primary",
+        "displayName": "Charcoal Action",
+        "canonical": "oklch(0.21 0.006 285.885)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 285.885)",
+          "oklch(0.27 0.006 285.885)",
+          "oklch(0.39 0.007 285.885)",
+          "oklch(0.52 0.007 285.885)",
+          "oklch(0.65 0.006 285.885)",
+          "oklch(0.77 0.005 285.885)",
+          "oklch(0.87 0.004 285.885)",
+          "oklch(0.95 0.002 285.885)"
+        ]
+      },
+      "emerald-live": {
+        "role": "secondary",
+        "displayName": "Emerald Live",
+        "canonical": "oklch(0.723 0.175 162.48)",
+        "tonalRamp": [
+          "oklch(0.15 0.035 162.48)",
+          "oklch(0.27 0.075 162.48)",
+          "oklch(0.39 0.115 162.48)",
+          "oklch(0.52 0.15 162.48)",
+          "oklch(0.65 0.17 162.48)",
+          "oklch(0.77 0.165 162.48)",
+          "oklch(0.87 0.105 162.48)",
+          "oklch(0.95 0.04 162.48)"
+        ]
+      },
+      "emerald-live-light": {
+        "role": "secondary",
+        "displayName": "Emerald Live Light",
+        "canonical": "oklch(0.596 0.145 163.225)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 163.225)",
+          "oklch(0.27 0.065 163.225)",
+          "oklch(0.39 0.1 163.225)",
+          "oklch(0.52 0.135 163.225)",
+          "oklch(0.65 0.148 163.225)",
+          "oklch(0.77 0.13 163.225)",
+          "oklch(0.87 0.085 163.225)",
+          "oklch(0.95 0.032 163.225)"
+        ]
+      },
+      "obsidian-canvas": {
+        "role": "neutral",
+        "displayName": "Obsidian Canvas",
+        "canonical": "oklch(0.13 0.004 285.823)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 285.823)",
+          "oklch(0.27 0.006 285.823)",
+          "oklch(0.39 0.006 285.823)",
+          "oklch(0.52 0.006 285.823)",
+          "oklch(0.65 0.005 285.823)",
+          "oklch(0.77 0.004 285.823)",
+          "oklch(0.87 0.003 285.823)",
+          "oklch(0.95 0.002 285.823)"
+        ]
+      },
+      "rail-slate": {
+        "role": "neutral",
+        "displayName": "Rail Slate",
+        "canonical": "oklch(0.148 0.004 285.823)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 285.823)",
+          "oklch(0.27 0.006 285.823)",
+          "oklch(0.39 0.006 285.823)",
+          "oklch(0.52 0.006 285.823)",
+          "oklch(0.65 0.005 285.823)",
+          "oklch(0.77 0.004 285.823)",
+          "oklch(0.87 0.003 285.823)",
+          "oklch(0.95 0.002 285.823)"
+        ]
+      },
+      "carbon-surface": {
+        "role": "neutral",
+        "displayName": "Carbon Surface",
+        "canonical": "oklch(0.165 0.005 285.823)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 285.823)",
+          "oklch(0.27 0.006 285.823)",
+          "oklch(0.39 0.007 285.823)",
+          "oklch(0.52 0.007 285.823)",
+          "oklch(0.65 0.006 285.823)",
+          "oklch(0.77 0.005 285.823)",
+          "oklch(0.87 0.003 285.823)",
+          "oklch(0.95 0.002 285.823)"
+        ]
+      },
+      "rail-accent-dark": {
+        "role": "neutral",
+        "displayName": "Rail Accent Dark",
+        "canonical": "oklch(0.22 0.006 285.885)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 285.885)",
+          "oklch(0.27 0.006 285.885)",
+          "oklch(0.39 0.007 285.885)",
+          "oklch(0.52 0.007 285.885)",
+          "oklch(0.65 0.006 285.885)",
+          "oklch(0.77 0.005 285.885)",
+          "oklch(0.87 0.004 285.885)",
+          "oklch(0.95 0.002 285.885)"
+        ]
+      },
+      "zinc-recessed": {
+        "role": "neutral",
+        "displayName": "Zinc Recessed",
+        "canonical": "oklch(0.225 0.006 285.885)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 285.885)",
+          "oklch(0.27 0.006 285.885)",
+          "oklch(0.39 0.007 285.885)",
+          "oklch(0.52 0.007 285.885)",
+          "oklch(0.65 0.006 285.885)",
+          "oklch(0.77 0.005 285.885)",
+          "oklch(0.87 0.004 285.885)",
+          "oklch(0.95 0.002 285.885)"
+        ]
+      },
+      "chalk-ink": {
+        "role": "neutral",
+        "displayName": "Chalk Ink",
+        "canonical": "oklch(0.985 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.52 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.77 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "ash-ink": {
+        "role": "neutral",
+        "displayName": "Ash Ink",
+        "canonical": "oklch(0.71 0.012 286.067)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 286.067)",
+          "oklch(0.27 0.009 286.067)",
+          "oklch(0.39 0.012 286.067)",
+          "oklch(0.52 0.014 286.067)",
+          "oklch(0.65 0.013 286.067)",
+          "oklch(0.77 0.01 286.067)",
+          "oklch(0.87 0.006 286.067)",
+          "oklch(0.95 0.003 286.067)"
+        ]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Dark",
+        "canonical": "oklch(1 0 0 / 10%)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.52 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.77 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "hairline-rail-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Rail Dark",
+        "canonical": "oklch(1 0 0 / 9%)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.52 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.77 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "stroke-input-dark": {
+        "role": "neutral",
+        "displayName": "Stroke Input Dark",
+        "canonical": "oklch(1 0 0 / 14%)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.52 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.77 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "focus-ring-dark": {
+        "role": "neutral",
+        "displayName": "Focus Ring Dark",
+        "canonical": "oklch(0.556 0.014 286.067)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 286.067)",
+          "oklch(0.27 0.01 286.067)",
+          "oklch(0.39 0.013 286.067)",
+          "oklch(0.52 0.014 286.067)",
+          "oklch(0.65 0.013 286.067)",
+          "oklch(0.77 0.01 286.067)",
+          "oklch(0.87 0.006 286.067)",
+          "oklch(0.95 0.003 286.067)"
+        ]
+      },
+      "paper-canvas": {
+        "role": "neutral",
+        "displayName": "Paper Canvas",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0 0)",
+          "oklch(0.27 0 0)",
+          "oklch(0.39 0 0)",
+          "oklch(0.52 0 0)",
+          "oklch(0.65 0 0)",
+          "oklch(0.77 0 0)",
+          "oklch(0.87 0 0)",
+          "oklch(0.95 0 0)"
+        ]
+      },
+      "alabaster-rail": {
+        "role": "neutral",
+        "displayName": "Alabaster Rail",
+        "canonical": "oklch(0.985 0.001 286.375)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 286.375)",
+          "oklch(0.27 0.002 286.375)",
+          "oklch(0.39 0.002 286.375)",
+          "oklch(0.52 0.002 286.375)",
+          "oklch(0.65 0.002 286.375)",
+          "oklch(0.77 0.002 286.375)",
+          "oklch(0.87 0.001 286.375)",
+          "oklch(0.95 0.001 286.375)"
+        ]
+      },
+      "mist-recessed": {
+        "role": "neutral",
+        "displayName": "Mist Recessed",
+        "canonical": "oklch(0.967 0.001 286.375)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 286.375)",
+          "oklch(0.27 0.002 286.375)",
+          "oklch(0.39 0.002 286.375)",
+          "oklch(0.52 0.002 286.375)",
+          "oklch(0.65 0.002 286.375)",
+          "oklch(0.77 0.002 286.375)",
+          "oklch(0.87 0.001 286.375)",
+          "oklch(0.95 0.001 286.375)"
+        ]
+      },
+      "rail-accent-light": {
+        "role": "neutral",
+        "displayName": "Rail Accent Light",
+        "canonical": "oklch(0.945 0.003 286.375)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 286.375)",
+          "oklch(0.27 0.003 286.375)",
+          "oklch(0.39 0.004 286.375)",
+          "oklch(0.52 0.004 286.375)",
+          "oklch(0.65 0.004 286.375)",
+          "oklch(0.77 0.003 286.375)",
+          "oklch(0.87 0.003 286.375)",
+          "oklch(0.95 0.002 286.375)"
+        ]
+      },
+      "graphite-ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "oklch(0.141 0.005 285.823)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 285.823)",
+          "oklch(0.27 0.006 285.823)",
+          "oklch(0.39 0.007 285.823)",
+          "oklch(0.52 0.007 285.823)",
+          "oklch(0.65 0.006 285.823)",
+          "oklch(0.77 0.005 285.823)",
+          "oklch(0.87 0.003 285.823)",
+          "oklch(0.95 0.002 285.823)"
+        ]
+      },
+      "pewter-ink": {
+        "role": "neutral",
+        "displayName": "Pewter Ink",
+        "canonical": "oklch(0.46 0.012 285.9)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 285.9)",
+          "oklch(0.27 0.009 285.9)",
+          "oklch(0.39 0.011 285.9)",
+          "oklch(0.52 0.012 285.9)",
+          "oklch(0.65 0.011 285.9)",
+          "oklch(0.77 0.009 285.9)",
+          "oklch(0.87 0.005 285.9)",
+          "oklch(0.95 0.002 285.9)"
+        ]
+      },
+      "hairline-light": {
+        "role": "neutral",
+        "displayName": "Hairline Light",
+        "canonical": "oklch(0.91 0.004 286.32)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 286.32)",
+          "oklch(0.27 0.004 286.32)",
+          "oklch(0.39 0.005 286.32)",
+          "oklch(0.52 0.005 286.32)",
+          "oklch(0.65 0.005 286.32)",
+          "oklch(0.77 0.004 286.32)",
+          "oklch(0.87 0.004 286.32)",
+          "oklch(0.95 0.002 286.32)"
+        ]
+      },
+      "focus-ring-light": {
+        "role": "neutral",
+        "displayName": "Focus Ring Light",
+        "canonical": "oklch(0.65 0.015 286.067)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 286.067)",
+          "oklch(0.27 0.01 286.067)",
+          "oklch(0.39 0.013 286.067)",
+          "oklch(0.52 0.015 286.067)",
+          "oklch(0.65 0.015 286.067)",
+          "oklch(0.77 0.011 286.067)",
+          "oklch(0.87 0.006 286.067)",
+          "oklch(0.95 0.003 286.067)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Overview hero identity heading only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Dedicated page headers across Experience, Commercial Work, System Analyst, and Contact."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Case study titles, commercial demo headings, analyst project titles, and card headers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default prose, experience highlights, card descriptions, and demo summaries."
+      },
+      "body-compact": {
+        "displayName": "Body Compact",
+        "purpose": "High-density case study Problem, Built, and Key Challenge narratives."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges, spec-strip field names, metadata captions, sidebar subtitles, and toggle labels."
+      },
+      "mono-metric": {
+        "displayName": "Mono Metric",
+        "purpose": "Tabular Geist Mono KPI values inside the 3-column case study metric strip."
+      },
+      "mono-code": {
+        "displayName": "Mono Code",
+        "purpose": "Case codes, architecture flow chips and operators, employment dates, URLs, pagination counters, and sidebar counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-ring",
+        "value": "0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent)",
+        "purpose": "Default 1px perimeter hairline on every Card component, replacing ambient drop shadows."
+      },
+      {
+        "name": "selector-xs",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Subtle grounding on the selected Experience role selector button."
+      },
+      {
+        "name": "tab-active-sm",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Slight surface separation for the active TabsTrigger pill inside a muted TabsList tray."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent)",
+        "purpose": "Keyboard focus-visible halo on buttons, badges, tabs, and toggle controls."
+      },
+      {
+        "name": "focus-ring-compact",
+        "value": "0 0 0 2px var(--ring)",
+        "purpose": "Compact 2px keyboard focus ring on sidebar menu items and experience tab selectors."
+      }
+    ],
+    "motion": [
+      {
+        "name": "page-reveal",
+        "value": "180ms cubic-bezier(0.19, 1, 0.22, 1)",
+        "purpose": "Subtle 4px vertical fade-in on route transitions (.page-enter), disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "sidebar-rail",
+        "value": "200ms linear",
+        "purpose": "Smooth width and offset collapse/expand transition for the desktop sidebar rail."
+      },
+      {
+        "name": "control-standard",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover, active, and focus transitions across buttons, tabs, badges, and toggles."
+      },
+      {
+        "name": "theme-switch",
+        "value": "0ms step-end",
+        "purpose": "Instant Dark/Light theme switching with transitions temporarily disabled for two frames to prevent color smear."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast monochrome primary CTA with inline trailing icon and 1px press feedback.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><span>Browse Enterprise Cases</span><svg class=\"ds-btn-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 8px 0 10px; border: 1px solid transparent; border-radius: 0.5rem; background: var(--primary, oklch(0.965 0.002 286.375)); color: var(--primary-foreground, oklch(0.141 0.005 285.823)); font-family: var(--font-sans, \"Geist Variable\", ui-sans-serif, system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; outline: none; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: color-mix(in oklab, var(--primary, oklch(0.965 0.002 286.375)) 80%, transparent); } .ds-btn-primary:focus-visible { border-color: var(--ring, oklch(0.556 0.014 286.067)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, oklch(0.556 0.014 286.067)) 50%, transparent); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; } .ds-btn-icon { width: 16px; height: 16px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline-bordered utility action used for live demo launches, external links, and case pagination.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\"><span>Open Live Demo</span><svg class=\"ds-btn-outline-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 0 6px 0 10px; border: 1px solid var(--input, oklch(1 0 0 / 14%)); border-radius: 0.4rem; background: color-mix(in oklab, var(--input, oklch(1 0 0 / 14%)) 30%, transparent); color: var(--foreground, oklch(0.985 0 0)); font-family: var(--font-sans, \"Geist Variable\", ui-sans-serif, system-ui, sans-serif); font-size: 0.8rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; outline: none; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-outline:hover { background: color-mix(in oklab, var(--input, oklch(1 0 0 / 14%)) 50%, transparent); } .ds-btn-outline:focus-visible { border-color: var(--ring, oklch(0.556 0.014 286.067)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, oklch(0.556 0.014 286.067)) 50%, transparent); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:disabled { opacity: 0.5; pointer-events: none; } .ds-btn-outline-icon { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Recessed zinc action button for tertiary navigation and commercial callout transitions.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><span>Inspect Case Studies</span><svg class=\"ds-btn-sec-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 8px 0 10px; border: 1px solid transparent; border-radius: 0.5rem; background: var(--secondary, oklch(0.225 0.006 285.885)); color: var(--secondary-foreground, oklch(0.985 0 0)); font-family: var(--font-sans, \"Geist Variable\", ui-sans-serif, system-ui, sans-serif); font-size: 0.875rem; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; outline: none; user-select: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background: color-mix(in oklch, var(--secondary, oklch(0.225 0.006 285.885)), var(--foreground, oklch(0.985 0 0)) 5%); } .ds-btn-secondary:focus-visible { border-color: var(--ring, oklch(0.556 0.014 286.067)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, oklch(0.556 0.014 286.067)) 50%, transparent); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:disabled { opacity: 0.5; pointer-events: none; } .ds-btn-sec-icon { width: 16px; height: 16px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Status & Metadata Badges",
+      "kind": "chip",
+      "refersTo": "badge-secondary",
+      "description": "Pill badges combining the sole emerald live-role dot, monospace case codes, and NDA internal indicators.",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge-live\"><span class=\"ds-status-dot\" aria-hidden=\"true\"></span><span>Full Stack Web Developer · PT Niramas Utama</span><span class=\"ds-badge-period\">(May 2026–Present)</span></span><span class=\"ds-badge-outline ds-badge-mono\">E1</span><span class=\"ds-badge-outline\"><svg class=\"ds-badge-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg><span>Internal App</span></span><span class=\"ds-badge-secondary\">Laravel 12</span></div>",
+      "css": ".ds-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--font-sans, \"Geist Variable\", ui-sans-serif, system-ui, sans-serif); } .ds-badge-live { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 1.3rem; background: var(--secondary, oklch(0.225 0.006 285.885)); color: var(--secondary-foreground, oklch(0.985 0 0)); font-size: 0.75rem; font-weight: 500; line-height: 1.4; } .ds-status-dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--status-live, oklch(0.723 0.175 162.48)); flex-shrink: 0; } .ds-badge-period { font-family: var(--font-mono, \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace); font-variant-numeric: tabular-nums; color: var(--muted-foreground, oklch(0.71 0.012 286.067)); } .ds-badge-outline { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 20px; padding: 2px 8px; border: 1px solid var(--border, oklch(1 0 0 / 10%)); border-radius: 1.3rem; background: transparent; color: var(--foreground, oklch(0.985 0 0)); font-size: 0.6875rem; font-weight: 500; white-space: nowrap; } .ds-badge-secondary { display: inline-flex; align-items: center; justify-content: center; height: 20px; padding: 2px 8px; border: 1px solid transparent; border-radius: 1.3rem; background: var(--secondary, oklch(0.225 0.006 285.885)); color: var(--secondary-foreground, oklch(0.985 0 0)); font-size: 0.6875rem; font-weight: 500; white-space: nowrap; } .ds-badge-mono { font-family: var(--font-mono, \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace); font-variant-numeric: tabular-nums; } .ds-badge-icon { width: 12px; height: 12px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Sidebar Navigation Rail",
+      "kind": "nav",
+      "refersTo": "sidebar-item-active",
+      "description": "Persistent left rail housing the ED monogram header, active/resting route buttons, and mono tabular counts.",
+      "html": "<nav class=\"ds-sidebar\" aria-label=\"Portfolio navigation\"><div class=\"ds-sidebar-brand\"><div class=\"ds-monogram\">ED</div><div class=\"ds-brand-copy\"><span class=\"ds-brand-name\">Eric Dallan</span><span class=\"ds-brand-sub\">Full Stack Developer</span></div></div><div class=\"ds-sidebar-divider\"></div><ul class=\"ds-sidebar-menu\"><li class=\"ds-sidebar-li\"><a href=\"#overview\" class=\"ds-sidebar-btn ds-sidebar-btn-active\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></svg><span>Overview</span><span class=\"ds-nav-badge\">Home</span></a></li><li class=\"ds-sidebar-li\"><a href=\"#enterprise\" class=\"ds-sidebar-btn\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/></svg><span>Enterprise</span><span class=\"ds-nav-badge ds-nav-badge-mono\">E1–E5</span></a></li></ul></nav>",
+      "css": ".ds-sidebar { width: 256px; padding: 12px; border: 1px solid var(--sidebar-border, oklch(1 0 0 / 9%)); border-radius: 0.7rem; background: var(--sidebar, oklch(0.148 0.004 285.823)); color: var(--sidebar-foreground, oklch(0.985 0 0)); font-family: var(--font-sans, \"Geist Variable\", ui-sans-serif, system-ui, sans-serif); } .ds-sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 4px; } .ds-monogram { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 0.4rem; background: var(--primary, oklch(0.965 0.002 286.375)); color: var(--primary-foreground, oklch(0.141 0.005 285.823)); font-family: var(--font-mono, \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace); font-size: 0.75rem; font-weight: 600; flex-shrink: 0; } .ds-brand-copy { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; min-width: 0; } .ds-brand-name { font-size: 0.875rem; font-weight: 600; } .ds-brand-sub { font-size: 0.75rem; color: var(--muted-foreground, oklch(0.71 0.012 286.067)); } .ds-sidebar-divider { height: 1px; margin: 10px 0; background: var(--border, oklch(1 0 0 / 10%)); } .ds-sidebar-menu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; } .ds-sidebar-li { position: relative; } .ds-sidebar-btn { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 0.4rem; color: var(--sidebar-foreground, oklch(0.985 0 0)); font-size: 0.875rem; font-weight: 400; text-decoration: none; outline: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-sidebar-btn:hover { background: var(--sidebar-accent, oklch(0.22 0.006 285.885)); color: var(--sidebar-accent-foreground, oklch(0.985 0 0)); } .ds-sidebar-btn:focus-visible { box-shadow: 0 0 0 2px var(--sidebar-ring, oklch(0.556 0.014 286.067)); } .ds-sidebar-btn:active { background: var(--sidebar-accent, oklch(0.22 0.006 285.885)); } .ds-sidebar-btn-active { background: var(--sidebar-accent, oklch(0.22 0.006 285.885)); color: var(--sidebar-accent-foreground, oklch(0.985 0 0)); font-weight: 500; } .ds-nav-icon { width: 16px; height: 16px; flex-shrink: 0; } .ds-nav-badge { margin-left: auto; font-size: 0.6875rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--sidebar-foreground, oklch(0.985 0 0)); opacity: 0.8; } .ds-nav-badge-mono { font-family: var(--font-mono, \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace); }"
+    },
+    {
+      "name": "Case Study Tab Bar",
+      "kind": "nav",
+      "refersTo": "tabs-list",
+      "description": "Recessed horizontal tab bar pairing monospace case codes with concise titles for zero-scroll switching.",
+      "html": "<div class=\"ds-tabs-list\" role=\"tablist\" aria-label=\"Enterprise cases\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-tab-trigger ds-tab-active\"><span class=\"ds-tab-code\">E1</span><span>GIS Logistics Analytics</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab-trigger\"><span class=\"ds-tab-code\">E2</span><span>Master Data Governance</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab-trigger\"><span class=\"ds-tab-code\">E3</span><span>Multi-Entity Audit</span></button></div>",
+      "css": ".ds-tabs-list { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px; border-radius: 0.5rem; background: var(--muted, oklch(0.225 0.006 285.885)); font-family: var(--font-sans, \"Geist Variable\", ui-sans-serif, system-ui, sans-serif); } .ds-tab-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid transparent; border-radius: 0.4rem; background: transparent; color: var(--muted-foreground, oklch(0.71 0.012 286.067)); font-size: 0.875rem; font-weight: 500; line-height: 1.25; white-space: nowrap; cursor: pointer; outline: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-tab-trigger:hover { color: var(--foreground, oklch(0.985 0 0)); } .ds-tab-trigger:focus-visible { border-color: var(--ring, oklch(0.556 0.014 286.067)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, oklch(0.556 0.014 286.067)) 50%, transparent); } .ds-tab-trigger:active { transform: translateY(0.5px); } .ds-tab-active { border-color: var(--input, oklch(1 0 0 / 14%)); background: color-mix(in oklab, var(--input, oklch(1 0 0 / 14%)) 30%, transparent); color: var(--foreground, oklch(0.985 0 0)); box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); } .ds-tab-code { font-family: var(--font-mono, \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace); font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--muted-foreground, oklch(0.71 0.012 286.067)); }"
+    },
+    {
+      "name": "Case Study Metric Strip Card",
+      "kind": "card",
+      "refersTo": "card-compact",
+      "description": "Compact hairline-ringed KPI card dividing three tabular-numeral Geist Mono metrics with vertical hairlines.",
+      "html": "<div class=\"ds-metric-card\"><div class=\"ds-metric-header\">Result</div><div class=\"ds-metric-grid\"><div class=\"ds-metric-cell\"><span class=\"ds-metric-val\">5</span><span class=\"ds-metric-label\">Internal Systems</span></div><div class=\"ds-metric-cell\"><span class=\"ds-metric-val\">100%</span><span class=\"ds-metric-label\">Audit Traceability</span></div><div class=\"ds-metric-cell\"><span class=\"ds-metric-val\">2</span><span class=\"ds-metric-label\">Live Public Demos</span></div></div></div>",
+      "css": ".ds-metric-card { overflow: hidden; border-radius: 0.7rem; background: var(--card, oklch(0.165 0.005 285.823)); color: var(--card-foreground, oklch(0.985 0 0)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground, oklch(0.985 0 0)) 10%, transparent); font-family: var(--font-sans, \"Geist Variable\", ui-sans-serif, system-ui, sans-serif); } .ds-metric-header { padding: 8px 12px; border-bottom: 1px solid var(--border, oklch(1 0 0 / 10%)); font-size: 0.875rem; font-weight: 500; line-height: 1.375; } .ds-metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .ds-metric-cell { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-left: 1px solid var(--border, oklch(1 0 0 / 10%)); } .ds-metric-cell:first-child { border-left: none; } .ds-metric-val { font-family: var(--font-mono, \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace); font-size: 1rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: var(--foreground, oklch(0.985 0 0)); } .ds-metric-label { font-size: 0.6875rem; line-height: 1.35; color: var(--muted-foreground, oklch(0.71 0.012 286.067)); }"
+    },
+    {
+      "name": "Architecture Flow Schematic",
+      "kind": "custom",
+      "refersTo": "flow-node",
+      "description": "Signature pipeline block visualizing enterprise architecture steps as recessed Geist Mono chips linked by inline operators.",
+      "html": "<div class=\"ds-flow-card\"><div class=\"ds-flow-title\">Architecture Flow</div><div class=\"ds-flow-group\"><span class=\"ds-flow-label\">Approval Pipeline</span><div class=\"ds-flow-row\"><span class=\"ds-flow-node\">Draft Request</span><span class=\"ds-flow-op\" aria-hidden=\"true\">→</span><span class=\"ds-flow-node\">Validation Queue</span><span class=\"ds-flow-op\" aria-hidden=\"true\">→</span><span class=\"ds-flow-node\">Multi-Tier Signoff</span><span class=\"ds-flow-op\" aria-hidden=\"true\">→</span><span class=\"ds-flow-node\">Immutable Audit Log</span></div></div></div>",
+      "css": ".ds-flow-card { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 0.7rem; background: var(--card, oklch(0.165 0.005 285.823)); color: var(--card-foreground, oklch(0.985 0 0)); box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground, oklch(0.985 0 0)) 10%, transparent); font-family: var(--font-sans, \"Geist Variable\", ui-sans-serif, system-ui, sans-serif); } .ds-flow-title { font-size: 0.875rem; font-weight: 500; line-height: 1.375; } .ds-flow-group { display: flex; flex-direction: column; gap: 4px; } .ds-flow-label { font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground, oklch(0.71 0.012 286.067)); } .ds-flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; } .ds-flow-node { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 0.4rem; background: var(--muted, oklch(0.225 0.006 285.885)); color: var(--foreground, oklch(0.985 0 0)); font-family: var(--font-mono, \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace); font-size: 0.75rem; line-height: 1.4; white-space: nowrap; } .ds-flow-op { font-family: var(--font-mono, \"Geist Mono Variable\", ui-monospace, SFMono-Regular, monospace); font-size: 0.75rem; color: var(--muted-foreground, oklch(0.71 0.012 286.067)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Dossier",
+    "overview": "This portfolio behaves like an operational developer workspace rather than a marketing brochure. Built with shadcn/ui (`radix-nova`) on React and Tailwind CSS v4, it replaces long single-page scrolls with six dedicated, low-scroll routes hosted inside a persistent sidebar shell. Every screen prioritizes rapid scanning for technical recruiters and engineering managers: clear hierarchy, concrete architecture schematics, tabular metrics, and zero decorative chrome.\n\nThe visual system is dark-first with full light-mode parity, anchored by perceptual OKLCH cool-zinc surfaces (refined from raw zinc hex references into calibrated OKLCH lightness steps around hue 286). It deliberately rejects neon-terminal clichés, decorative gradients, background glows, eyebrow kickers, and lifted drop-shadow cards. Color appears in only one place: an emerald dot signaling an active current role, leaving monochrome contrast and hairline rules to carry every structural distinction.",
+    "keyCharacteristics": [
+      "Dark-first monochrome cool-zinc palette in perceptual OKLCH with instant, zero-smear light-mode parity.",
+      "Persistent 256px desktop sidebar navigation rail (collapsing to a 48px icon rail and a 288px mobile sheet) paired with a 56px sticky breadcrumb header.",
+      "Tight information density engineered so Overview, Experience, Enterprise, Commercial, System Analyst, and Contact fit cleanly within 1–2 viewports.",
+      "Dual-face Geist typography pairing variable geometric sans-serif prose with strict functional Geist Mono for tabular metrics, codes, dates, URLs, and flow schematics.",
+      "Flat tonal surface stepping and 1px hairline dividers in place of decorative shadows or ambient gradients."
+    ],
+    "rules": [
+      {
+        "name": "The Single-Chroma Status Rule",
+        "body": "Chromatic color is prohibited across layout chrome, buttons, headings, and badges; only the 8px live status dot (`--status-live`) may carry non-neutral hue, making active employment status immediately scannable without competing with technical proof.",
+        "section": "colors"
+      },
+      {
+        "name": "The Perceptual Zinc Parity Rule",
+        "body": "Every semantic CSS custom property (`--background`, `--card`, `--muted`, `--foreground`, `--muted-foreground`, `--border`, `--status-live`) must ship calibrated OKLCH values in both `.dark` and `:root` so switching themes preserves exact contrast hierarchy without per-component color overrides.",
+        "section": "colors"
+      },
+      {
+        "name": "The Functional Mono Rule",
+        "body": "Geist Mono is reserved exclusively for machine-like data — case codes, KPI metrics, date ranges, URLs, architecture flow nodes, and tabular counts — and is never used as a decorative heading or prose typeface. Audit test: removing `font-mono` from any non-data heading should leave zero matches across `src/pages/`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Tonal Step Rule",
+        "body": "Structural cards, divided lists, and alerts never carry ambient drop shadows; depth comes exclusively from 1px hairlines and deliberate OKLCH lightness increments (`0.13` → `0.148` → `0.165` → `0.225` in dark mode). Subtle elevation shadows (`shadow-xs`, `shadow-sm`) are permitted only on active segmented tab/selector states.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the calibrated OKLCH semantic tokens in `src/index.css` (`--background`, `--card`, `--muted`, `--border`, `--foreground`, `--muted-foreground`, `--status-live`) for all surfaces, borders, and text so Dark and Light themes stay in exact parity.",
+      "Do restrict Geist Mono (`font-mono tabular-nums`) to structured data: case codes (`E1`–`E5`, `01`–`05`), KPI metrics, employment dates, URLs, architecture flow chips, and sidebar counts.",
+      "Do separate dense multi-item content inside cards using `1px` `Separator` or `divide-y` / `divide-x` hairlines rather than nesting bordered cards inside cards.",
+      "Do size primary workspace containers with `max-w-6xl` (`1152px`) and organize multi-case pages through instant `Tabs` plus keyboard `ArrowLeft`/`ArrowRight` navigation to keep views within 1–2 viewports.",
+      "Do preserve `prefers-reduced-motion` fallbacks (`animation: none` on `.page-enter`) and maintain `focus-visible` ring styles (`3px` halo or `2px` compact ring) on every interactive element.",
+      "Do maintain full `EN` and `ID` localization across every new label, badge, tooltip, and breadcrumb added to the workspace."
+    ],
+    "donts": [
+      "Don't introduce chromatic accents (blue links, purple gradients, neon highlights, or colored badges) outside the single `8px` emerald `--status-live` dot.",
+      "Don't add drop shadows (`shadow-md`, `shadow-lg`, or colored glows) to structural cards, list shells, or the sticky header; keep shadows limited to `shadow-xs` / `shadow-sm` on active selector and tab states.",
+      "Don't place uppercase eyebrow kickers above page `<h1>` headings or decorate prose headings with Geist Mono.",
+      "Don't replace Lucide SVG icons with Unicode glyphs or emoji, and don't add decorative stock imagery or placeholder illustrations where verified project artifacts are absent.",
+      "Don't stack all case studies vertically in a long single-page scroll; route each top-level section to its own dedicated page in the sidebar shell."
+    ]
+  }
+}
