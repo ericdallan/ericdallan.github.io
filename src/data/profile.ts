@@ -262,12 +262,13 @@ export const UI_COPY = {
   arcadePage: {
     title: { en: "Arcade", id: "Arcade" },
     subtitle: {
-      en: "Five interactive minigames — featuring enterprise SLA & SAP challenges from my current work alongside classic arcade games.",
-      id: "Lima minigame interaktif — mulai dari simulasi SLA & SAP yang terinspirasi dari kerjaan saat ini sampai game klasik.",
+      en: "Six interactive minigames — enterprise SLA & SAP challenges from my current work alongside pixel RPG and arcade classics.",
+      id: "Enam minigame interaktif — mulai dari simulasi SLA & SAP kerjaan saat ini sampai pixel RPG dan game klasik.",
     },
     dispatchTab: { en: "Ops Dispatch", id: "Ops Dispatch" },
     sapTab: { en: "SAP 40-Char", id: "SAP 40-Char" },
     auditTab: { en: "Audit Catch", id: "Audit Catch" },
+    rpgTab: { en: "Pixel RPG", id: "Pixel RPG" },
     hopperTab: { en: "Bug Hopper", id: "Bug Hopper" },
     snakeTab: { en: "Snake", id: "Snake" },
     controlsHeading: { en: "Controls & Rules", id: "Kontrol & Aturan" },

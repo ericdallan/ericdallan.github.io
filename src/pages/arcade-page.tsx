@@ -10,6 +10,7 @@ import {
 import { AuditCatch } from "@/components/arcade/audit-catch"
 import { BugHopper } from "@/components/arcade/bug-hopper"
 import { OpsDispatch } from "@/components/arcade/ops-dispatch"
+import { PixelRpg } from "@/components/arcade/pixel-rpg"
 import { SapPrefixSprint } from "@/components/arcade/sap-prefix-sprint"
 import { TerminalSnake } from "@/components/arcade/terminal-snake"
 import { Badge } from "@/components/ui/badge"
@@ -27,7 +28,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useLanguage } from "@/context/language-context"
 import { UI_COPY } from "@/data/profile"
 
-type ArcadeTab = "dispatch" | "sap" | "audit" | "hopper" | "snake"
+type ArcadeTab = "dispatch" | "sap" | "audit" | "rpg" | "hopper" | "snake"
 
 interface GameGuide {
   title: { en: string; id: string }
@@ -129,6 +130,32 @@ const GAME_GUIDES: Record<ArcadeTab, GameGuide> = {
       label: { en: "Inspect 01 POS Sync Engine", id: "Lihat Studi Kasus 01 POS Sync" },
     },
   },
+  rpg: {
+    title: { en: "Pixel Quest RPG", id: "Pixel Quest RPG" },
+    summary: {
+      en: "Turn-based top-down pixel dungeon RPG — slash bug slimes and floor bosses, loot chests, level up, and descend deeper.",
+      id: "RPG dungeon pixel top-down — tebas bug slime & boss tiap lantai, buka peti loot, naik level, dan masuk ke lantai lebih dalam.",
+    },
+    keys: ["↑", "↓", "←", "→", "Space"],
+    keyNote: {
+      en: "Bump into adjacent enemies or press Space to slash all nearby bugs.",
+      id: "Tabrak musuh di sebelah atau tekan Spasi untuk menebas semua bug di sekitar.",
+    },
+    rules: {
+      en: [
+        "Clear all bugs on the floor to unlock the GO portal",
+        "Step on chests for +25 HP potions or +3 ATK blades",
+        "Earn XP to level up (full HP restore + permanent ATK)",
+        "Deepest floor reached is saved automatically",
+      ],
+      id: [
+        "Kalahkan semua bug di lantai untuk membuka portal GO",
+        "Ambil peti untuk potion +25 HP atau pedang +3 ATK",
+        "Kumpulkan XP untuk naik level (HP penuh + bonus ATK)",
+        "Lantai terdalam tersimpan otomatis di browser",
+      ],
+    },
+  },
   hopper: {
     title: { en: "Bug Hopper", id: "Bug Hopper" },
     summary: {
@@ -181,7 +208,14 @@ const GAME_GUIDES: Record<ArcadeTab, GameGuide> = {
   },
 }
 
-const VALID_TABS: ArcadeTab[] = ["dispatch", "sap", "audit", "hopper", "snake"]
+const VALID_TABS: ArcadeTab[] = [
+  "dispatch",
+  "sap",
+  "audit",
+  "rpg",
+  "hopper",
+  "snake",
+]
 
 export function ArcadePage() {
   const { locale, t } = useLanguage()
@@ -216,6 +250,9 @@ export function ArcadePage() {
           </TabsTrigger>
           <TabsTrigger value="audit" className="px-3 py-1.5">
             {t(copy.auditTab)}
+          </TabsTrigger>
+          <TabsTrigger value="rpg" className="px-3 py-1.5">
+            {t(copy.rpgTab)}
           </TabsTrigger>
           <TabsTrigger value="hopper" className="px-3 py-1.5">
             {t(copy.hopperTab)}
@@ -252,6 +289,9 @@ export function ArcadePage() {
               </TabsContent>
               <TabsContent value="audit" className="mt-0">
                 <AuditCatch />
+              </TabsContent>
+              <TabsContent value="rpg" className="mt-0">
+                <PixelRpg />
               </TabsContent>
               <TabsContent value="hopper" className="mt-0">
                 <BugHopper />
