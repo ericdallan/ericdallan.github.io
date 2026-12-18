@@ -6,9 +6,11 @@ import {
   ExternalLinkIcon,
   FolderKanbanIcon,
   GlobeIcon,
+  HeadphonesIcon,
   MoonIcon,
   PrinterIcon,
   SearchIcon,
+  SkipForwardIcon,
   SunIcon,
 } from "lucide-react"
 import { toast } from "sonner"
@@ -28,6 +30,7 @@ import {
 } from "@/components/ui/command"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { useLanguage } from "@/context/language-context"
+import { useLofi } from "@/context/lofi-context"
 import { COMMERCIAL_CASES, LIVE_DEMOS } from "@/data/commercial"
 import { ENTERPRISE_CASES } from "@/data/enterprise-cases"
 import { NAV_ITEMS } from "@/data/navigation"
@@ -37,6 +40,7 @@ export function CommandMenu() {
   const [open, setOpen] = React.useState(false)
   const navigate = useNavigate()
   const { locale, setLocale, t } = useLanguage()
+  const { currentTrack, isPlaying, togglePlay, nextTrack } = useLofi()
   const { theme, setTheme } = useTheme()
   const copy = UI_COPY.commandPalette
   const resolvedTheme = theme === "light" ? "light" : "dark"
@@ -188,6 +192,21 @@ export function CommandMenu() {
                 <CommandShortcut className="font-mono">
                   {PROFILE.email}
                 </CommandShortcut>
+              </CommandItem>
+              <CommandItem onSelect={() => runAction(() => togglePlay())}>
+                <HeadphonesIcon />
+                <span>
+                  {t(copy.actions.lofiToggle)} — {currentTrack.title}
+                </span>
+                <CommandShortcut>
+                  {isPlaying
+                    ? t(UI_COPY.lofiPlayer.playing)
+                    : t(UI_COPY.lofiPlayer.paused)}
+                </CommandShortcut>
+              </CommandItem>
+              <CommandItem onSelect={() => runAction(() => nextTrack())}>
+                <SkipForwardIcon />
+                <span>{t(copy.actions.lofiNext)}</span>
               </CommandItem>
               <CommandItem
                 onSelect={() =>

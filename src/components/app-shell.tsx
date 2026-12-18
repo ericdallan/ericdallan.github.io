@@ -4,6 +4,7 @@ import { MapPinIcon } from "lucide-react"
 import { cn } from "cn"
 
 import { CommandMenu } from "@/components/command-menu"
+import { SidebarLofiPlayer } from "@/components/lofi-player"
 import { WorkspaceControls } from "@/components/workspace-controls"
 import {
   Breadcrumb,
@@ -126,8 +127,9 @@ export function AppShell() {
 
         <Separator />
 
-        <SidebarFooter className="p-3 group-data-[collapsible=icon]:hidden">
-          <div className="flex flex-col gap-1.5 rounded-lg border border-brand-border bg-brand-soft/60 px-2.5 py-2">
+        <SidebarFooter className="flex flex-col gap-2 p-3 group-data-[collapsible=icon]:p-2">
+          <SidebarLofiPlayer />
+          <div className="flex flex-col gap-1 rounded-lg border border-brand-border bg-brand-soft/60 px-2.5 py-2 group-data-[collapsible=icon]:hidden">
             <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 aria-hidden="true"
