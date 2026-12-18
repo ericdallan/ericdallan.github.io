@@ -2,6 +2,43 @@ import type { CaseStudy, LiveDemoItem } from "@/types/portfolio"
 
 export const LIVE_DEMOS: LiveDemoItem[] = [
   {
+    id: "sibkat-cianjur",
+    tag: { en: "Demo · Dummy Data", id: "Demo · Data Dummy" },
+    title: {
+      en: "SIBKAT Cianjur — Regional Asset & GIS Portal",
+      id: "SIBKAT Cianjur — Portal Aset & GIS Daerah",
+    },
+    description: {
+      en: "Independent demo prototype for regional asset mapping, maintenance tracking, and public aspirations — built with Laravel 13, Inertia.js v2, React 19, and Leaflet GeoJSON.",
+      id: "Prototipe demo mandiri untuk pemetaan aset daerah, pelacakan pemeliharaan, dan aspirasi publik — dibangun dengan Laravel 13, Inertia.js v2, React 19, dan peta Leaflet GeoJSON.",
+    },
+    disclaimer: {
+      en: "Note: Demo app running on seeded dummy data — not an official portal and not used in production by local government (Pemda).",
+      id: "Catatan: Aplikasi demo dengan data dummy — bukan portal resmi dan belum/tidak digunakan oleh Pemda.",
+    },
+    features: {
+      en: [
+        "32-District GeoJSON Map",
+        "3-Level Drill-Down",
+        "Chart.js Analytics",
+        "Citizen Aspirations + CAPTCHA",
+        "Scoped RBAC & Audit Log",
+        "CSV/JSON Export",
+      ],
+      id: [
+        "Peta GeoJSON 32 Kecamatan",
+        "Drill-Down 3 Tingkat",
+        "Analitik Chart.js",
+        "Aspirasi Publik + CAPTCHA",
+        "RBAC Wilayah & Audit Log",
+        "Export CSV/JSON",
+      ],
+    },
+    href: "https://bkad-cianjur.vercel.app/",
+    urlLabel: { en: "bkad-cianjur.vercel.app", id: "bkad-cianjur.vercel.app" },
+    ctaLabel: { en: "Open live demo", id: "Buka demo langsung" },
+  },
+  {
     id: "akun-digi",
     tag: { en: "Accounting App", id: "Aplikasi Akuntansi" },
     title: { en: "inni Akun Digi", id: "inni Akun Digi" },
@@ -607,6 +644,146 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
         label: {
           en: "Each copy tied to a specific client device",
           id: "Setiap salinan terkunci ke perangkat klien tertentu",
+        },
+      },
+    ],
+  },
+  {
+    slug: "sibkat-cianjur",
+    code: "06",
+    tabLabel: { en: "SIBKAT GIS", id: "SIBKAT GIS" },
+    category: { en: "GovTech Concept · GIS Demo", id: "Konsep GovTech · Demo GIS" },
+    title: {
+      en: "SIBKAT Cianjur — Regional Asset GIS & Public Aspiration Platform",
+      id: "SIBKAT Cianjur — Sistem Informasi Aset Daerah & Aspirasi Publik",
+    },
+    scopeBadge: {
+      en: "Demo · Dummy Data",
+      id: "Demo · Data Dummy",
+    },
+    liveUrl: "https://bkad-cianjur.vercel.app/",
+    disclaimer: {
+      en: "Demo prototype populated with dummy data — not an official government system and not claimed to be used by local government (Pemda).",
+      id: "Aplikasi demo dengan data dummy — dibuat sebagai prototipe portofolio, bukan sistem resmi dan belum/tidak digunakan oleh Pemda.",
+    },
+    problem: {
+      en: "Regional government asset inventories across 32 districts and 354+ villages lacked transparent geographic visibility, proactive maintenance scheduling for damaged assets, and an auditable channel for citizens to submit and track asset-related reports without exposing personal reporter details.",
+      id: "Data aset daerah di 32 kecamatan dan 354+ desa sebelumnya belum memiliki pemetaan geografis yang transparan, pengawasan jadwal pemeliharaan aset rusak yang terpusat, maupun kanal aspirasi warga yang bisa dilacak publik sambil tetap menjaga privasi pelapor.",
+    },
+    built: {
+      en: "Architected an end-to-end Laravel 13 + Inertia.js v2 + React 19 + TypeScript application combining a public transparency portal (Leaflet GeoJSON 32-district choropleth with 3-level District → Village → Asset drill-down, 4 Chart.js KPI visualizations, CSV/JSON public exports, and CAPTCHA-protected citizen aspirations with GPS MapPicker, auto-ticket ASP-YYYY-XXXX, masked reporter identity, and follow-up timeline) with a full BKAD Admin suite (executive 6-month maintenance trends, bulk CSV asset import, auto-condition update on completed maintenance, 3-role district-scoped RBAC, runtime encrypted SMTP + queued email templates, and permanent audit logs).",
+      id: "Membangun aplikasi terpadu Laravel 13 + Inertia.js v2 + React 19 + TypeScript yang menggabungkan portal publik (peta choropleth GeoJSON 32 kecamatan dengan drill-down 3 tingkat Kecamatan → Desa → Aset, 4 grafik Chart.js, export CSV/JSON, serta formulir aspirasi warga dengan MapPicker GPS, CAPTCHA sesi, tiket otomatis ASP-YYYY-XXXX, masking privasi pelapor, dan riwayat tindak lanjut) dengan panel Admin BKAD (tren biaya maintenance 6 bulan, bulk import CSV, auto-update kondisi aset saat maintenance selesai, RBAC 3 peran berbasis wilayah, SMTP terenkripsi + antrean email, serta audit log permanen).",
+    },
+    flowHeading: { en: "Architecture Flow", id: "Alur Arsitektur" },
+    flows: [
+      {
+        label: { en: "Public GIS & Aspiration Flow", id: "Alur GIS & Aspirasi Publik" },
+        steps: {
+          en: [
+            "32-District GeoJSON",
+            "3-Level Drill-Down",
+            "MapPicker + CAPTCHA",
+            "Ticket ASP-YYYY-XXXX",
+            "Masked Public Timeline",
+          ],
+          id: [
+            "GeoJSON 32 Kecamatan",
+            "Drill-Down 3 Tingkat",
+            "MapPicker + CAPTCHA",
+            "Tiket ASP-YYYY-XXXX",
+            "Riwayat Publik Aman",
+          ],
+        },
+      },
+      {
+        label: { en: "Admin Governance & Serverless Preview", id: "Tata Kelola Admin & Preview Vercel" },
+        steps: {
+          en: [
+            "Scoped 3-Role RBAC",
+            "Bulk CSV & Maintenance",
+            "Auto-Set Status Baik",
+            "Encrypted SMTP Queue",
+            "Audit Logs",
+          ],
+          id: [
+            "RBAC 3 Peran Wilayah",
+            "Import CSV & Maintenance",
+            "Auto-Update Status Baik",
+            "Antrean Email SMTP",
+            "Audit Log",
+          ],
+        },
+      },
+    ],
+    extraSection: {
+      label: { en: "Key Capabilities", id: "Fitur Utama" },
+      items: {
+        en: [
+          "32 Districts & 354+ Villages GIS",
+          "Session CAPTCHA & Rate Limiting",
+          "Auto-Condition Update on Maintenance",
+          "Runtime Encrypted SMTP + Queue Jobs",
+          "CSV / JSON Export & Print Reports",
+          "Serverless Vercel PHP + Auto-Seed SQLite",
+        ],
+        id: [
+          "GIS 32 Kecamatan & 354+ Desa",
+          "CAPTCHA Sesi & Rate Limiting",
+          "Auto-Update Kondisi saat Maintenance",
+          "SMTP Terenkripsi + Antrean Email",
+          "Export CSV / JSON & Cetak Laporan",
+          "Preview Vercel PHP + Auto-Seed SQLite",
+        ],
+      },
+    },
+    challenge: {
+      en: "Running a full Laravel 13 + Inertia React 19 application seamlessly both on local MySQL (Laragon) and as an always-live serverless preview on Vercel without breaking local config. Solved with isolated Vercel PHP bootstrap configuration that auto-migrates and seeds an ephemeral SQLite store on cold start while preserving MySQL + database queues for production deployments, paired with PHPUnit 11 unit/feature test coverage.",
+      id: "Menjalankan aplikasi penuh Laravel 13 + Inertia React 19 secara mulus baik di MySQL lokal (Laragon) maupun sebagai live preview serverless di Vercel tanpa mengganggu konfigurasi lokal. Diselesaikan lewat bootstrap preview Vercel terpisah yang otomatis menjalankan migrasi & seeder SQLite saat cold start sambil tetap mendukung MySQL + queue worker di produksi, dilengkapi pengujian PHPUnit 11.",
+    },
+    stack: {
+      en: [
+        "PHP 8.3 / Laravel 13",
+        "Inertia.js v2",
+        "React 19 / TypeScript",
+        "Tailwind CSS 4",
+        "Radix UI",
+        "Leaflet.js + GeoJSON",
+        "Chart.js",
+        "MySQL / SQLite",
+        "PHPUnit 11",
+      ],
+      id: [
+        "PHP 8.3 / Laravel 13",
+        "Inertia.js v2",
+        "React 19 / TypeScript",
+        "Tailwind CSS 4",
+        "Radix UI",
+        "Leaflet.js + GeoJSON",
+        "Chart.js",
+        "MySQL / SQLite",
+        "PHPUnit 11",
+      ],
+    },
+    metrics: [
+      {
+        value: { en: "32 / 354+", id: "32 / 354+" },
+        label: {
+          en: "Districts & villages mapped on GeoJSON",
+          id: "Kecamatan & desa terpetakan di GeoJSON",
+        },
+      },
+      {
+        value: { en: "3 Roles", id: "3 Peran" },
+        label: {
+          en: "District-scoped RBAC + Audit Logs",
+          id: "RBAC berbasis wilayah + Audit Log",
+        },
+      },
+      {
+        value: { en: "Demo", id: "Demo" },
+        label: {
+          en: "Vercel preview running on dummy data",
+          id: "Preview Vercel menggunakan data dummy",
         },
       },
     ],

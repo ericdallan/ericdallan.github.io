@@ -66,6 +66,8 @@ export interface CaseStudy {
   title: LocalizedText
   scopeBadge?: LocalizedText
   isInternal?: boolean
+  liveUrl?: string
+  disclaimer?: LocalizedText
   problem: LocalizedText
   built: LocalizedText
   flowHeading: LocalizedText
@@ -88,6 +90,7 @@ export interface LiveDemoItem {
   href: string
   urlLabel: LocalizedText
   ctaLabel: LocalizedText
+  disclaimer?: LocalizedText
 }
 
 export interface AnalystProject {

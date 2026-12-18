@@ -4,6 +4,7 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   CircleAlertIcon,
+  ExternalLinkIcon,
   GaugeIcon,
   GitBranchIcon,
   LayersIcon,
@@ -181,7 +182,20 @@ export function CaseStudyView({
                 <GitBranchIcon className="size-3.5 text-brand" />
                 <span>{t(study.flowHeading)}</span>
               </CardTitle>
-              <CardAction>
+              <CardAction className="flex items-center gap-1.5">
+                {study.liveUrl && (
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    asChild
+                    className="border-brand-border bg-brand-soft text-brand hover:bg-brand-soft/80 hover:text-brand"
+                  >
+                    <a href={study.liveUrl} target="_blank" rel="noreferrer">
+                      {t(labels.openLiveDemo)}
+                      <ExternalLinkIcon data-icon="inline-end" />
+                    </a>
+                  </Button>
+                )}
                 <ArchitectureSimulatorDialog slug={study.slug} />
               </CardAction>
             </CardHeader>
@@ -271,7 +285,11 @@ export function CaseStudyView({
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-2">
         <div className="max-w-xl text-xs text-muted-foreground">
-          {study.isInternal ? t(labels.internalNote) : null}
+          {study.disclaimer
+            ? t(study.disclaimer)
+            : study.isInternal
+              ? t(labels.internalNote)
+              : null}
         </div>
         <div className="flex items-center gap-2">
           <Button

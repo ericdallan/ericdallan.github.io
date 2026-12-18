@@ -68,11 +68,17 @@ export const PROFILE_FACTS: ProfileFact[] = [
   },
   {
     label: { en: "Core Stack", id: "Teknologi Utama" },
-    value: { en: "Laravel · PHP · MySQL · Leaflet", id: "Laravel · PHP · MySQL · Leaflet" },
+    value: {
+      en: "Laravel 13 · React · MySQL · Leaflet",
+      id: "Laravel 13 · React · MySQL · Leaflet",
+    },
   },
   {
     label: { en: "Portfolio Scope", id: "Isi Portofolio" },
-    value: { en: "10 Case Studies · 2 Live Demos", id: "10 Studi Kasus · 2 Demo Publik" },
+    value: {
+      en: "11 Case Studies · 3 Live Demos",
+      id: "11 Studi Kasus · 3 Demo Publik",
+    },
   },
 ]
 
@@ -90,13 +96,13 @@ export const QUICK_ENTRIES: QuickEntry[] = [
   },
   {
     path: "/commercial",
-    title: { en: "Commercial Work", id: "Produk Komersial" },
-    count: { en: "Demos + 5", id: "Demo + 5" },
+    title: { en: "Projects & Demos", id: "Proyek & Demo" },
+    count: { en: "Demos + 6", id: "Demo + 6" },
     description: {
-      en: "Try inni Akun Digi & inni POS live, plus architecture deep-dives on POS sync locking, WAC valuation, software licensing, obfuscation, and desktop installers.",
-      id: "Coba langsung demo inni Akun Digi & inni POS, plus bedah arsitektur POS sync engine, stok WAC, sistem lisensi, proteksi kode, dan installer offline.",
+      en: "Try SIBKAT Cianjur (GIS asset portal), inni Akun Digi & inni POS live, plus 6 architecture deep-dives on GeoJSON GIS, POS sync, WAC, and licensing.",
+      id: "Coba langsung SIBKAT Cianjur (portal GIS aset), inni Akun Digi & inni POS, plus 6 bedah arsitektur GIS GeoJSON, POS sync, stok WAC, dan lisensi.",
     },
-    actionLabel: { en: "Open Commercial", id: "Buka Komersial" },
+    actionLabel: { en: "Open Projects & Demos", id: "Buka Proyek & Demo" },
     icon: FolderKanbanIcon,
   },
   {
@@ -218,14 +224,14 @@ export const UI_COPY = {
       id: "Buka halaman, studi kasus, demo, atau ubah preferensi dengan cepat.",
     },
     placeholder: {
-      en: "Search pages, case studies (E1–E5, 01–05), demos, or actions…",
-      id: "Cari halaman, studi kasus (E1–E5, 01–05), demo, atau aksi…",
+      en: "Search pages, case studies (E1–E5, 01–06), demos, or actions…",
+      id: "Cari halaman, studi kasus (E1–E5, 01–06), demo, atau aksi…",
     },
     empty: { en: "No matching results.", id: "Tidak ada hasil yang cocok." },
     groups: {
       pages: { en: "Pages", id: "Halaman" },
       enterprise: { en: "Enterprise Case Studies", id: "Studi Kasus Enterprise" },
-      commercial: { en: "Commercial Demos & Cases", id: "Demo & Kasus Komersial" },
+      commercial: { en: "Public Demos & Cases", id: "Demo Publik & Studi Kasus" },
       actions: { en: "Quick Actions", id: "Aksi Cepat" },
     },
     actions: {
@@ -290,6 +296,7 @@ export const UI_COPY = {
     },
     prevCase: { en: "Previous", id: "Sebelumnya" },
     nextCase: { en: "Next", id: "Berikutnya" },
+    openLiveDemo: { en: "Open Live Demo", id: "Buka Demo Live" },
   },
   experiencePage: {
     title: { en: "Work Experience", id: "Riwayat Pekerjaan" },
@@ -309,18 +316,18 @@ export const UI_COPY = {
     },
   },
   commercialPage: {
-    title: { en: "Commercial Products & Case Studies", id: "Produk Komersial & Studi Kasus" },
+    title: { en: "Live Demos & Engineering Cases", id: "Demo Langsung & Studi Kasus" },
     subtitle: {
-      en: "PT. Integrasindo Multi Kreasi (Feb 2025–May 2026) — try live demos, visit the product site, or inspect 5 architecture deep-dives.",
-      id: "PT. Integrasindo Multi Kreasi (Feb 2025–Mei 2026) — coba demo langsung, buka situs produk, atau bedah 5 studi kasus arsitektur.",
+      en: "Featured GIS concept demo (SIBKAT Cianjur, dummy data) and commercial accounting/POS products (inni Akun Digi & inni POS) — try live demos or inspect 6 case studies.",
+      id: "Demo konsep GIS aset daerah (SIBKAT Cianjur, data dummy) serta produk akuntansi & kasir komersial (inni Akun Digi & inni POS) — coba demo langsung atau bedah 6 studi kasus.",
     },
-    demosTab: { en: "Products & Demos (3)", id: "Produk & Demo (3)" },
-    casesTab: { en: "Engineering Cases (5)", id: "Studi Kasus (5)" },
+    demosTab: { en: "Live Demos & Products (4)", id: "Demo & Produk (4)" },
+    casesTab: { en: "Engineering Cases (6)", id: "Studi Kasus (6)" },
     casesCallout: {
-      en: "Inspect the backend engineering behind these products (POS sync locking, WAC inventory, licensing, protection, and offline desktop packaging).",
-      id: "Lihat arsitektur backend di balik produk ini (sinkronisasi POS, stok WAC, sistem lisensi, proteksi kode, dan installer offline).",
+      en: "Inspect the architecture behind these live apps (SIBKAT GIS & serverless preview, POS sync locking, WAC inventory, licensing, protection, and desktop packaging).",
+      id: "Lihat arsitektur di balik aplikasi live ini (SIBKAT GIS & preview serverless, sinkronisasi POS, stok WAC, lisensi, proteksi kode, dan installer offline).",
     },
-    inspectCases: { en: "Open 5 engineering cases", id: "Buka 5 studi kasus teknis" },
+    inspectCases: { en: "Open 6 engineering cases", id: "Buka 6 studi kasus teknis" },
   },
   analystPage: {
     title: { en: "System Analyst Portfolio", id: "Portofolio Analis Sistem" },

@@ -124,6 +124,30 @@ export function PrintableResume() {
       </section>
 
       <section className="print-avoid-break mb-3">
+        <SectionHeading>{t(headings.projects)}</SectionHeading>
+        <div className="flex flex-col gap-0.5 text-[9.3pt]">
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="font-bold text-[#09090b]">
+              {RESUME_DATA.featuredProject.name}
+            </span>
+            <a
+              href={RESUME_DATA.featuredProject.url}
+              className="shrink-0 text-[9pt] text-[#1d4ed8] underline"
+            >
+              {RESUME_DATA.featuredProject.urlLabel}
+            </a>
+          </div>
+          <p className="text-[#18181b]">
+            {t(RESUME_DATA.featuredProject.summary)}
+          </p>
+          <p className="text-[8.8pt] text-[#52525b]">
+            <span className="font-semibold text-[#27272a]">Stack: </span>
+            {RESUME_DATA.featuredProject.stack}
+          </p>
+        </div>
+      </section>
+
+      <section className="print-avoid-break mb-3">
         <SectionHeading>{t(headings.education)}</SectionHeading>
         <div className="flex flex-col gap-0.5 text-[9.4pt]">
           <div className="flex items-baseline justify-between gap-4">

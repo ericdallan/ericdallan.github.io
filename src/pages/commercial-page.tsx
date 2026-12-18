@@ -66,9 +66,9 @@ export function CommercialPage() {
               return (
                 <div
                   key={demo.id}
-                  className="flex flex-col gap-3 p-5 transition-colors hover:bg-muted/30 md:flex-row md:items-center md:justify-between md:gap-6"
+                  className="flex flex-col gap-2.5 p-4 transition-colors hover:bg-muted/30 md:flex-row md:items-center md:justify-between md:gap-6"
                 >
-                  <div className="flex max-w-2xl flex-col gap-2">
+                  <div className="flex max-w-2xl flex-col gap-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-base font-semibold tracking-tight text-foreground">
                         {t(demo.title)}
@@ -88,6 +88,11 @@ export function CommercialPage() {
                         </React.Fragment>
                       ))}
                     </div>
+                    {demo.disclaimer && (
+                      <p className="text-[11px] text-muted-foreground/85 italic">
+                        {t(demo.disclaimer)}
+                      </p>
+                    )}
                   </div>
 
                   <div className="flex shrink-0 flex-wrap items-center gap-3 md:flex-col md:items-end md:gap-2">

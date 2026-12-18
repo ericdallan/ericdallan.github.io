@@ -43,6 +43,7 @@ export const RESUME_DATA = {
     summary: { en: "SUMMARY", id: "RINGKASAN" },
     skills: { en: "TECHNICAL SKILLS", id: "KEAHLIAN TEKNIS" },
     experience: { en: "WORK EXPERIENCE", id: "PENGALAMAN KERJA" },
+    projects: { en: "SELECTED PROJECT", id: "PROYEK PILIHAN" },
     education: { en: "EDUCATION", id: "PENDIDIKAN" },
     certifications: { en: "CERTIFICATIONS", id: "SERTIFIKASI" },
     organization: { en: "ORGANIZATION EXPERIENCE", id: "PENGALAMAN ORGANISASI" },
@@ -58,7 +59,7 @@ export const RESUME_DATA = {
     },
     {
       label: { en: "Frameworks", id: "Framework" },
-      items: "Laravel, React, Tailwind CSS, Bootstrap",
+      items: "Laravel, Inertia.js, React, Tailwind CSS, Bootstrap",
     },
     {
       label: { en: "Tools", id: "Tools" },
@@ -75,7 +76,8 @@ export const RESUME_DATA = {
     },
     {
       label: { en: "Other", id: "Lainnya" },
-      items: "UML Diagrams, Google Docs/Sheets, REST APIs, Leaflet.js, OpenSpout",
+      items:
+        "UML Diagrams, Google Docs/Sheets, REST APIs, Leaflet.js, Chart.js, OpenSpout",
     },
   ] satisfies ResumeSkillRow[],
   experience: [
@@ -367,6 +369,16 @@ export const RESUME_DATA = {
       ],
     },
   ] as ResumeExperienceEntry[],
+  featuredProject: {
+    name: "SIBKAT Cianjur — Regional Asset GIS & Public Aspiration Prototype (Demo · Dummy Data)",
+    url: "https://bkad-cianjur.vercel.app/",
+    urlLabel: "bkad-cianjur.vercel.app",
+    stack: "Laravel 13, Inertia.js v2, React 19, TypeScript, Leaflet GeoJSON, Chart.js",
+    summary: {
+      en: "Independent portfolio demo populated with dummy data (not an official or active local government system): features a 32-district GeoJSON choropleth with 3-level District → Village → Asset drill-down, Chart.js KPIs, CSV/JSON exports, CAPTCHA-protected citizen aspirations with GPS MapPicker, plus an admin panel with bulk CSV import, maintenance automation, 3-role RBAC, runtime SMTP queues, and audit logs.",
+      id: "Aplikasi demo portofolio mandiri menggunakan data dummy (bukan sistem resmi dan belum/tidak digunakan oleh Pemda): dilengkapi peta GeoJSON 32 kecamatan dengan drill-down 3 tingkat Kecamatan → Desa → Aset, grafik Chart.js, export CSV/JSON, aspirasi warga dengan MapPicker GPS & CAPTCHA, serta panel admin dengan import CSV massal, otomasi maintenance, RBAC 3 peran, antrean SMTP, dan audit log.",
+    } satisfies LocalizedText,
+  },
   education: {
     degree: {
       en: "Bachelor of Information Systems",
