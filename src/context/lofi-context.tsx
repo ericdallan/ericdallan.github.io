@@ -1,5 +1,9 @@
 import * as React from "react"
 
+import type {
+  YoutubeNowPlayingInfo,
+  YoutubePlayerControls,
+} from "@/components/youtube-embed-player"
 import { LOFI_PLAYLIST, type LofiTrack } from "@/data/lofi-playlist"
 import { YOUTUBE_PRESETS, type YoutubeItem } from "@/data/youtube-presets"
 import { LofiAudioEngine } from "@/lib/lofi-audio-engine"
@@ -29,6 +33,9 @@ interface LofiContextValue {
   youtubePresets: YoutubeItem[]
   savedYoutube: YoutubeItem[]
   activeYoutube: YoutubeItem | null
+  youtubeNowPlaying: YoutubeNowPlayingInfo | null
+  setYoutubeNowPlaying: (info: YoutubeNowPlayingInfo | null) => void
+  youtubeControlsRef: React.MutableRefObject<YoutubePlayerControls | null>
   youtubeShuffle: boolean
   toggleYoutubeShuffle: () => void
   playYoutube: (item: YoutubeItem) => void
@@ -88,6 +95,9 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
   const [activeYoutube, setActiveYoutube] = React.useState<YoutubeItem | null>(
     null
   )
+  const [youtubeNowPlaying, setYoutubeNowPlaying] =
+    React.useState<YoutubeNowPlayingInfo | null>(null)
+  const youtubeControlsRef = React.useRef<YoutubePlayerControls | null>(null)
   const [youtubeShuffle, setYoutubeShuffle] = React.useState(true)
 
   const engineRef = React.useRef<LofiAudioEngine | null>(null)
@@ -356,6 +366,9 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
       youtubePresets: YOUTUBE_PRESETS,
       savedYoutube,
       activeYoutube,
+      youtubeNowPlaying,
+      setYoutubeNowPlaying,
+      youtubeControlsRef,
       youtubeShuffle,
       toggleYoutubeShuffle,
       playYoutube,
@@ -383,6 +396,7 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
       toggleMute,
       savedYoutube,
       activeYoutube,
+      youtubeNowPlaying,
       youtubeShuffle,
       toggleYoutubeShuffle,
       playYoutube,

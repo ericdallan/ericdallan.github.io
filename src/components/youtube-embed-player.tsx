@@ -135,6 +135,28 @@ function formatTime(seconds: number): string {
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
 }
 
+export interface YoutubeNowPlayingInfo {
+  title: string
+  playlistIndex: number
+  playlistLength: number
+  playlistVideos: string[]
+  videoTitles: Record<string, string>
+  currentTime: number
+  duration: number
+  isPlaying: boolean
+  isBuffering: boolean
+}
+
+export interface YoutubePlayerControls {
+  togglePlay: () => void
+  next: () => void
+  prev: () => void
+  skipBy: (deltaSec: number) => void
+  seekTo: (targetSec: number) => void
+  playVideoAt: (index: number) => void
+  loadPlaylistTitles: () => void
+}
+
 interface YoutubeEmbedPlayerProps {
   item: YoutubeItem
   volume: number
@@ -145,6 +167,8 @@ interface YoutubeEmbedPlayerProps {
   onNextItem: () => void
   onPrevItem: () => void
   onStop: () => void
+  onNowPlayingChange?: (info: YoutubeNowPlayingInfo | null) => void
+  controlsRef?: React.MutableRefObject<YoutubePlayerControls | null>
   playlistTrigger: React.ReactNode
   playLabel: string
   pauseLabel: string
@@ -166,6 +190,8 @@ export function YoutubeEmbedPlayer({
   onNextItem,
   onPrevItem,
   onStop,
+  onNowPlayingChange,
+  controlsRef,
   playlistTrigger,
   playLabel,
   pauseLabel,
@@ -198,6 +224,7 @@ export function YoutubeEmbedPlayer({
     {}
   )
   const [showQueue, setShowQueue] = React.useState(false)
+  const [titlesRequested, setTitlesRequested] = React.useState(false)
 
   const syncPlaylistMeta = React.useCallback((player: YTPlayerInstance) => {
     try {
@@ -284,9 +311,11 @@ export function YoutubeEmbedPlayer({
     return () => window.clearInterval(id)
   }, [item.id])
 
-  // Lazily fetch titles for playlist items only when the queue drawer is open
+  // Lazily fetch titles for playlist items when queue is opened in sidebar or popover
   React.useEffect(() => {
-    if (!showQueue || playlistVideos.length === 0) return undefined
+    if ((!showQueue && !titlesRequested) || playlistVideos.length === 0) {
+      return undefined
+    }
     let active = true
     const targets = playlistVideos.slice(0, 30)
 
@@ -311,7 +340,7 @@ export function YoutubeEmbedPlayer({
     return () => {
       active = false
     }
-  }, [showQueue, playlistVideos])
+  }, [showQueue, titlesRequested, playlistVideos])
 
   React.useEffect(() => {
     let cancelled = false
@@ -322,6 +351,7 @@ export function YoutubeEmbedPlayer({
     setPlaylistIndex(0)
     setNowPlayingTitle(null)
     setShowQueue(false)
+    setTitlesRequested(false)
     setIsPlaying(false)
     setIsBuffering(true)
     setCurrentTime(0)
@@ -622,23 +652,136 @@ export function YoutubeEmbedPlayer({
     onPrevItem,
   ])
 
+  // Report real-time now-playing metadata & controls up to sidebar/popover (works even when sidebar is collapsed)
+  React.useEffect(() => {
+    onNowPlayingChange?.({
+      title: nowPlayingTitle ?? item.title,
+      playlistIndex,
+      playlistLength: playlistVideos.length,
+      playlistVideos,
+      videoTitles,
+      currentTime,
+      duration,
+      isPlaying,
+      isBuffering,
+    })
+  }, [
+    onNowPlayingChange,
+    nowPlayingTitle,
+    item.title,
+    playlistIndex,
+    playlistVideos,
+    videoTitles,
+    currentTime,
+    duration,
+    isPlaying,
+    isBuffering,
+  ])
+
+  React.useEffect(() => {
+    return () => {
+      onNowPlayingChange?.(null)
+    }
+  }, [onNowPlayingChange])
+
+  React.useEffect(() => {
+    if (!controlsRef) return undefined
+    controlsRef.current = {
+      togglePlay: () => {
+        const player = playerRef.current
+        if (!player) return
+        try {
+          if (isPlaying) {
+            player.pauseVideo()
+          } else {
+            player.playVideo()
+          }
+        } catch {
+          // Ignore
+        }
+      },
+      next: () => {
+        if (item.playlistId && playerRef.current) {
+          try {
+            playerRef.current.nextVideo()
+            return
+          } catch {
+            // Fallback
+          }
+        }
+        onNextItem()
+      },
+      prev: () => {
+        if (item.playlistId && playerRef.current) {
+          try {
+            playerRef.current.previousVideo()
+            return
+          } catch {
+            // Fallback
+          }
+        }
+        onPrevItem()
+      },
+      skipBy: (deltaSec: number) => {
+        const player = playerRef.current
+        if (!player || duration <= 0) return
+        try {
+          const target = Math.max(0, Math.min(duration, player.getCurrentTime() + deltaSec))
+          player.seekTo(target, true)
+          setCurrentTime(target)
+        } catch {
+          // Ignore
+        }
+      },
+      seekTo: (targetSec: number) => {
+        const player = playerRef.current
+        if (!player || duration <= 0) return
+        try {
+          const clamped = Math.max(0, Math.min(duration, targetSec))
+          player.seekTo(clamped, true)
+          setCurrentTime(clamped)
+        } catch {
+          // Ignore
+        }
+      },
+      playVideoAt: (index: number) => {
+        const player = playerRef.current
+        if (!player) return
+        try {
+          player.playVideoAt(index)
+          setPlaylistIndex(index)
+        } catch {
+          // Ignore
+        }
+      },
+      loadPlaylistTitles: () => {
+        setTitlesRequested(true)
+      },
+    }
+    return () => {
+      controlsRef.current = null
+    }
+  }, [controlsRef, isPlaying, duration, item.playlistId, onNextItem, onPrevItem])
+
   const isLive = duration <= 0
   const progressPct = isLive
     ? 100
     : Math.min(100, Math.max(0, (currentTime / duration) * 100))
 
   return (
-    <div className="relative flex flex-col gap-2 rounded-lg border border-brand-border bg-brand-soft/45 p-2.5 transition-colors group-data-[collapsible=icon]:hidden">
-      {/* Audio-only by default (1x1 hidden frame keeps audio alive); optional 1-click Show Video */}
+    <div className="relative">
+      {/* Single persistent YouTube host node — never unmounted or `display: none` when toggling video or collapsing sidebar */}
       <div
         className={cn(
           showVideo
-            ? "aspect-video w-full overflow-hidden rounded-md bg-background"
-            : "pointer-events-none absolute top-0 left-0 size-px overflow-hidden opacity-0"
+            ? "mb-2 aspect-video w-full overflow-hidden rounded-md border border-brand-border bg-background group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:fixed group-data-[collapsible=icon]:top-0 group-data-[collapsible=icon]:left-0 group-data-[collapsible=icon]:m-0 group-data-[collapsible=icon]:size-px group-data-[collapsible=icon]:border-0 group-data-[collapsible=icon]:opacity-0"
+            : "pointer-events-none fixed top-0 left-0 size-px overflow-hidden opacity-0"
         )}
       >
         <div ref={hostRef} className="size-full [&>iframe]:size-full" />
       </div>
+
+      <div className="flex flex-col gap-2 rounded-lg border border-brand-border bg-brand-soft/45 p-2.5 transition-colors group-data-[collapsible=icon]:hidden">
 
       {/* Full-width Title Row (up to 2 lines so song titles are clearly readable) */}
       <div
@@ -851,6 +994,7 @@ export function YoutubeEmbedPlayer({
           })}
         </div>
       )}
+      </div>
     </div>
   )
 }

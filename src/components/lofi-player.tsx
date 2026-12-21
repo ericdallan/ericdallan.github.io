@@ -3,6 +3,7 @@ import {
   ExternalLinkIcon,
   HeadphonesIcon,
   ListMusicIcon,
+  ListVideoIcon,
   Loader2Icon,
   PauseIcon,
   PlayIcon,
@@ -22,7 +23,11 @@ import {
 import { cn } from "cn"
 import { toast } from "sonner"
 
-import { YoutubeEmbedPlayer } from "@/components/youtube-embed-player"
+import {
+  YoutubeEmbedPlayer,
+  type YoutubeNowPlayingInfo,
+  type YoutubePlayerControls,
+} from "@/components/youtube-embed-player"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -34,6 +39,12 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+import { useSidebar } from "@/components/ui/sidebar"
 import { useLanguage } from "@/context/language-context"
 import { useLofi } from "@/context/lofi-context"
 import { UI_COPY } from "@/data/profile"
@@ -216,7 +227,13 @@ function LofiMp3Panel() {
   )
 }
 
-function YoutubePanel() {
+function YoutubePanel({
+  nowPlaying,
+  controlsRef,
+}: {
+  nowPlaying: YoutubeNowPlayingInfo | null
+  controlsRef: React.MutableRefObject<YoutubePlayerControls | null>
+}) {
   const { locale, t } = useLanguage()
   const {
     youtubePresets,
@@ -233,6 +250,17 @@ function YoutubePanel() {
 
   const [query, setQuery] = React.useState("")
   const [customLabel, setCustomLabel] = React.useState("")
+  const [showPopoverQueue, setShowPopoverQueue] = React.useState(false)
+
+  const handleTogglePopoverQueue = () => {
+    setShowPopoverQueue((prev) => {
+      const next = !prev
+      if (next) {
+        controlsRef.current?.loadPlaylistTitles()
+      }
+      return next
+    })
+  }
 
   const parsedTarget = parseYoutubeInput(query)
   const normalizedFilter = query.trim().toLowerCase()
@@ -377,18 +405,182 @@ function YoutubePanel() {
       </div>
 
       {activeYoutube && (
-        <div className="flex items-center justify-between gap-2 rounded-md border border-brand-border bg-brand-soft/50 px-2.5 py-1.5 text-xs">
-          <span className="truncate font-medium text-foreground">
-            {activeYoutube.title}
-          </span>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={stopYoutube}
-            aria-label={t(copy.ytStop)}
-          >
-            <XIcon />
-          </Button>
+        <div className="flex flex-col gap-2 rounded-md border border-brand-border bg-brand-soft/50 p-2.5 text-xs">
+          <div className="flex items-start justify-between gap-1.5">
+            <div className="flex min-w-0 flex-1 items-start gap-1.5">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "mt-1 size-1.5 shrink-0 rounded-full",
+                  nowPlaying?.isPlaying
+                    ? "bg-status-live"
+                    : "bg-muted-foreground/50"
+                )}
+              />
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="line-clamp-2 leading-snug font-medium text-foreground">
+                  {nowPlaying?.title ?? activeYoutube.title}
+                </span>
+                <span className="truncate font-mono text-[10px] text-muted-foreground tabular-nums">
+                  {nowPlaying && nowPlaying.playlistLength > 0
+                    ? `${activeYoutube.title} · ${nowPlaying.playlistIndex + 1}/${nowPlaying.playlistLength}`
+                    : activeYoutube.channel}
+                </span>
+              </div>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              onClick={stopYoutube}
+              aria-label={t(copy.ytStop)}
+              title={t(copy.ytStop)}
+            >
+              <XIcon />
+            </Button>
+          </div>
+
+          {/* Interactive Seek Slider (same as Lo-Fi MP3 tab) */}
+          <div className="flex flex-col gap-1">
+            <Slider
+              value={[
+                nowPlaying && nowPlaying.duration > 0
+                  ? Math.min(nowPlaying.currentTime, nowPlaying.duration)
+                  : 1,
+              ]}
+              max={
+                nowPlaying && nowPlaying.duration > 0 ? nowPlaying.duration : 1
+              }
+              step={1}
+              disabled={!nowPlaying || nowPlaying.duration <= 0}
+              onValueChange={(vals) => {
+                if (typeof vals[0] === "number") {
+                  controlsRef.current?.seekTo(vals[0])
+                }
+              }}
+              aria-label={t(copy.seekLabel)}
+            />
+            <div className="flex items-center justify-between font-mono text-[10px] text-muted-foreground tabular-nums">
+              {nowPlaying && nowPlaying.duration > 0 ? (
+                <>
+                  <span>{formatTime(nowPlaying.currentTime)}</span>
+                  <span>{formatTime(nowPlaying.duration)}</span>
+                </>
+              ) : (
+                <span>LIVE</span>
+              )}
+            </div>
+          </div>
+
+          {/* Full Transport Controls + Playlist Videos Toggle */}
+          <div className="flex items-center justify-between gap-0.5">
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              onClick={() => controlsRef.current?.prev()}
+              aria-label={t(copy.prev)}
+              title={t(copy.prev)}
+            >
+              <SkipBackIcon />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              disabled={!nowPlaying || nowPlaying.duration <= 0}
+              onClick={() => controlsRef.current?.skipBy(-10)}
+              aria-label={t(copy.rewind)}
+              title={t(copy.rewind)}
+            >
+              <RotateCcwIcon />
+            </Button>
+            <Button
+              variant={nowPlaying?.isPlaying ? "default" : "outline"}
+              size="icon-xs"
+              onClick={() => controlsRef.current?.togglePlay()}
+              aria-label={
+                nowPlaying?.isPlaying ? t(copy.pause) : t(copy.play)
+              }
+            >
+              {nowPlaying?.isBuffering ? (
+                <Loader2Icon className="animate-spin" />
+              ) : nowPlaying?.isPlaying ? (
+                <PauseIcon />
+              ) : (
+                <PlayIcon />
+              )}
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              disabled={!nowPlaying || nowPlaying.duration <= 0}
+              onClick={() => controlsRef.current?.skipBy(10)}
+              aria-label={t(copy.forward)}
+              title={t(copy.forward)}
+            >
+              <RotateCwIcon />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              onClick={() => controlsRef.current?.next()}
+              aria-label={t(copy.next)}
+              title={t(copy.next)}
+            >
+              <SkipForwardIcon />
+            </Button>
+            {nowPlaying && nowPlaying.playlistLength > 0 && (
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                onClick={handleTogglePopoverQueue}
+                aria-label={`Playlist videos (${nowPlaying.playlistLength})`}
+                title={`Playlist videos (${nowPlaying.playlistLength})`}
+                className={cn(showPopoverQueue && "text-brand")}
+              >
+                <ListVideoIcon />
+              </Button>
+            )}
+          </div>
+
+          {/* Clickable Playlist Track List inside Popover */}
+          {showPopoverQueue &&
+            nowPlaying &&
+            nowPlaying.playlistVideos.length > 0 && (
+              <div className="flex max-h-40 flex-col gap-0.5 overflow-y-auto border-t border-border/60 pt-1.5">
+                {nowPlaying.playlistVideos.map((vid, idx) => {
+                  const isCurrent = idx === nowPlaying.playlistIndex
+                  const label =
+                    nowPlaying.videoTitles[vid] ?? `Video #${idx + 1} · ${vid}`
+                  return (
+                    <button
+                      key={`${vid}-${idx}`}
+                      type="button"
+                      onClick={() => controlsRef.current?.playVideoAt(idx)}
+                      className={cn(
+                        "flex items-center gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-muted/70",
+                        isCurrent && "bg-background/80 text-foreground"
+                      )}
+                    >
+                      <span className="w-4 shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
+                        {isCurrent ? (
+                          <span className="inline-block size-1.5 rounded-full bg-brand" />
+                        ) : (
+                          String(idx + 1).padStart(2, "0")
+                        )}
+                      </span>
+                      <img
+                        src={`https://i.ytimg.com/vi/${vid}/default.jpg`}
+                        alt=""
+                        loading="lazy"
+                        className="h-5 w-7 shrink-0 rounded-sm bg-muted object-cover"
+                      />
+                      <span className="min-w-0 flex-1 truncate text-[11px] font-medium">
+                        {label}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
         </div>
       )}
 
@@ -468,16 +660,26 @@ export function SidebarLofiPlayer() {
     setVolume,
     toggleMute,
     activeYoutube,
+    youtubeNowPlaying: ytNowPlaying,
+    setYoutubeNowPlaying: setYtNowPlaying,
+    youtubeControlsRef: ytControlsRef,
     youtubeShuffle,
     toggleYoutubeShuffle,
     nextYoutube,
     prevYoutube,
     stopYoutube,
   } = useLofi()
+
   const copy = UI_COPY.lofiPlayer
   const progressPct =
     duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0
   const anyActive = isPlaying || Boolean(activeYoutube)
+
+  const collapsedTooltip = activeYoutube
+    ? ytNowPlaying
+      ? `${ytNowPlaying.title}${ytNowPlaying.playlistLength > 0 ? ` (${ytNowPlaying.playlistIndex + 1}/${ytNowPlaying.playlistLength})` : ""}`
+      : `YouTube · ${activeYoutube.title}`
+    : `${currentTrack.title} · ${isPlaying ? t(copy.playing) : t(copy.paused)}`
 
   const playlistTriggerButton = (
     <PopoverTrigger asChild>
@@ -495,23 +697,33 @@ export function SidebarLofiPlayer() {
 
   return (
     <Popover>
-      {/* Collapsed icon-rail trigger */}
+      {/* Collapsed icon-rail trigger with shadcn Tooltip matching other sidebar icons */}
       <div className="hidden justify-center group-data-[collapsible=icon]:flex">
-        <PopoverTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label={t(copy.title)}
-            title={
-              activeYoutube
-                ? `YouTube · ${activeYoutube.title}`
-                : `${currentTrack.title} · ${isPlaying ? t(copy.playing) : t(copy.paused)}`
-            }
-            className={cn(anyActive && "text-brand")}
-          >
-            <HeadphonesIcon />
-          </Button>
-        </PopoverTrigger>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span className="inline-flex">
+              <PopoverTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t(copy.title)}
+                  className={cn("relative", anyActive && "text-brand")}
+                >
+                  {activeYoutube ? <TvIcon /> : <HeadphonesIcon />}
+                  {(isPlaying || ytNowPlaying?.isPlaying) && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1 right-1 size-1.5 rounded-full bg-status-live"
+                    />
+                  )}
+                </Button>
+              </PopoverTrigger>
+            </span>
+          </TooltipTrigger>
+          <TooltipContent side="right" align="center" className="max-w-56">
+            <span className="line-clamp-2 text-xs">{collapsedTooltip}</span>
+          </TooltipContent>
+        </Tooltip>
       </div>
 
       {/* Unified sidebar audio player: YouTube audio-first mode OR Lo-Fi MP3 mode */}
@@ -526,6 +738,8 @@ export function SidebarLofiPlayer() {
           onNextItem={nextYoutube}
           onPrevItem={prevYoutube}
           onStop={stopYoutube}
+          onNowPlayingChange={setYtNowPlaying}
+          controlsRef={ytControlsRef}
           playlistTrigger={playlistTriggerButton}
           playLabel={t(copy.play)}
           pauseLabel={t(copy.pause)}
@@ -658,7 +872,10 @@ export function SidebarLofiPlayer() {
           </TabsContent>
 
           <TabsContent value="youtube" className="mt-0">
-            <YoutubePanel />
+            <YoutubePanel
+              nowPlaying={ytNowPlaying}
+              controlsRef={ytControlsRef}
+            />
           </TabsContent>
         </Tabs>
 
@@ -692,5 +909,99 @@ export function SidebarLofiPlayer() {
         </div>
       </PopoverContent>
     </Popover>
+  )
+}
+
+/**
+ * Compact "Now Playing" pill shown in the top navbar whenever the sidebar is
+ * collapsed (or on mobile) and Lo-Fi / YouTube audio is active.
+ */
+export function NavbarNowPlayingPill() {
+  const { t } = useLanguage()
+  const { state, isMobile } = useSidebar()
+  const {
+    currentTrack,
+    isPlaying,
+    togglePlay,
+    nextTrack,
+    activeYoutube,
+    youtubeNowPlaying,
+    youtubeControlsRef,
+  } = useLofi()
+  const copy = UI_COPY.lofiPlayer
+
+  const isSidebarHidden = state === "collapsed" || isMobile
+  const hasActiveAudio = Boolean(activeYoutube) || isPlaying
+
+  if (!isSidebarHidden || !hasActiveAudio) {
+    return null
+  }
+
+  const title = activeYoutube
+    ? (youtubeNowPlaying?.title ?? activeYoutube.title)
+    : currentTrack.title
+  const playingNow = activeYoutube
+    ? Boolean(youtubeNowPlaying?.isPlaying)
+    : isPlaying
+  const indexBadge =
+    activeYoutube && youtubeNowPlaying && youtubeNowPlaying.playlistLength > 0
+      ? `${youtubeNowPlaying.playlistIndex + 1}/${youtubeNowPlaying.playlistLength}`
+      : null
+
+  const handlePlayPause = () => {
+    if (activeYoutube) {
+      youtubeControlsRef.current?.togglePlay()
+      return
+    }
+    togglePlay()
+  }
+
+  const handleNext = () => {
+    if (activeYoutube) {
+      youtubeControlsRef.current?.next()
+      return
+    }
+    nextTrack()
+  }
+
+  return (
+    <div
+      className="hidden max-w-56 items-center gap-1.5 rounded-md border border-brand-border bg-brand-soft/50 py-0.5 pr-1 pl-2 sm:flex lg:max-w-72"
+      title={title}
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          "size-1.5 shrink-0 rounded-full",
+          playingNow ? "bg-status-live" : "bg-muted-foreground/50"
+        )}
+      />
+      <span className="min-w-0 flex-1 truncate text-xs font-medium text-foreground">
+        {title}
+      </span>
+      {indexBadge && (
+        <span className="hidden shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums md:inline">
+          {indexBadge}
+        </span>
+      )}
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        onClick={handlePlayPause}
+        aria-label={playingNow ? t(copy.pause) : t(copy.play)}
+        title={playingNow ? t(copy.pause) : t(copy.play)}
+      >
+        {playingNow ? <PauseIcon /> : <PlayIcon />}
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        onClick={handleNext}
+        aria-label={t(copy.next)}
+        title={t(copy.next)}
+      >
+        <SkipForwardIcon />
+      </Button>
+    </div>
   )
 }

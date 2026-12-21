@@ -1,10 +1,17 @@
 import * as React from "react"
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom"
-import { MapPinIcon } from "lucide-react"
+import {
+  MapPinIcon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
+} from "lucide-react"
 import { cn } from "cn"
 
 import { CommandMenu } from "@/components/command-menu"
-import { SidebarLofiPlayer } from "@/components/lofi-player"
+import {
+  NavbarNowPlayingPill,
+  SidebarLofiPlayer,
+} from "@/components/lofi-player"
 import { WorkspaceControls } from "@/components/workspace-controls"
 import {
   Breadcrumb,
@@ -14,6 +21,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import {
   Sidebar,
@@ -28,9 +36,14 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-  SidebarTrigger,
+  SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { useLanguage } from "@/context/language-context"
 import { NAV_ITEMS } from "@/data/navigation"
 import { PROFILE, UI_COPY } from "@/data/profile"
@@ -81,6 +94,44 @@ function SidebarNavList() {
   )
 }
 
+function SidebarToggleButton() {
+  const { locale } = useLanguage()
+  const { state, isMobile, openMobile, toggleSidebar } = useSidebar()
+  const isExpanded = isMobile ? openMobile : state === "expanded"
+
+  const label = isExpanded
+    ? locale === "en"
+      ? "Collapse sidebar"
+      : "Kecilkan sidebar"
+    : locale === "en"
+      ? "Expand sidebar"
+      : "Perlebar sidebar"
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          variant="outline"
+          size="icon-sm"
+          onClick={toggleSidebar}
+          aria-label={label}
+          className="-ml-1 shrink-0 hover:border-brand-border hover:text-brand"
+        >
+          {isExpanded ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="bottom" align="start" className="flex items-center gap-2">
+        <span>{label}</span>
+        {!isMobile && (
+          <kbd className="rounded border border-border/60 bg-background/20 px-1 py-0.5 font-mono text-[10px]">
+            Ctrl+B
+          </kbd>
+        )}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
 export function AppShell() {
   const { pathname } = useLocation()
   const { locale, t } = useLanguage()
@@ -93,15 +144,20 @@ export function AppShell() {
   return (
     <SidebarProvider className="print:hidden">
       <Sidebar collapsible="icon" className="z-30">
-        <SidebarHeader className="p-3">
+        <SidebarHeader className="p-3 group-data-[collapsible=icon]:p-2">
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" asChild>
+              <SidebarMenuButton
+                size="lg"
+                asChild
+                tooltip={PROFILE.fullName}
+                className="group-data-[collapsible=icon]:justify-center"
+              >
                 <Link to="/">
                   <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary font-mono text-xs font-semibold text-primary-foreground ring-1 ring-brand-border">
                     {PROFILE.initials}
                   </div>
-                  <div className="flex flex-col gap-0.5 overflow-hidden leading-tight">
+                  <div className="flex flex-col gap-0.5 overflow-hidden leading-tight group-data-[collapsible=icon]:hidden">
                     <span className="truncate text-sm font-semibold">
                       {PROFILE.shortName}
                     </span>
@@ -143,12 +199,13 @@ export function AppShell() {
             </div>
           </div>
         </SidebarFooter>
+        <SidebarRail />
       </Sidebar>
 
       <SidebarInset className="min-h-svh">
         <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:px-6">
           <div className="flex min-w-0 items-center gap-2">
-            <SidebarTrigger className="-ml-1 shrink-0" />
+            <SidebarToggleButton />
             <Separator orientation="vertical" className="h-4 shrink-0" />
             <Breadcrumb className="min-w-0">
               <BreadcrumbList className="flex-nowrap">
@@ -186,6 +243,7 @@ export function AppShell() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            <NavbarNowPlayingPill />
             <CommandMenu />
             <Separator orientation="vertical" className="hidden h-4 sm:block" />
             <WorkspaceControls />
