@@ -12,7 +12,7 @@ Interactive multi-page technical portfolio built with React, TypeScript, Vite, T
 - `/arcade` — 6 interactive minigames (`Ops Dispatch`, `SAP 40-Char`, `Audit Catch`, `Pixel RPG`, `Bug Hopper`, `Snake`)
 - `/contact` — Direct channels with one-click email copy
 
-Includes `EN`/`ID` bilingual switching, Dark/Light themes, `Ctrl+K` Command Palette, persistent Lo-Fi player, and ATS A4 PDF printing.
+Includes `EN`/`ID` bilingual switching, Dark/Light themes, `Ctrl+K` Command Palette, persistent Lo-Fi & YouTube playlist player, and ATS A4 PDF printing.
 
 ## Local Development
 
