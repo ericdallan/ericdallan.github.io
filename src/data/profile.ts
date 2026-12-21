@@ -254,7 +254,35 @@ export const UI_COPY = {
     seekLabel: { en: "Seek track position", id: "Geser durasi lagu" },
     volume: { en: "Volume", id: "Volume" },
     playlistHeading: { en: "Lo-Fi Playlist", id: "Playlist Lo-Fi" },
-    openPlaylist: { en: "Open playlist & volume", id: "Buka playlist & volume" },
+    openPlaylist: {
+      en: "Open playlist, volume & YouTube",
+      id: "Buka playlist, volume & YouTube",
+    },
+    lofiTab: { en: "Lo-Fi MP3", id: "Lo-Fi MP3" },
+    ytInputPlaceholder: {
+      en: "Paste YouTube video or playlist URL…",
+      id: "Tempel URL video atau playlist YouTube…",
+    },
+    ytTitlePlaceholder: {
+      en: "Optional title for saved list…",
+      id: "Judul opsional untuk daftar tersimpan…",
+    },
+    ytSave: { en: "Save", id: "Simpan" },
+    ytStop: { en: "Stop YouTube", id: "Hentikan YouTube" },
+    ytAutoNextHint: {
+      en: "Auto-next when video ends",
+      id: "Lanjut otomatis saat selesai",
+    },
+    ytShuffleOn: { en: "Shuffle On", id: "Acak Aktif" },
+    ytShuffleOff: { en: "In Order", id: "Urut" },
+    ytSavedToast: {
+      en: "Saved to your YouTube list",
+      id: "Tersimpan ke daftar YouTube",
+    },
+    ytNoMatch: {
+      en: "No matching preset — paste any YouTube video/playlist URL or search above.",
+      id: "Tidak ada preset cocok — tempel URL video/playlist YouTube atau cari di atas.",
+    },
   },
   printResume: {
     buttonLabel: { en: "Print / PDF CV", id: "Cetak / PDF CV" },

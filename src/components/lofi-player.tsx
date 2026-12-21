@@ -1,20 +1,31 @@
+import * as React from "react"
 import {
+  ExternalLinkIcon,
   HeadphonesIcon,
   ListMusicIcon,
   Loader2Icon,
   PauseIcon,
   PlayIcon,
+  PlusIcon,
   RotateCcwIcon,
   RotateCwIcon,
+  SearchIcon,
+  ShuffleIcon,
   SkipBackIcon,
   SkipForwardIcon,
+  Trash2Icon,
+  TvIcon,
   Volume2Icon,
   VolumeXIcon,
+  XIcon,
 } from "lucide-react"
 import { cn } from "cn"
+import { toast } from "sonner"
 
+import { YoutubeEmbedPlayer } from "@/components/youtube-embed-player"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import {
   Popover,
   PopoverContent,
@@ -22,9 +33,14 @@ import {
 } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useLanguage } from "@/context/language-context"
 import { useLofi } from "@/context/lofi-context"
 import { UI_COPY } from "@/data/profile"
+import {
+  buildYoutubeSearchUrl,
+  parseYoutubeInput,
+} from "@/lib/youtube"
 
 function formatTime(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds))
@@ -33,7 +49,7 @@ function formatTime(totalSeconds: number): string {
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
 }
 
-function PlaylistPopoverBody() {
+function LofiMp3Panel() {
   const { t } = useLanguage()
   const {
     tracks,
@@ -229,6 +245,240 @@ function PlaylistPopoverBody() {
   )
 }
 
+function YoutubePanel() {
+  const { locale, t } = useLanguage()
+  const {
+    youtubePresets,
+    savedYoutube,
+    activeYoutube,
+    youtubeShuffle,
+    toggleYoutubeShuffle,
+    playYoutube,
+    stopYoutube,
+    saveYoutubeItem,
+    removeYoutubeItem,
+  } = useLofi()
+  const copy = UI_COPY.lofiPlayer
+
+  const [query, setQuery] = React.useState("")
+  const [customLabel, setCustomLabel] = React.useState("")
+
+  const parsedTarget = parseYoutubeInput(query)
+  const normalizedFilter = query.trim().toLowerCase()
+
+  const allItems = [...savedYoutube, ...youtubePresets]
+  const visibleItems =
+    !parsedTarget && normalizedFilter
+      ? allItems.filter(
+          (item) =>
+            item.title.toLowerCase().includes(normalizedFilter) ||
+            item.channel.toLowerCase().includes(normalizedFilter)
+        )
+      : allItems
+
+  const handlePlayUrl = (andSave: boolean) => {
+    if (!parsedTarget) {
+      return
+    }
+    const key = parsedTarget.playlistId ?? parsedTarget.videoId ?? "item"
+    const defaultTitle = parsedTarget.playlistId
+      ? `YouTube Playlist · ${parsedTarget.playlistId.slice(0, 10)}`
+      : `YouTube · ${parsedTarget.videoId}`
+    const item = andSave
+      ? saveYoutubeItem(parsedTarget, customLabel)
+      : {
+          id: `yt-direct-${key}`,
+          videoId: parsedTarget.videoId,
+          playlistId: parsedTarget.playlistId,
+          title: customLabel.trim() || defaultTitle,
+          channel: parsedTarget.playlistId
+            ? "YouTube Playlist"
+            : "YouTube Video",
+        }
+    playYoutube(item)
+    if (andSave) {
+      toast.success(t(copy.ytSavedToast))
+    }
+    setQuery("")
+    setCustomLabel("")
+  }
+
+  return (
+    <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-1.5">
+        <Input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && parsedTarget) {
+              event.preventDefault()
+              handlePlayUrl(false)
+            }
+          }}
+          placeholder={t(copy.ytInputPlaceholder)}
+          className="h-8 text-xs"
+        />
+
+        {parsedTarget ? (
+          <div className="flex flex-col gap-1.5 rounded-md border border-brand-border bg-brand-soft/40 p-2">
+            <div className="flex items-center justify-between gap-2 text-[11px]">
+              <Badge
+                variant="outline"
+                className="border-brand-border bg-background font-mono text-[10px] text-brand"
+              >
+                {parsedTarget.playlistId
+                  ? locale === "en"
+                    ? "Playlist detected"
+                    : "Playlist terdeteksi"
+                  : locale === "en"
+                    ? "Video detected"
+                    : "Video terdeteksi"}
+              </Badge>
+              <span className="truncate font-mono text-[10px] text-muted-foreground">
+                {parsedTarget.playlistId ?? parsedTarget.videoId}
+              </span>
+            </div>
+            <Input
+              value={customLabel}
+              onChange={(event) => setCustomLabel(event.target.value)}
+              placeholder={t(copy.ytTitlePlaceholder)}
+              className="h-7 bg-background text-xs"
+            />
+            <div className="flex items-center gap-1.5">
+              <Button
+                size="xs"
+                className="flex-1"
+                onClick={() => handlePlayUrl(false)}
+              >
+                <PlayIcon data-icon="inline-start" />
+                {t(copy.play)}
+              </Button>
+              <Button
+                variant="outline"
+                size="xs"
+                onClick={() => handlePlayUrl(true)}
+              >
+                <PlusIcon data-icon="inline-start" />
+                {t(copy.ytSave)}
+              </Button>
+            </div>
+          </div>
+        ) : normalizedFilter ? (
+          <Button
+            variant="outline"
+            size="xs"
+            asChild
+            className="w-full justify-between"
+          >
+            <a
+              href={buildYoutubeSearchUrl(query)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="inline-flex items-center gap-1.5 truncate">
+                <SearchIcon className="size-3" />
+                <span className="truncate">
+                  {locale === "en"
+                    ? `Search "${query.trim()}" on YouTube`
+                    : `Cari "${query.trim()}" di YouTube`}
+                </span>
+              </span>
+              <ExternalLinkIcon data-icon="inline-end" />
+            </a>
+          </Button>
+        ) : null}
+      </div>
+
+      <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+        <span>{t(copy.ytAutoNextHint)}</span>
+        <Button
+          variant="outline"
+          size="xs"
+          onClick={toggleYoutubeShuffle}
+          className={cn(
+            "gap-1",
+            youtubeShuffle && "border-brand-border bg-brand-soft text-brand"
+          )}
+        >
+          <ShuffleIcon data-icon="inline-start" />
+          {youtubeShuffle ? t(copy.ytShuffleOn) : t(copy.ytShuffleOff)}
+        </Button>
+      </div>
+
+      {activeYoutube && (
+        <div className="flex items-center justify-between gap-2 rounded-md border border-brand-border bg-brand-soft/50 px-2.5 py-1.5 text-xs">
+          <span className="truncate font-medium text-foreground">
+            {activeYoutube.title}
+          </span>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            onClick={stopYoutube}
+            aria-label={t(copy.ytStop)}
+          >
+            <XIcon />
+          </Button>
+        </div>
+      )}
+
+      <Separator />
+
+      <div className="flex max-h-44 flex-col gap-0.5 overflow-y-auto">
+        {visibleItems.length === 0 ? (
+          <p className="py-3 text-center text-xs text-muted-foreground">
+            {t(copy.ytNoMatch)}
+          </p>
+        ) : (
+          visibleItems.map((item) => {
+            const isCurrent = activeYoutube?.id === item.id
+            return (
+              <div
+                key={item.id}
+                className={cn(
+                  "flex items-center justify-between gap-1 rounded-md px-2 py-1.5 text-xs transition-colors",
+                  isCurrent
+                    ? "bg-brand-soft text-foreground"
+                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => playYoutube(item)}
+                  className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                >
+                  <TvIcon
+                    className={cn(
+                      "size-3.5 shrink-0",
+                      isCurrent ? "text-brand" : "text-muted-foreground"
+                    )}
+                  />
+                  <div className="flex min-w-0 flex-col">
+                    <span className="truncate font-medium">{item.title}</span>
+                    <span className="truncate text-[10px] text-muted-foreground">
+                      {item.channel}
+                    </span>
+                  </div>
+                </button>
+                {item.isCustom && (
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    onClick={() => removeYoutubeItem(item.id)}
+                    aria-label="Remove"
+                    className="shrink-0 text-muted-foreground hover:text-destructive"
+                  >
+                    <Trash2Icon />
+                  </Button>
+                )}
+              </div>
+            )
+          })
+        )}
+      </div>
+    </div>
+  )
+}
+
 export function SidebarLofiPlayer() {
   const { t } = useLanguage()
   const {
@@ -241,10 +491,17 @@ export function SidebarLofiPlayer() {
     nextTrack,
     prevTrack,
     skipBy,
+    activeYoutube,
+    youtubeShuffle,
+    toggleYoutubeShuffle,
+    nextYoutube,
+    prevYoutube,
+    stopYoutube,
   } = useLofi()
   const copy = UI_COPY.lofiPlayer
   const progressPct =
     duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0
+  const anyActive = isPlaying || Boolean(activeYoutube)
 
   return (
     <Popover>
@@ -255,33 +512,57 @@ export function SidebarLofiPlayer() {
             variant="ghost"
             size="icon-sm"
             aria-label={t(copy.title)}
-            title={`${currentTrack.title} · ${isPlaying ? t(copy.playing) : t(copy.paused)}`}
-            className={cn(isPlaying && "text-brand")}
+            title={
+              activeYoutube
+                ? `YouTube · ${activeYoutube.title}`
+                : `${currentTrack.title} · ${isPlaying ? t(copy.playing) : t(copy.paused)}`
+            }
+            className={cn(anyActive && "text-brand")}
           >
             <HeadphonesIcon />
           </Button>
         </PopoverTrigger>
       </div>
 
+      {/* Persistent mini YouTube embed (stays mounted while navigating routes) */}
+      {activeYoutube && (
+        <YoutubeEmbedPlayer
+          item={activeYoutube}
+          shuffle={youtubeShuffle}
+          onToggleShuffle={toggleYoutubeShuffle}
+          onNextItem={nextYoutube}
+          onPrevItem={prevYoutube}
+          onStop={stopYoutube}
+          stopLabel={t(copy.ytStop)}
+          shuffleLabel={youtubeShuffle ? t(copy.ytShuffleOn) : t(copy.ytShuffleOff)}
+          nextLabel={t(copy.next)}
+          prevLabel={t(copy.prev)}
+        />
+      )}
+
       {/* Expanded sidebar footer card */}
       <div
         className={cn(
           "flex flex-col gap-2 rounded-lg border p-2.5 transition-colors group-data-[collapsible=icon]:hidden",
-          isPlaying
+          anyActive
             ? "border-brand-border bg-brand-soft/45"
             : "border-border bg-card/80"
         )}
       >
         <div className="flex items-center justify-between gap-1.5">
           <div className="flex min-w-0 items-center gap-1.5">
-            <HeadphonesIcon
-              className={cn(
-                "size-3.5 shrink-0",
-                isPlaying ? "text-brand" : "text-muted-foreground"
-              )}
-            />
+            {activeYoutube ? (
+              <TvIcon className="size-3.5 shrink-0 text-brand" />
+            ) : (
+              <HeadphonesIcon
+                className={cn(
+                  "size-3.5 shrink-0",
+                  isPlaying ? "text-brand" : "text-muted-foreground"
+                )}
+              />
+            )}
             <span className="truncate text-xs font-medium text-foreground">
-              {currentTrack.title}
+              {activeYoutube ? activeYoutube.title : currentTrack.title}
             </span>
           </div>
           <PopoverTrigger asChild>
@@ -301,11 +582,11 @@ export function SidebarLofiPlayer() {
           <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
             <div
               className="h-full bg-brand transition-all duration-200"
-              style={{ width: `${progressPct}%` }}
+              style={{ width: `${activeYoutube ? 100 : progressPct}%` }}
             />
           </div>
           <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
-            {formatTime(currentTime)}
+            {activeYoutube ? "YT" : formatTime(currentTime)}
           </span>
         </div>
 
@@ -359,8 +640,28 @@ export function SidebarLofiPlayer() {
         </div>
       </div>
 
-      <PopoverContent side="right" align="end" sideOffset={10} className="w-76 p-3">
-        <PlaylistPopoverBody />
+      <PopoverContent side="right" align="end" sideOffset={10} className="w-80 p-3">
+        <Tabs
+          defaultValue={activeYoutube ? "youtube" : "lofi"}
+          className="flex flex-col gap-3"
+        >
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="lofi" className="text-xs">
+              {t(copy.lofiTab)}
+            </TabsTrigger>
+            <TabsTrigger value="youtube" className="text-xs">
+              YouTube
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="lofi" className="mt-0">
+            <LofiMp3Panel />
+          </TabsContent>
+
+          <TabsContent value="youtube" className="mt-0">
+            <YoutubePanel />
+          </TabsContent>
+        </Tabs>
       </PopoverContent>
     </Popover>
   )

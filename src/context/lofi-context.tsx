@@ -1,9 +1,12 @@
 import * as React from "react"
 
 import { LOFI_PLAYLIST, type LofiTrack } from "@/data/lofi-playlist"
+import { YOUTUBE_PRESETS, type YoutubeItem } from "@/data/youtube-presets"
 import { LofiAudioEngine } from "@/lib/lofi-audio-engine"
+import type { ParsedYoutubeTarget } from "@/lib/youtube"
 
 const VOLUME_STORAGE_KEY = "ed_lofi_volume"
+const YT_STORAGE_KEY = "ed_yt_saved_items"
 
 interface LofiContextValue {
   tracks: LofiTrack[]
@@ -23,6 +26,20 @@ interface LofiContextValue {
   seekTo: (targetSec: number) => void
   setVolume: (nextVolume: number) => void
   toggleMute: () => void
+  youtubePresets: YoutubeItem[]
+  savedYoutube: YoutubeItem[]
+  activeYoutube: YoutubeItem | null
+  youtubeShuffle: boolean
+  toggleYoutubeShuffle: () => void
+  playYoutube: (item: YoutubeItem) => void
+  nextYoutube: () => void
+  prevYoutube: () => void
+  stopYoutube: () => void
+  saveYoutubeItem: (
+    target: ParsedYoutubeTarget,
+    customTitle?: string
+  ) => YoutubeItem
+  removeYoutubeItem: (id: string) => void
 }
 
 const LofiContext = React.createContext<LofiContextValue | undefined>(undefined)
@@ -37,6 +54,26 @@ function readStoredVolume(): number {
   }
 }
 
+function readSavedYoutube(): YoutubeItem[] {
+  try {
+    const raw = window.localStorage.getItem(YT_STORAGE_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw) as unknown
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter(
+      (item): item is YoutubeItem =>
+        Boolean(item) &&
+        typeof item === "object" &&
+        typeof (item as YoutubeItem).id === "string" &&
+        typeof (item as YoutubeItem).title === "string" &&
+        (typeof (item as YoutubeItem).videoId === "string" ||
+          typeof (item as YoutubeItem).playlistId === "string")
+    )
+  } catch {
+    return []
+  }
+}
+
 export function LofiProvider({ children }: { children: React.ReactNode }) {
   const [currentIndex, setCurrentIndex] = React.useState(0)
   const [isPlaying, setIsPlaying] = React.useState(false)
@@ -45,6 +82,13 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
   const [duration, setDuration] = React.useState(LOFI_PLAYLIST[0].durationSec)
   const [volume, setVolumeState] = React.useState<number>(readStoredVolume)
   const [isMuted, setIsMuted] = React.useState(false)
+
+  const [savedYoutube, setSavedYoutube] =
+    React.useState<YoutubeItem[]>(readSavedYoutube)
+  const [activeYoutube, setActiveYoutube] = React.useState<YoutubeItem | null>(
+    null
+  )
+  const [youtubeShuffle, setYoutubeShuffle] = React.useState(true)
 
   const engineRef = React.useRef<LofiAudioEngine | null>(null)
   const indexRef = React.useRef(0)
@@ -77,6 +121,15 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  const pauseLofiInternal = React.useCallback(() => {
+    const engine = engineRef.current
+    if (engine && playingRef.current) {
+      engine.pause()
+      playingRef.current = false
+      setIsPlaying(false)
+    }
+  }, [])
+
   const togglePlay = React.useCallback(() => {
     const engine = engineRef.current
     if (!engine) return
@@ -85,6 +138,7 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
       playingRef.current = false
       setIsPlaying(false)
     } else {
+      setActiveYoutube(null)
       engine.play()
       playingRef.current = true
       setIsPlaying(true)
@@ -99,6 +153,9 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
     indexRef.current = safeIdx
     setCurrentIndex(safeIdx)
     const shouldPlay = autoPlay || playingRef.current
+    if (shouldPlay) {
+      setActiveYoutube(null)
+    }
     playingRef.current = shouldPlay
     setIsPlaying(shouldPlay)
     engine?.loadTrack(LOFI_PLAYLIST[safeIdx], shouldPlay)
@@ -147,6 +204,88 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
     })
   }, [])
 
+  const toggleYoutubeShuffle = React.useCallback(() => {
+    setYoutubeShuffle((prev) => !prev)
+  }, [])
+
+  const playYoutube = React.useCallback(
+    (item: YoutubeItem) => {
+      pauseLofiInternal()
+      setActiveYoutube(item)
+    },
+    [pauseLofiInternal]
+  )
+
+  const stepYoutube = React.useCallback(
+    (direction: 1 | -1) => {
+      const pool = [...savedYoutube, ...YOUTUBE_PRESETS]
+      if (pool.length === 0) return
+
+      setActiveYoutube((curr) => {
+        if (pool.length === 1) return pool[0]
+        if (youtubeShuffle) {
+          const candidates = pool.filter((item) => item.id !== curr?.id)
+          return (
+            candidates[Math.floor(Math.random() * candidates.length)] ?? pool[0]
+          )
+        }
+        const currIdx = pool.findIndex((item) => item.id === curr?.id)
+        const baseIdx = currIdx >= 0 ? currIdx : 0
+        const nextIdx = (baseIdx + direction + pool.length) % pool.length
+        return pool[nextIdx]
+      })
+    },
+    [savedYoutube, youtubeShuffle]
+  )
+
+  const nextYoutube = React.useCallback(() => stepYoutube(1), [stepYoutube])
+  const prevYoutube = React.useCallback(() => stepYoutube(-1), [stepYoutube])
+
+  const stopYoutube = React.useCallback(() => {
+    setActiveYoutube(null)
+  }, [])
+
+  const saveYoutubeItem = React.useCallback(
+    (target: ParsedYoutubeTarget, customTitle?: string): YoutubeItem => {
+      const key = target.playlistId ?? target.videoId ?? "item"
+      const defaultTitle = target.playlistId
+        ? `YouTube Playlist · ${target.playlistId.slice(0, 10)}`
+        : `YouTube · ${target.videoId}`
+      const item: YoutubeItem = {
+        id: `yt-custom-${key}`,
+        videoId: target.videoId,
+        playlistId: target.playlistId,
+        title: customTitle?.trim() || defaultTitle,
+        channel: target.playlistId ? "Saved Playlist" : "Saved Video",
+        isCustom: true,
+      }
+      setSavedYoutube((prev) => {
+        const deduped = [item, ...prev.filter((x) => x.id !== item.id)]
+        try {
+          window.localStorage.setItem(YT_STORAGE_KEY, JSON.stringify(deduped))
+        } catch {
+          // Ignore storage errors
+        }
+        return deduped
+      })
+      return item
+    },
+    []
+  )
+
+  const removeYoutubeItem = React.useCallback((id: string) => {
+    setSavedYoutube((prev) => {
+      const next = prev.filter((item) => item.id !== id)
+      try {
+        window.localStorage.setItem(YT_STORAGE_KEY, JSON.stringify(next))
+      } catch {
+        // Ignore storage errors
+      }
+      return next
+    })
+    setActiveYoutube((curr) => (curr?.id === id ? null : curr))
+  }, [])
+
   const value = React.useMemo<LofiContextValue>(
     () => ({
       tracks: LOFI_PLAYLIST,
@@ -166,6 +305,17 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
       seekTo,
       setVolume,
       toggleMute,
+      youtubePresets: YOUTUBE_PRESETS,
+      savedYoutube,
+      activeYoutube,
+      youtubeShuffle,
+      toggleYoutubeShuffle,
+      playYoutube,
+      nextYoutube,
+      prevYoutube,
+      stopYoutube,
+      saveYoutubeItem,
+      removeYoutubeItem,
     }),
     [
       currentIndex,
@@ -183,6 +333,16 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
       seekTo,
       setVolume,
       toggleMute,
+      savedYoutube,
+      activeYoutube,
+      youtubeShuffle,
+      toggleYoutubeShuffle,
+      playYoutube,
+      nextYoutube,
+      prevYoutube,
+      stopYoutube,
+      saveYoutubeItem,
+      removeYoutubeItem,
     ]
   )
 
