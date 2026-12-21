@@ -43,7 +43,7 @@ export const RESUME_DATA = {
     summary: { en: "SUMMARY", id: "RINGKASAN" },
     skills: { en: "TECHNICAL SKILLS", id: "KEAHLIAN TEKNIS" },
     experience: { en: "WORK EXPERIENCE", id: "PENGALAMAN KERJA" },
-    projects: { en: "SELECTED PROJECT", id: "PROYEK PILIHAN" },
+    projects: { en: "SELECTED PROJECTS", id: "PROYEK PILIHAN" },
     education: { en: "EDUCATION", id: "PENDIDIKAN" },
     certifications: { en: "CERTIFICATIONS", id: "SERTIFIKASI" },
     organization: { en: "ORGANIZATION EXPERIENCE", id: "PENGALAMAN ORGANISASI" },
@@ -369,16 +369,28 @@ export const RESUME_DATA = {
       ],
     },
   ] as ResumeExperienceEntry[],
-  featuredProject: {
-    name: "SIBKAT Cianjur — Regional Asset GIS & Public Aspiration Prototype (Demo · Dummy Data)",
-    url: "https://bkad-cianjur.vercel.app/",
-    urlLabel: "bkad-cianjur.vercel.app",
-    stack: "Laravel 13, Inertia.js v2, React 19, TypeScript, Leaflet GeoJSON, Chart.js",
-    summary: {
-      en: "Independent portfolio demo populated with dummy data (not an official or active local government system): features a 32-district GeoJSON choropleth with 3-level District → Village → Asset drill-down, Chart.js KPIs, CSV/JSON exports, CAPTCHA-protected citizen aspirations with GPS MapPicker, plus an admin panel with bulk CSV import, maintenance automation, 3-role RBAC, runtime SMTP queues, and audit logs.",
-      id: "Aplikasi demo portofolio mandiri menggunakan data dummy (bukan sistem resmi dan belum/tidak digunakan oleh Pemda): dilengkapi peta GeoJSON 32 kecamatan dengan drill-down 3 tingkat Kecamatan → Desa → Aset, grafik Chart.js, export CSV/JSON, aspirasi warga dengan MapPicker GPS & CAPTCHA, serta panel admin dengan import CSV massal, otomasi maintenance, RBAC 3 peran, antrean SMTP, dan audit log.",
-    } satisfies LocalizedText,
-  },
+  featuredProjects: [
+    {
+      name: "Footballnesia — Global Football Stats, Formations & Admin Portal",
+      url: "https://football-stats-cdhs.vercel.app/",
+      urlLabel: "football-stats-cdhs.vercel.app",
+      stack: "Laravel 12, Inertia.js v2, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, MySQL/SQLite, Vercel PHP",
+      summary: {
+        en: "Modernized a legacy procedural PHP football app into a full-stack Laravel 12 + React 19 platform syncing 5 leagues, 96 clubs, 3,055 players, and 1,077 fixtures via a swappable FootballDataProvider contract; features interactive visual Starting XI pitch formations, club formation history, a cross-league Statistics Hub, role-based Admin Panel, and 29 passing PHPUnit tests.",
+        id: "Modernisasi aplikasi sepak bola PHP prosedural lama menjadi platform Laravel 12 + React 19 dengan sinkronisasi 5 liga, 96 klub, 3.055 pemain, dan 1.077 laga melalui kontrak FootballDataProvider; dilengkapi visualisasi formasi Starting XI di lapangan, riwayat formasi klub, Statistics Hub lintas liga, panel admin berbasis peran, dan 29 tes PHPUnit.",
+      } satisfies LocalizedText,
+    },
+    {
+      name: "SIBKAT Cianjur — Regional Asset GIS & Public Aspiration Prototype (Demo · Dummy Data)",
+      url: "https://bkad-cianjur.vercel.app/",
+      urlLabel: "bkad-cianjur.vercel.app",
+      stack: "Laravel 13, Inertia.js v2, React 19, TypeScript, Leaflet GeoJSON, Chart.js",
+      summary: {
+        en: "Independent portfolio demo populated with dummy data (not an official or active local government system): features a 32-district GeoJSON choropleth with 3-level District → Village → Asset drill-down, Chart.js KPIs, CSV/JSON exports, CAPTCHA-protected citizen aspirations with GPS MapPicker, plus an admin panel with bulk CSV import, maintenance automation, 3-role RBAC, runtime SMTP queues, and audit logs.",
+        id: "Aplikasi demo portofolio mandiri menggunakan data dummy (bukan sistem resmi dan belum/tidak digunakan oleh Pemda): dilengkapi peta GeoJSON 32 kecamatan dengan drill-down 3 tingkat Kecamatan → Desa → Aset, grafik Chart.js, export CSV/JSON, aspirasi warga dengan MapPicker GPS & CAPTCHA, serta panel admin dengan import CSV massal, otomasi maintenance, RBAC 3 peran, antrean SMTP, dan audit log.",
+      } satisfies LocalizedText,
+    },
+  ],
   education: {
     degree: {
       en: "Bachelor of Information Systems",

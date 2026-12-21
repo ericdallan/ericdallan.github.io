@@ -76,8 +76,8 @@ export const PROFILE_FACTS: ProfileFact[] = [
   {
     label: { en: "Portfolio Scope", id: "Isi Portofolio" },
     value: {
-      en: "11 Case Studies · 3 Live Demos",
-      id: "11 Studi Kasus · 3 Demo Publik",
+      en: "12 Case Studies · 4 Live Demos",
+      id: "12 Studi Kasus · 4 Demo Publik",
     },
   },
 ]
@@ -97,10 +97,10 @@ export const QUICK_ENTRIES: QuickEntry[] = [
   {
     path: "/commercial",
     title: { en: "Projects & Demos", id: "Proyek & Demo" },
-    count: { en: "Demos + 6", id: "Demo + 6" },
+    count: { en: "Demos + 7", id: "Demo + 7" },
     description: {
-      en: "Try SIBKAT Cianjur (GIS asset portal), inni Akun Digi & inni POS live, plus 6 architecture deep-dives on GeoJSON GIS, POS sync, WAC, and licensing.",
-      id: "Coba langsung SIBKAT Cianjur (portal GIS aset), inni Akun Digi & inni POS, plus 6 bedah arsitektur GIS GeoJSON, POS sync, stok WAC, dan lisensi.",
+      en: "Try Footballnesia (global football stats & formations), SIBKAT Cianjur (GIS portal), inni Akun Digi & inni POS live, plus 7 architecture deep-dives.",
+      id: "Coba langsung Footballnesia (statistik & formasi sepak bola), SIBKAT Cianjur (portal GIS), inni Akun Digi & inni POS, plus 7 bedah arsitektur.",
     },
     actionLabel: { en: "Open Projects & Demos", id: "Buka Proyek & Demo" },
     icon: FolderKanbanIcon,

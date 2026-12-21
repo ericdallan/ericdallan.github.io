@@ -2,6 +2,42 @@ import type { CaseStudy, LiveDemoItem } from "@/types/portfolio"
 
 export const LIVE_DEMOS: LiveDemoItem[] = [
   {
+    id: "footballnesia",
+    tag: { en: "Sports Data · Live", id: "Data Bola · Live" },
+    title: {
+      en: "Footballnesia — Global Football Stats & Formations",
+      id: "Footballnesia — Portal Statistik & Formasi Sepak Bola",
+    },
+    description: {
+      en: "Full-stack football data, match formations, and statistics portal modernized from a legacy procedural PHP app into Laravel 12, Inertia.js v2, React 19, TypeScript, and shadcn/ui — deployed live on Vercel.",
+      id: "Portal data sepak bola, formasi pertandingan, dan statistik full-stack hasil modernisasi PHP prosedural ke Laravel 12, Inertia.js v2, React 19, TypeScript, dan shadcn/ui — live di Vercel.",
+    },
+    features: {
+      en: [
+        "5 Leagues · 96 Clubs · 3,055 Players",
+        "Visual Starting XI Pitch",
+        "Club Formation History",
+        "All-League Statistics Hub",
+        "Decoupled Sync Provider",
+        "Role-Based Admin Panel",
+      ],
+      id: [
+        "5 Liga · 96 Klub · 3.055 Pemain",
+        "Visual Formasi Starting XI",
+        "Riwayat Formasi Klub",
+        "Pusat Statistik Antar-Liga",
+        "Provider Sync Terpisah",
+        "Panel Admin Berbasis Peran",
+      ],
+    },
+    href: "https://football-stats-cdhs.vercel.app/",
+    urlLabel: {
+      en: "football-stats-cdhs.vercel.app",
+      id: "football-stats-cdhs.vercel.app",
+    },
+    ctaLabel: { en: "Open live demo", id: "Buka demo langsung" },
+  },
+  {
     id: "sibkat-cianjur",
     tag: { en: "Demo · Dummy Data", id: "Demo · Data Dummy" },
     title: {
@@ -784,6 +820,155 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
         label: {
           en: "Vercel preview running on dummy data",
           id: "Preview Vercel menggunakan data dummy",
+        },
+      },
+    ],
+  },
+  {
+    slug: "footballnesia",
+    code: "07",
+    tabLabel: {
+      en: "Footballnesia",
+      id: "Footballnesia",
+    },
+    category: {
+      en: "Sports Data & Full-Stack Modernization",
+      id: "Data Olahraga & Modernisasi Full-Stack",
+    },
+    title: {
+      en: "Footballnesia — Global Football Stats & Visual Formations Portal",
+      id: "Footballnesia — Portal Statistik Sepak Bola & Formasi Visual",
+    },
+    scopeBadge: {
+      en: "Full-Stack Modernization · Live on Vercel",
+      id: "Modernisasi Full-Stack · Live di Vercel",
+    },
+    liveUrl: "https://football-stats-cdhs.vercel.app/",
+    problem: {
+      en: "A legacy 2021 procedural PHP & Bootstrap football site suffered from fragmented role tables (separate admin/editor/user tables with plaintext passwords), static content, and no structured pipeline for fetching cross-country matches, formations, or player statistics without hitting external API rate limits.",
+      id: "Aplikasi sepak bola PHP prosedural & Bootstrap lama (2021) memiliki tabel peran terpisah (admin/editor/user dengan password plaintext), konten statis, dan belum punya alur terstruktur untuk menarik data pertandingan lintas negara, formasi, maupun statistik pemain tanpa terkena batas rate-limit API eksternal.",
+    },
+    built: {
+      en: "Re-architected from scratch into a service-layered Laravel 12 + Inertia.js v2 + React 19 + TypeScript + shadcn/ui platform syncing 5 leagues, 96 clubs, 3,055 player profiles, and 1,077 fixtures via a swappable FootballDataProvider contract. Features interactive visual Starting XI pitch formations, club formation history with W-D-L records, a cross-league Statistics Hub, and a unified policy-protected Admin Panel.",
+      id: "Dibangun ulang menjadi platform Laravel 12 + Inertia.js v2 + React 19 + TypeScript + shadcn/ui berlapis service yang menyinkronkan 5 liga, 96 klub, 3.055 profil pemain, dan 1.077 laga lewat kontrak FootballDataProvider yang mudah diganti. Dilengkapi visualisasi formasi Starting XI di lapangan, riwayat formasi klub dengan rekor M-S-K, Statistics Hub lintas liga, serta panel admin berbasis policy terpadu.",
+    },
+    flowHeading: {
+      en: "Data Sync, Visual Pitch & Serverless Pipeline",
+      id: "Alur Sinkronisasi, Visual Pitch & Serverless",
+    },
+    flows: [
+      {
+        label: {
+          en: "Decoupled Sync & Match Hydration Pipeline",
+          id: "Alur Sinkronisasi & Hidrasi Pertandingan",
+        },
+        steps: {
+          en: [
+            "FootballDataProvider Contract",
+            "Sync Leagues/Clubs/Fixtures",
+            "On-Demand Lineup Fetch",
+            "PitchFormation XI",
+            "Clickable Player Profiles",
+          ],
+          id: [
+            "Kontrak FootballDataProvider",
+            "Sync Liga/Klub/Laga",
+            "Fetch Lineup On-Demand",
+            "Visual PitchFormation XI",
+            "Profil Pemain Interaktif",
+          ],
+        },
+      },
+      {
+        label: {
+          en: "Analytics Hub, Admin RBAC & Serverless Vercel",
+          id: "Hub Statistik, RBAC Admin & Serverless Vercel",
+        },
+        steps: {
+          en: [
+            "All-League Statistics Hub",
+            "Club Formation History",
+            "Unified RBAC Policies",
+            "Vercel PHP /tmp Bootstrap",
+            "29 PHPUnit Feature Tests",
+          ],
+          id: [
+            "Statistics Hub Lintas Liga",
+            "Riwayat Formasi Klub",
+            "Policy RBAC Terpadu",
+            "Bootstrap /tmp Vercel PHP",
+            "29 Tes Fitur PHPUnit",
+          ],
+        },
+      },
+    ],
+    extraSection: {
+      label: { en: "Key Capabilities", id: "Fitur Utama" },
+      items: {
+        en: [
+          "Visual Starting XI Pitch & Bench",
+          "Club Most-Used Formation & W-D-L",
+          "Cross-League Player & Club Leaderboards",
+          "Swappable FootballDataProvider Interface",
+          "Role-Protected Admin (Sync, Fixtures, News)",
+          "Serverless Vercel PHP + SQLite Snapshot",
+        ],
+        id: [
+          "Visual Lapangan Starting XI & Cadangan",
+          "Formasi Terfavorit Klub & Rekor M-S-K",
+          "Papan Peringkat Pemain & Klub Lintas Liga",
+          "Interface FootballDataProvider Fleksibel",
+          "Admin Berbasis Peran (Sync, Laga, Berita)",
+          "Serverless Vercel PHP + Snapshot SQLite",
+        ],
+      },
+    },
+    challenge: {
+      en: "Fetching cross-country matches, formations, and 3,000+ player records without hitting external API rate limits or breaking on Vercel's read-only serverless filesystem. Solved with a sync-and-cache provider pattern that hydrates detailed lineups on demand into relational tables, paired with a custom Vercel PHP entrypoint (api/index.php) that redirects Laravel storage to /tmp and copies the synced SQLite snapshot on cold start—verified by 29 passing PHPUnit tests (87 assertions).",
+      id: "Menyajikan data pertandingan lintas negara, formasi, dan 3.000+ pemain tanpa terkena rate-limit API eksternal maupun gagal di filesystem read-only Vercel. Diselesaikan lewat pola sync-and-cache dengan hidrasi lineup on-demand ke tabel relasional, serta entrypoint Vercel PHP (api/index.php) yang mengarahkan storage Laravel ke /tmp dan menyalin snapshot SQLite tersinkronisasi saat cold start—terverifikasi 29 tes PHPUnit (87 assertions).",
+    },
+    stack: {
+      en: [
+        "PHP 8.3 / Laravel 12",
+        "Inertia.js v2",
+        "React 19 / TypeScript",
+        "Tailwind CSS 4",
+        "shadcn/ui (Radix)",
+        "MySQL / SQLite",
+        "Vercel PHP",
+        "PHPUnit 11",
+      ],
+      id: [
+        "PHP 8.3 / Laravel 12",
+        "Inertia.js v2",
+        "React 19 / TypeScript",
+        "Tailwind CSS 4",
+        "shadcn/ui (Radix)",
+        "MySQL / SQLite",
+        "Vercel PHP",
+        "PHPUnit 11",
+      ],
+    },
+    metrics: [
+      {
+        value: { en: "3,055", id: "3.055" },
+        label: {
+          en: "Player profiles & seasonal stats synced",
+          id: "Profil & statistik pemain tersinkronisasi",
+        },
+      },
+      {
+        value: { en: "1,077", id: "1.077" },
+        label: {
+          en: "Fixtures & results across 5 leagues / 96 clubs",
+          id: "Laga & hasil dari 5 liga / 96 klub",
+        },
+      },
+      {
+        value: { en: "29 Tests", id: "29 Tes" },
+        label: {
+          en: "PHPUnit feature & auth suite (87 assertions)",
+          id: "PHPUnit feature & auth suite (87 assertions)",
         },
       },
     ],
