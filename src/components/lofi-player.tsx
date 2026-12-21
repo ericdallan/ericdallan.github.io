@@ -59,16 +59,12 @@ function LofiMp3Panel() {
     isLoading,
     currentTime,
     duration,
-    volume,
-    isMuted,
     togglePlay,
     nextTrack,
     prevTrack,
     selectTrack,
     skipBy,
     seekTo,
-    setVolume,
-    toggleMute,
   } = useLofi()
   const copy = UI_COPY.lofiPlayer
 
@@ -166,31 +162,6 @@ function LofiMp3Panel() {
         >
           <SkipForwardIcon />
         </Button>
-      </div>
-
-      <div className="flex items-center gap-2">
-        <Button
-          variant="ghost"
-          size="icon-xs"
-          onClick={toggleMute}
-          aria-label={t(copy.volume)}
-        >
-          {isMuted || volume === 0 ? <VolumeXIcon /> : <Volume2Icon />}
-        </Button>
-        <Slider
-          value={[isMuted ? 0 : Math.round(volume * 100)]}
-          max={100}
-          step={5}
-          onValueChange={(vals) => {
-            if (typeof vals[0] === "number") {
-              setVolume(vals[0] / 100)
-            }
-          }}
-          aria-label={t(copy.volume)}
-        />
-        <span className="w-7 text-right font-mono text-[10px] text-muted-foreground tabular-nums">
-          {isMuted ? 0 : Math.round(volume * 100)}%
-        </span>
       </div>
 
       <Separator />
@@ -487,10 +458,15 @@ export function SidebarLofiPlayer() {
     isLoading,
     currentTime,
     duration,
+    volume,
+    isMuted,
     togglePlay,
     nextTrack,
     prevTrack,
     skipBy,
+    seekTo,
+    setVolume,
+    toggleMute,
     activeYoutube,
     youtubeShuffle,
     toggleYoutubeShuffle,
@@ -502,6 +478,20 @@ export function SidebarLofiPlayer() {
   const progressPct =
     duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0
   const anyActive = isPlaying || Boolean(activeYoutube)
+
+  const playlistTriggerButton = (
+    <PopoverTrigger asChild>
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        aria-label={t(copy.playlistHeading)}
+        title={t(copy.openPlaylist)}
+        className="shrink-0 text-muted-foreground hover:text-foreground"
+      >
+        <ListMusicIcon />
+      </Button>
+    </PopoverTrigger>
+  )
 
   return (
     <Popover>
@@ -524,121 +514,130 @@ export function SidebarLofiPlayer() {
         </PopoverTrigger>
       </div>
 
-      {/* Persistent mini YouTube embed (stays mounted while navigating routes) */}
-      {activeYoutube && (
+      {/* Unified sidebar audio player: YouTube audio-first mode OR Lo-Fi MP3 mode */}
+      {activeYoutube ? (
         <YoutubeEmbedPlayer
           item={activeYoutube}
+          volume={volume}
+          isMuted={isMuted}
+          onToggleMute={toggleMute}
           shuffle={youtubeShuffle}
           onToggleShuffle={toggleYoutubeShuffle}
           onNextItem={nextYoutube}
           onPrevItem={prevYoutube}
           onStop={stopYoutube}
+          playlistTrigger={playlistTriggerButton}
+          playLabel={t(copy.play)}
+          pauseLabel={t(copy.pause)}
+          rewindLabel={t(copy.rewind)}
+          forwardLabel={t(copy.forward)}
           stopLabel={t(copy.ytStop)}
-          shuffleLabel={youtubeShuffle ? t(copy.ytShuffleOn) : t(copy.ytShuffleOff)}
+          shuffleLabel={
+            youtubeShuffle ? t(copy.ytShuffleOn) : t(copy.ytShuffleOff)
+          }
           nextLabel={t(copy.next)}
           prevLabel={t(copy.prev)}
         />
-      )}
-
-      {/* Expanded sidebar footer card */}
-      <div
-        className={cn(
-          "flex flex-col gap-2 rounded-lg border p-2.5 transition-colors group-data-[collapsible=icon]:hidden",
-          anyActive
-            ? "border-brand-border bg-brand-soft/45"
-            : "border-border bg-card/80"
-        )}
-      >
-        <div className="flex items-center justify-between gap-1.5">
-          <div className="flex min-w-0 items-center gap-1.5">
-            {activeYoutube ? (
-              <TvIcon className="size-3.5 shrink-0 text-brand" />
-            ) : (
+      ) : (
+        <div
+          className={cn(
+            "flex flex-col gap-2 rounded-lg border p-2.5 transition-colors group-data-[collapsible=icon]:hidden",
+            isPlaying
+              ? "border-brand-border bg-brand-soft/45"
+              : "border-border bg-card/80"
+          )}
+        >
+          <div className="flex items-center justify-between gap-1.5">
+            <div className="flex min-w-0 items-center gap-1.5">
               <HeadphonesIcon
                 className={cn(
                   "size-3.5 shrink-0",
                   isPlaying ? "text-brand" : "text-muted-foreground"
                 )}
               />
-            )}
-            <span className="truncate text-xs font-medium text-foreground">
-              {activeYoutube ? activeYoutube.title : currentTrack.title}
+              <span className="truncate text-xs font-medium text-foreground">
+                {currentTrack.title}
+              </span>
+            </div>
+            {playlistTriggerButton}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="relative flex h-3 flex-1 items-center">
+              <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
+                <div
+                  className="h-full bg-brand transition-all duration-200"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+              {duration > 0 && (
+                <input
+                  type="range"
+                  min={0}
+                  max={duration}
+                  step={1}
+                  value={Math.min(currentTime, duration)}
+                  onChange={(e) => seekTo(Number.parseFloat(e.target.value))}
+                  aria-label="Seek Lo-Fi audio"
+                  className="absolute inset-0 size-full cursor-pointer opacity-0"
+                />
+              )}
+            </div>
+            <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
+              {formatTime(currentTime)}
             </span>
           </div>
-          <PopoverTrigger asChild>
+
+          <div className="flex items-center justify-between gap-0.5">
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label={t(copy.playlistHeading)}
-              title={t(copy.openPlaylist)}
-              className="shrink-0 text-muted-foreground hover:text-foreground"
+              onClick={prevTrack}
+              aria-label={t(copy.prev)}
             >
-              <ListMusicIcon />
+              <SkipBackIcon />
             </Button>
-          </PopoverTrigger>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full bg-brand transition-all duration-200"
-              style={{ width: `${activeYoutube ? 100 : progressPct}%` }}
-            />
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              onClick={() => skipBy(-10)}
+              aria-label={t(copy.rewind)}
+            >
+              <RotateCcwIcon />
+            </Button>
+            <Button
+              variant={isPlaying ? "default" : "outline"}
+              size="icon-xs"
+              onClick={togglePlay}
+              aria-label={isPlaying ? t(copy.pause) : t(copy.play)}
+            >
+              {isLoading ? (
+                <Loader2Icon className="animate-spin" />
+              ) : isPlaying ? (
+                <PauseIcon />
+              ) : (
+                <PlayIcon />
+              )}
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              onClick={() => skipBy(10)}
+              aria-label={t(copy.forward)}
+            >
+              <RotateCwIcon />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              onClick={nextTrack}
+              aria-label={t(copy.next)}
+            >
+              <SkipForwardIcon />
+            </Button>
           </div>
-          <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
-            {activeYoutube ? "YT" : formatTime(currentTime)}
-          </span>
         </div>
-
-        <div className="flex items-center justify-between gap-0.5">
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={prevTrack}
-            aria-label={t(copy.prev)}
-          >
-            <SkipBackIcon />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={() => skipBy(-10)}
-            aria-label={t(copy.rewind)}
-          >
-            <RotateCcwIcon />
-          </Button>
-          <Button
-            variant={isPlaying ? "default" : "outline"}
-            size="icon-xs"
-            onClick={togglePlay}
-            aria-label={isPlaying ? t(copy.pause) : t(copy.play)}
-          >
-            {isLoading ? (
-              <Loader2Icon className="animate-spin" />
-            ) : isPlaying ? (
-              <PauseIcon />
-            ) : (
-              <PlayIcon />
-            )}
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={() => skipBy(10)}
-            aria-label={t(copy.forward)}
-          >
-            <RotateCwIcon />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={nextTrack}
-            aria-label={t(copy.next)}
-          >
-            <SkipForwardIcon />
-          </Button>
-        </div>
-      </div>
+      )}
 
       <PopoverContent side="right" align="end" sideOffset={10} className="w-80 p-3">
         <Tabs
@@ -662,6 +661,35 @@ export function SidebarLofiPlayer() {
             <YoutubePanel />
           </TabsContent>
         </Tabs>
+
+        <Separator className="my-2.5" />
+
+        {/* Shared Volume Control (controls both Lo-Fi MP3 and YouTube audio) */}
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            onClick={toggleMute}
+            aria-label={t(copy.volume)}
+            title={t(copy.volume)}
+          >
+            {isMuted || volume === 0 ? <VolumeXIcon /> : <Volume2Icon />}
+          </Button>
+          <Slider
+            value={[isMuted ? 0 : Math.round(volume * 100)]}
+            max={100}
+            step={5}
+            onValueChange={(vals) => {
+              if (typeof vals[0] === "number") {
+                setVolume(vals[0] / 100)
+              }
+            }}
+            aria-label={t(copy.volume)}
+          />
+          <span className="w-8 text-right font-mono text-[10px] text-muted-foreground tabular-nums">
+            {isMuted ? 0 : Math.round(volume * 100)}%
+          </span>
+        </div>
       </PopoverContent>
     </Popover>
   )

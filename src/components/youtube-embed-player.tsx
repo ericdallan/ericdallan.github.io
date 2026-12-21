@@ -1,16 +1,19 @@
 import * as React from "react"
 import {
-  ChevronDownIcon,
-  ChevronUpIcon,
-  GripHorizontalIcon,
   ListVideoIcon,
-  Maximize2Icon,
-  Minimize2Icon,
-  MoveIcon,
+  Loader2Icon,
+  PauseIcon,
+  PlayIcon,
   RotateCcwIcon,
+  RotateCwIcon,
   ShuffleIcon,
   SkipBackIcon,
   SkipForwardIcon,
+  TvIcon,
+  VideoIcon,
+  VideoOffIcon,
+  Volume2Icon,
+  VolumeXIcon,
   XIcon,
 } from "lucide-react"
 import { cn } from "cn"
@@ -26,6 +29,14 @@ interface YTVideoData {
 
 interface YTPlayerInstance {
   destroy: () => void
+  playVideo: () => void
+  pauseVideo: () => void
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void
+  getCurrentTime: () => number
+  getDuration: () => number
+  setVolume: (volume: number) => void
+  mute: () => void
+  unMute: () => void
   nextVideo: () => void
   previousVideo: () => void
   playVideoAt: (index: number) => void
@@ -40,7 +51,6 @@ interface YTNamespace {
   Player: new (
     element: HTMLElement,
     options: {
-      host?: string
       videoId?: string
       playerVars?: Record<string, string | number>
       events?: {
@@ -60,22 +70,6 @@ declare global {
     onYouTubeIframeAPIReady?: () => void
   }
 }
-
-interface PlayerLayoutState {
-  isFloating: boolean
-  isMinimized: boolean
-  isMaximized: boolean
-  x: number
-  y: number
-  width: number
-}
-
-const LAYOUT_STORAGE_KEY = "ed_yt_player_layout"
-const MIN_WIDTH = 260
-const MAX_WIDTH = 920
-const DEFAULT_FLOATING_WIDTH = 360
-const VIEWPORT_MARGIN = 12
-const TOP_SAFE_MARGIN = 64 // Clears the h-14 (56px) sticky top navbar + 8px gap
 
 const videoTitleCache = new Map<string, string>()
 
@@ -134,80 +128,28 @@ function loadYoutubeIframeApi(): Promise<YTNamespace> {
   return ytApiPromise
 }
 
-function clampWidth(width: number): number {
-  const maxAllowed =
-    typeof window !== "undefined"
-      ? Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, window.innerWidth - VIEWPORT_MARGIN * 2))
-      : MAX_WIDTH
-  return Math.round(Math.min(maxAllowed, Math.max(MIN_WIDTH, width)))
-}
-
-function clampCoords(x: number, y: number, width: number): { x: number; y: number } {
-  if (typeof window === "undefined") return { x, y }
-  const maxX = Math.max(VIEWPORT_MARGIN, window.innerWidth - width - VIEWPORT_MARGIN)
-  const maxY = Math.max(TOP_SAFE_MARGIN, window.innerHeight - 120)
-  return {
-    x: Math.round(Math.min(maxX, Math.max(VIEWPORT_MARGIN, x))),
-    y: Math.round(Math.min(maxY, Math.max(TOP_SAFE_MARGIN, y))),
-  }
-}
-
-function getDefaultDockedLayout(): PlayerLayoutState {
-  return {
-    isFloating: false,
-    isMinimized: false,
-    isMaximized: false,
-    x: VIEWPORT_MARGIN,
-    y: VIEWPORT_MARGIN,
-    width: DEFAULT_FLOATING_WIDTH,
-  }
-}
-
-function readStoredLayout(): PlayerLayoutState {
-  try {
-    const raw = window.localStorage.getItem(LAYOUT_STORAGE_KEY)
-    if (!raw) return getDefaultDockedLayout()
-    const parsed = JSON.parse(raw) as Partial<PlayerLayoutState>
-    const width = clampWidth(
-      typeof parsed.width === "number" ? parsed.width : DEFAULT_FLOATING_WIDTH
-    )
-    const coords = clampCoords(
-      typeof parsed.x === "number" ? parsed.x : VIEWPORT_MARGIN,
-      typeof parsed.y === "number" ? parsed.y : VIEWPORT_MARGIN,
-      width
-    )
-    return {
-      isFloating: Boolean(parsed.isFloating),
-      isMinimized: Boolean(parsed.isMinimized),
-      isMaximized: false,
-      x: coords.x,
-      y: coords.y,
-      width,
-    }
-  } catch {
-    return getDefaultDockedLayout()
-  }
-}
-
-function persistLayout(layout: PlayerLayoutState): void {
-  try {
-    if (!layout.isFloating && !layout.isMinimized) {
-      window.localStorage.removeItem(LAYOUT_STORAGE_KEY)
-      return
-    }
-    window.localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(layout))
-  } catch {
-    // Ignore storage errors
-  }
+function formatTime(seconds: number): string {
+  const safe = Math.max(0, Math.floor(seconds))
+  const mins = Math.floor(safe / 60)
+  const secs = safe % 60
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
 }
 
 interface YoutubeEmbedPlayerProps {
   item: YoutubeItem
+  volume: number
+  isMuted: boolean
+  onToggleMute: () => void
   shuffle: boolean
   onToggleShuffle: () => void
   onNextItem: () => void
   onPrevItem: () => void
   onStop: () => void
+  playlistTrigger: React.ReactNode
+  playLabel: string
+  pauseLabel: string
+  rewindLabel: string
+  forwardLabel: string
   stopLabel: string
   shuffleLabel: string
   nextLabel: string
@@ -216,29 +158,36 @@ interface YoutubeEmbedPlayerProps {
 
 export function YoutubeEmbedPlayer({
   item,
+  volume,
+  isMuted,
+  onToggleMute,
   shuffle,
   onToggleShuffle,
   onNextItem,
   onPrevItem,
   onStop,
+  playlistTrigger,
+  playLabel,
+  pauseLabel,
+  rewindLabel,
+  forwardLabel,
   stopLabel,
   shuffleLabel,
   nextLabel,
   prevLabel,
 }: YoutubeEmbedPlayerProps) {
-  const cardRef = React.useRef<HTMLDivElement | null>(null)
   const hostRef = React.useRef<HTMLDivElement | null>(null)
   const playerRef = React.useRef<YTPlayerInstance | null>(null)
   const onNextRef = React.useRef(onNextItem)
   const shuffleRef = React.useRef(shuffle)
-  const preMaxLayoutRef = React.useRef<PlayerLayoutState | null>(null)
-  const pinchStateRef = React.useRef<{
-    startDist: number
-    startWidth: number
-  } | null>(null)
+  const volumeRef = React.useRef(volume)
+  const mutedRef = React.useRef(isMuted)
 
-  const [layout, setLayout] = React.useState<PlayerLayoutState>(readStoredLayout)
-  const [isInteracting, setIsInteracting] = React.useState(false)
+  const [isPlaying, setIsPlaying] = React.useState(false)
+  const [isBuffering, setIsBuffering] = React.useState(true)
+  const [currentTime, setCurrentTime] = React.useState(0)
+  const [duration, setDuration] = React.useState(0)
+  const [showVideo, setShowVideo] = React.useState(false)
 
   const [playlistVideos, setPlaylistVideos] = React.useState<string[]>([])
   const [playlistIndex, setPlaylistIndex] = React.useState(0)
@@ -249,32 +198,6 @@ export function YoutubeEmbedPlayer({
     {}
   )
   const [showQueue, setShowQueue] = React.useState(false)
-
-  const updateLayout = React.useCallback(
-    (updater: (prev: PlayerLayoutState) => PlayerLayoutState) => {
-      setLayout((prev) => {
-        const next = updater(prev)
-        persistLayout(next)
-        return next
-      })
-    },
-    []
-  )
-
-  // Keep floating player inside viewport when browser window resizes
-  React.useEffect(() => {
-    if (!layout.isFloating) return undefined
-    const handleWindowResize = () => {
-      updateLayout((prev) => {
-        if (!prev.isFloating) return prev
-        const width = clampWidth(prev.width)
-        const coords = clampCoords(prev.x, prev.y, width)
-        return { ...prev, width, x: coords.x, y: coords.y }
-      })
-    }
-    window.addEventListener("resize", handleWindowResize)
-    return () => window.removeEventListener("resize", handleWindowResize)
-  }, [layout.isFloating, updateLayout])
 
   const syncPlaylistMeta = React.useCallback((player: YTPlayerInstance) => {
     try {
@@ -298,6 +221,10 @@ export function YoutubeEmbedPlayer({
           )
         }
       }
+      const dur = player.getDuration()
+      if (typeof dur === "number" && Number.isFinite(dur) && dur >= 0) {
+        setDuration(dur)
+      }
     } catch {
       // Player metadata not ready yet
     }
@@ -306,6 +233,23 @@ export function YoutubeEmbedPlayer({
   React.useEffect(() => {
     onNextRef.current = onNextItem
   }, [onNextItem])
+
+  React.useEffect(() => {
+    volumeRef.current = volume
+    mutedRef.current = isMuted
+    const player = playerRef.current
+    if (!player) return
+    try {
+      player.setVolume(Math.round(volume * 100))
+      if (isMuted) {
+        player.mute()
+      } else {
+        player.unMute()
+      }
+    } catch {
+      // Player not ready yet
+    }
+  }, [volume, isMuted])
 
   React.useEffect(() => {
     shuffleRef.current = shuffle
@@ -318,6 +262,27 @@ export function YoutubeEmbedPlayer({
       }
     }
   }, [shuffle, item.playlistId, syncPlaylistMeta])
+
+  // Poll playback progress while active so the seek bar mirrors the Lo-Fi MP3 player
+  React.useEffect(() => {
+    const id = window.setInterval(() => {
+      const player = playerRef.current
+      if (!player) return
+      try {
+        const curr = player.getCurrentTime()
+        const dur = player.getDuration()
+        if (typeof curr === "number" && Number.isFinite(curr)) {
+          setCurrentTime(curr)
+        }
+        if (typeof dur === "number" && Number.isFinite(dur) && dur >= 0) {
+          setDuration(dur)
+        }
+      } catch {
+        // Ignore before player is ready
+      }
+    }, 500)
+    return () => window.clearInterval(id)
+  }, [item.id])
 
   // Lazily fetch titles for playlist items only when the queue drawer is open
   React.useEffect(() => {
@@ -357,6 +322,10 @@ export function YoutubeEmbedPlayer({
     setPlaylistIndex(0)
     setNowPlayingTitle(null)
     setShowQueue(false)
+    setIsPlaying(false)
+    setIsBuffering(true)
+    setCurrentTime(0)
+    setDuration(0)
 
     container.innerHTML = ""
     const mountEl = document.createElement("div")
@@ -372,6 +341,7 @@ export function YoutubeEmbedPlayer({
           autoplay: 1,
           rel: 1,
           modestbranding: 1,
+          playsinline: 1,
           origin: window.location.origin,
         }
         if (item.playlistId) {
@@ -393,21 +363,40 @@ export function YoutubeEmbedPlayer({
           playerVars,
           events: {
             onReady: (event) => {
-              if (item.playlistId) {
-                try {
+              try {
+                event.target.setVolume(Math.round(volumeRef.current * 100))
+                if (mutedRef.current) {
+                  event.target.mute()
+                } else {
+                  event.target.unMute()
+                }
+                if (item.playlistId) {
                   event.target.setLoop(true)
                   event.target.setShuffle(shuffleRef.current)
-                } catch {
-                  // Ignore if playlist hasn't buffered yet
                 }
+                event.target.playVideo()
+              } catch {
+                // Ignore if player hasn't buffered yet
               }
               syncPlaylistMeta(event.target)
+              setIsBuffering(false)
             },
             onStateChange: (event) => {
               syncPlaylistMeta(event.target)
-              // 0 === YT.PlayerState.ENDED
-              if (event.data === 0 && !item.playlistId) {
-                onNextRef.current()
+              // 1 = PLAYING, 2 = PAUSED, 3 = BUFFERING, 0 = ENDED
+              if (event.data === 1) {
+                setIsPlaying(true)
+                setIsBuffering(false)
+              } else if (event.data === 2 || event.data === 5) {
+                setIsPlaying(false)
+                setIsBuffering(false)
+              } else if (event.data === 3) {
+                setIsBuffering(true)
+              } else if (event.data === 0) {
+                setIsPlaying(false)
+                if (!item.playlistId) {
+                  onNextRef.current()
+                }
               }
             },
           },
@@ -423,11 +412,11 @@ export function YoutubeEmbedPlayer({
           const player = new YT.Player(mountEl, playerOptions)
           playerRef.current = player
         } catch {
-          // Ignore invalid embed initialization
+          setIsBuffering(false)
         }
       })
       .catch(() => {
-        // Ignore script load errors when offline
+        setIsBuffering(false)
       })
 
     return () => {
@@ -442,6 +431,45 @@ export function YoutubeEmbedPlayer({
       }
     }
   }, [item.id, item.videoId, item.playlistId, syncPlaylistMeta])
+
+  const handleTogglePlay = () => {
+    const player = playerRef.current
+    if (!player) return
+    try {
+      if (isPlaying) {
+        player.pauseVideo()
+      } else {
+        player.playVideo()
+      }
+    } catch {
+      // Ignore if player not ready
+    }
+  }
+
+  const handleSkipBy = (deltaSec: number) => {
+    const player = playerRef.current
+    if (!player || duration <= 0) return
+    try {
+      const target = Math.max(0, Math.min(duration, currentTime + deltaSec))
+      player.seekTo(target, true)
+      setCurrentTime(target)
+    } catch {
+      // Ignore seek errors
+    }
+  }
+
+  const handleSeek = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const player = playerRef.current
+    if (!player || duration <= 0) return
+    const nextSec = Number.parseFloat(event.target.value)
+    if (!Number.isFinite(nextSec)) return
+    try {
+      player.seekTo(nextSec, true)
+      setCurrentTime(nextSec)
+    } catch {
+      // Ignore seek errors
+    }
+  }
 
   const handleNext = () => {
     if (item.playlistId && playerRef.current) {
@@ -477,339 +505,161 @@ export function YoutubeEmbedPlayer({
     }
   }
 
-  // Float player out of sidebar to bottom-right corner
-  const handleFloatOut = () => {
-    const width = clampWidth(DEFAULT_FLOATING_WIDTH)
-    const estHeight = Math.round((width * 9) / 16) + 76
-    const coords = clampCoords(
-      window.innerWidth - width - 20,
-      window.innerHeight - estHeight - 20,
-      width
-    )
-    updateLayout((prev) => ({
-      ...prev,
-      isFloating: true,
-      isMaximized: false,
-      width,
-      x: coords.x,
-      y: coords.y,
-    }))
-  }
-
-  // Collapse / expand video box while keeping audio playing
-  const handleToggleMinimize = () => {
-    updateLayout((prev) => ({
-      ...prev,
-      isMinimized: !prev.isMinimized,
-      isMaximized: false,
-    }))
-  }
-
-  // Maximize to theater floating size or restore previous layout
-  const handleToggleMaximize = () => {
-    if (layout.isMaximized && preMaxLayoutRef.current) {
-      const restored = preMaxLayoutRef.current
-      preMaxLayoutRef.current = null
-      updateLayout(() => restored)
-      return
+  // Wire browser Media Session API for YouTube (keyboard media keys & OS media widget)
+  React.useEffect(() => {
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator)) {
+      return undefined
     }
-    preMaxLayoutRef.current = layout
-    const width = clampWidth(Math.min(720, window.innerWidth - 32))
-    const estHeight = Math.round((width * 9) / 16) + 80
-    const coords = clampCoords(
-      (window.innerWidth - width) / 2,
-      Math.max(TOP_SAFE_MARGIN, (window.innerHeight - estHeight) / 2),
-      width
-    )
-    updateLayout(() => ({
-      isFloating: true,
-      isMinimized: false,
-      isMaximized: true,
-      width,
-      x: coords.x,
-      y: coords.y,
-    }))
-  }
+    const ms = navigator.mediaSession
+    const activeVideoId = playlistVideos[playlistIndex] ?? item.videoId
+    if (typeof MediaMetadata !== "undefined") {
+      ms.metadata = new MediaMetadata({
+        title: nowPlayingTitle ?? item.title,
+        artist: item.channel,
+        album: "Eric Dallan Portfolio · YouTube",
+        artwork: activeVideoId
+          ? [
+              {
+                src: `https://i.ytimg.com/vi/${activeVideoId}/hqdefault.jpg`,
+                sizes: "480x360",
+                type: "image/jpeg",
+              },
+            ]
+          : [],
+      })
+    }
+    ms.playbackState = isPlaying ? "playing" : "paused"
 
-  // Reset position & size back into sidebar
-  const handleReset = () => {
-    preMaxLayoutRef.current = null
-    updateLayout(() => getDefaultDockedLayout())
-  }
-
-  // Drag header to move player anywhere on screen (auto-floats if docked)
-  const handleDragPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button")) return
-    if (e.button !== 0 && e.pointerType === "mouse") return
-
-    const rect = cardRef.current?.getBoundingClientRect()
-    const startX = e.clientX
-    const startY = e.clientY
-    const originX = layout.isFloating ? layout.x : (rect?.left ?? VIEWPORT_MARGIN)
-    const originY = layout.isFloating ? layout.y : (rect?.top ?? VIEWPORT_MARGIN)
-    const activeWidth = layout.isFloating
-      ? layout.width
-      : clampWidth(Math.max(DEFAULT_FLOATING_WIDTH, rect?.width ?? DEFAULT_FLOATING_WIDTH))
-
-    let moved = false
-    setIsInteracting(true)
-
-    const onMove = (ev: PointerEvent) => {
-      const dx = ev.clientX - startX
-      const dy = ev.clientY - startY
-      if (!moved && Math.hypot(dx, dy) < 4) return
-      moved = true
-      const coords = clampCoords(originX + dx, originY + dy, activeWidth)
-      updateLayout((prev) => ({
-        ...prev,
-        isFloating: true,
-        isMaximized: false,
-        width: activeWidth,
-        x: coords.x,
-        y: coords.y,
-      }))
+    const safeSet = (
+      action: MediaSessionAction,
+      handler: MediaSessionActionHandler | null
+    ) => {
+      try {
+        ms.setActionHandler(action, handler)
+      } catch {
+        // Unsupported action
+      }
     }
 
-    const onUp = () => {
-      setIsInteracting(false)
-      window.removeEventListener("pointermove", onMove)
-      window.removeEventListener("pointerup", onUp)
-      window.removeEventListener("pointercancel", onUp)
-    }
-
-    window.addEventListener("pointermove", onMove)
-    window.addEventListener("pointerup", onUp)
-    window.addEventListener("pointercancel", onUp)
-  }
-
-  // Drag bottom-right corner handle to resize width (auto-floats if docked)
-  const handleResizePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
-    e.stopPropagation()
-    e.preventDefault()
-
-    const rect = cardRef.current?.getBoundingClientRect()
-    const startX = e.clientX
-    const originX = layout.isFloating ? layout.x : (rect?.left ?? VIEWPORT_MARGIN)
-    const originY = layout.isFloating ? layout.y : (rect?.top ?? VIEWPORT_MARGIN)
-    const startWidth = layout.isFloating
-      ? layout.width
-      : clampWidth(rect?.width ?? DEFAULT_FLOATING_WIDTH)
-
-    setIsInteracting(true)
-
-    const onMove = (ev: PointerEvent) => {
-      const nextWidth = clampWidth(startWidth + (ev.clientX - startX))
-      const coords = clampCoords(originX, originY, nextWidth)
-      updateLayout((prev) => ({
-        ...prev,
-        isFloating: true,
-        isMinimized: false,
-        isMaximized: false,
-        width: nextWidth,
-        x: coords.x,
-        y: coords.y,
-      }))
-    }
-
-    const onUp = () => {
-      setIsInteracting(false)
-      window.removeEventListener("pointermove", onMove)
-      window.removeEventListener("pointerup", onUp)
-      window.removeEventListener("pointercancel", onUp)
-    }
-
-    window.addEventListener("pointermove", onMove)
-    window.addEventListener("pointerup", onUp)
-    window.addEventListener("pointercancel", onUp)
-  }
-
-  // Two-finger pinch gesture to resize on touch devices
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length !== 2) return
-    const dx = e.touches[0].clientX - e.touches[1].clientX
-    const dy = e.touches[0].clientY - e.touches[1].clientY
-    const dist = Math.hypot(dx, dy)
-    if (dist < 10) return
-    const rect = cardRef.current?.getBoundingClientRect()
-    pinchStateRef.current = {
-      startDist: dist,
-      startWidth: layout.isFloating
-        ? layout.width
-        : clampWidth(rect?.width ?? DEFAULT_FLOATING_WIDTH),
-    }
-    setIsInteracting(true)
-  }
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length !== 2 || !pinchStateRef.current) return
-    const dx = e.touches[0].clientX - e.touches[1].clientX
-    const dy = e.touches[0].clientY - e.touches[1].clientY
-    const dist = Math.hypot(dx, dy)
-    const scale = dist / pinchStateRef.current.startDist
-    const nextWidth = clampWidth(pinchStateRef.current.startWidth * scale)
-    const rect = cardRef.current?.getBoundingClientRect()
-
-    updateLayout((prev) => {
-      const originX = prev.isFloating ? prev.x : (rect?.left ?? VIEWPORT_MARGIN)
-      const originY = prev.isFloating ? prev.y : (rect?.top ?? VIEWPORT_MARGIN)
-      const coords = clampCoords(originX, originY, nextWidth)
-      return {
-        ...prev,
-        isFloating: true,
-        isMinimized: false,
-        isMaximized: false,
-        width: nextWidth,
-        x: coords.x,
-        y: coords.y,
+    safeSet("play", () => {
+      try {
+        playerRef.current?.playVideo()
+      } catch {
+        // Ignore
       }
     })
-  }
+    safeSet("pause", () => {
+      try {
+        playerRef.current?.pauseVideo()
+      } catch {
+        // Ignore
+      }
+    })
+    safeSet("previoustrack", () => {
+      if (item.playlistId && playerRef.current) {
+        try {
+          playerRef.current.previousVideo()
+          return
+        } catch {
+          // Fallback
+        }
+      }
+      onPrevItem()
+    })
+    safeSet("nexttrack", () => {
+      if (item.playlistId && playerRef.current) {
+        try {
+          playerRef.current.nextVideo()
+          return
+        } catch {
+          // Fallback
+        }
+      }
+      onNextItem()
+    })
+    safeSet("seekbackward", () => {
+      const player = playerRef.current
+      if (!player || duration <= 0) return
+      try {
+        const nextSec = Math.max(0, player.getCurrentTime() - 10)
+        player.seekTo(nextSec, true)
+        setCurrentTime(nextSec)
+      } catch {
+        // Ignore
+      }
+    })
+    safeSet("seekforward", () => {
+      const player = playerRef.current
+      if (!player || duration <= 0) return
+      try {
+        const nextSec = Math.min(duration, player.getCurrentTime() + 10)
+        player.seekTo(nextSec, true)
+        setCurrentTime(nextSec)
+      } catch {
+        // Ignore
+      }
+    })
 
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length < 2 && pinchStateRef.current) {
-      pinchStateRef.current = null
-      setIsInteracting(false)
+    return () => {
+      safeSet("play", null)
+      safeSet("pause", null)
+      safeSet("previoustrack", null)
+      safeSet("nexttrack", null)
+      safeSet("seekbackward", null)
+      safeSet("seekforward", null)
     }
-  }
+  }, [
+    item.title,
+    item.channel,
+    item.videoId,
+    item.playlistId,
+    nowPlayingTitle,
+    isPlaying,
+    duration,
+    playlistVideos,
+    playlistIndex,
+    onNextItem,
+    onPrevItem,
+  ])
 
-  const isModified = layout.isFloating || layout.isMinimized || layout.isMaximized
+  const isLive = duration <= 0
+  const progressPct = isLive
+    ? 100
+    : Math.min(100, Math.max(0, (currentTime / duration) * 100))
 
   return (
-    <div
-      ref={cardRef}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      style={
-        layout.isFloating
-          ? {
-              left: `${layout.x}px`,
-              top: `${layout.y}px`,
-              width: `${layout.width}px`,
-            }
-          : undefined
-      }
-      className={cn(
-        "flex flex-col gap-1.5 overflow-hidden rounded-lg border border-brand-border bg-card p-1.5 select-none",
-        layout.isFloating
-          ? "fixed z-50 shadow-2xl ring-1 ring-border/70"
-          : "relative group-data-[collapsible=icon]:hidden"
-      )}
-    >
-      {/* Top Drag Header & Window Controls */}
-      <div
-        onPointerDown={handleDragPointerDown}
-        onDoubleClick={handleToggleMaximize}
-        title="Drag to move · Double-click to maximize"
-        className="flex cursor-grab items-center justify-between gap-1 rounded px-1 py-0.5 active:cursor-grabbing"
-      >
-        <span
-          className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-foreground"
-          title={nowPlayingTitle ?? item.title}
-        >
-          <GripHorizontalIcon className="size-3 shrink-0 text-muted-foreground" />
-          <span
-            aria-hidden="true"
-            className="size-1.5 shrink-0 rounded-full bg-status-live"
-          />
-          <span className="truncate">{nowPlayingTitle ?? item.title}</span>
-        </span>
-
-        <div className="flex shrink-0 items-center gap-0.5">
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={handleToggleMinimize}
-            aria-label={layout.isMinimized ? "Expand video" : "Collapse video"}
-            title={layout.isMinimized ? "Expand video" : "Collapse video"}
-          >
-            {layout.isMinimized ? <ChevronUpIcon /> : <ChevronDownIcon />}
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={handleToggleMaximize}
-            aria-label={layout.isMaximized ? "Restore size" : "Maximize"}
-            title={layout.isMaximized ? "Restore size" : "Maximize"}
-          >
-            {layout.isMaximized ? <Minimize2Icon /> : <Maximize2Icon />}
-          </Button>
-          {isModified ? (
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              onClick={handleReset}
-              aria-label="Reset to sidebar"
-              title="Reset position & size to sidebar"
-            >
-              <RotateCcwIcon />
-            </Button>
-          ) : (
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              onClick={handleFloatOut}
-              aria-label="Pop out player"
-              title="Move out of sidebar"
-            >
-              <MoveIcon />
-            </Button>
-          )}
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={onStop}
-            aria-label={stopLabel}
-            title={stopLabel}
-          >
-            <XIcon />
-          </Button>
-        </div>
-      </div>
-
-      {/* Video Frame (kept mounted via h-0 when minimized so audio keeps playing) */}
+    <div className="relative flex flex-col gap-2 rounded-lg border border-brand-border bg-brand-soft/45 p-2.5 transition-colors group-data-[collapsible=icon]:hidden">
+      {/* Audio-only by default (1x1 hidden frame keeps audio alive); optional 1-click Show Video */}
       <div
         className={cn(
-          "relative w-full overflow-hidden rounded-md bg-background transition-[height] duration-150",
-          layout.isMinimized ? "h-0" : "aspect-video"
+          showVideo
+            ? "aspect-video w-full overflow-hidden rounded-md bg-background"
+            : "pointer-events-none absolute top-0 left-0 size-px overflow-hidden opacity-0"
         )}
       >
         <div ref={hostRef} className="size-full [&>iframe]:size-full" />
-        {/* Transparent drag/resize shield prevents YouTube iframe from stealing pointer events */}
-        {isInteracting && <div className="absolute inset-0 z-10" />}
       </div>
 
-      {/* Playback Controls + Resize Handle */}
-      <div className="flex items-center justify-between gap-1 px-0.5">
-        <div className="flex items-center gap-0.5">
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={handlePrev}
-            aria-label={prevLabel}
-            title={prevLabel}
-          >
-            <SkipBackIcon />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={onToggleShuffle}
-            aria-label={shuffleLabel}
-            title={shuffleLabel}
-            className={cn(shuffle && "text-brand")}
-          >
-            <ShuffleIcon />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon-xs"
-            onClick={handleNext}
-            aria-label={nextLabel}
-            title={nextLabel}
-          >
-            <SkipForwardIcon />
-          </Button>
+      {/* Full-width Title Row (up to 2 lines so song titles are clearly readable) */}
+      <div
+        className="flex items-start gap-1.5"
+        title={nowPlayingTitle ?? item.title}
+      >
+        <TvIcon className="mt-0.5 size-3.5 shrink-0 text-brand" />
+        <span className="line-clamp-2 min-w-0 flex-1 text-xs leading-snug font-medium text-foreground">
+          {nowPlayingTitle ?? item.title}
+        </span>
+      </div>
+
+      {/* Meta + Utility Actions Row */}
+      <div className="flex items-center justify-between gap-1">
+        <span className="truncate font-mono text-[10px] text-muted-foreground tabular-nums">
+          {playlistVideos.length > 0
+            ? `Playlist · ${playlistIndex + 1}/${playlistVideos.length}`
+            : item.channel}
+        </span>
+
+        <div className="flex shrink-0 items-center gap-0.5">
           {playlistVideos.length > 0 && (
             <Button
               variant="ghost"
@@ -817,39 +667,145 @@ export function YoutubeEmbedPlayer({
               onClick={() => setShowQueue((prev) => !prev)}
               aria-label={`Playlist videos (${playlistVideos.length})`}
               title={`Playlist videos (${playlistVideos.length})`}
-              className={cn(showQueue && "text-brand")}
+              className={cn(
+                "text-muted-foreground hover:text-foreground",
+                showQueue && "text-brand"
+              )}
             >
               <ListVideoIcon />
             </Button>
           )}
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          {layout.isFloating && !layout.isMinimized && (
-            <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
-              {layout.width}px
-            </span>
-          )}
-          <button
-            type="button"
-            onPointerDown={handleResizePointerDown}
-            aria-label="Drag to resize player"
-            title="Drag corner or pinch to resize"
-            className="flex size-5 cursor-nwse-resize items-center justify-center rounded text-muted-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            onClick={() => setShowVideo((prev) => !prev)}
+            aria-label={showVideo ? "Hide video (audio only)" : "Show video"}
+            title={showVideo ? "Hide video (audio only)" : "Show video"}
+            className={cn(
+              "text-muted-foreground hover:text-foreground",
+              showVideo && "text-brand"
+            )}
           >
-            <svg
-              viewBox="0 0 12 12"
-              className="size-3"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <path d="M4 10L10 4M7.5 10L10 7.5" />
-            </svg>
-          </button>
+            {showVideo ? <VideoIcon /> : <VideoOffIcon />}
+          </Button>
+          {playlistTrigger}
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            onClick={onStop}
+            aria-label={stopLabel}
+            title={stopLabel}
+            className="text-muted-foreground hover:text-foreground"
+          >
+            <XIcon />
+          </Button>
         </div>
+      </div>
+
+      {/* Interactive Progress Bar (same look & feel as Lo-Fi MP3 player) */}
+      <div className="flex items-center gap-2">
+        <div className="relative flex h-3 flex-1 items-center">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full bg-brand transition-all duration-200"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+          {!isLive && (
+            <input
+              type="range"
+              min={0}
+              max={duration}
+              step={1}
+              value={Math.min(currentTime, duration)}
+              onChange={handleSeek}
+              aria-label="Seek YouTube audio"
+              className="absolute inset-0 size-full cursor-pointer opacity-0"
+            />
+          )}
+        </div>
+        <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
+          {isLive
+            ? "LIVE"
+            : `${formatTime(currentTime)} / ${formatTime(duration)}`}
+        </span>
+      </div>
+
+      {/* Unified Playback Controls */}
+      <div className="flex items-center justify-between gap-0.5">
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          onClick={handlePrev}
+          aria-label={prevLabel}
+          title={prevLabel}
+        >
+          <SkipBackIcon />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          onClick={() => handleSkipBy(-10)}
+          disabled={isLive}
+          aria-label={rewindLabel}
+          title={rewindLabel}
+        >
+          <RotateCcwIcon />
+        </Button>
+        <Button
+          variant={isPlaying ? "default" : "outline"}
+          size="icon-xs"
+          onClick={handleTogglePlay}
+          aria-label={isPlaying ? pauseLabel : playLabel}
+          title={isPlaying ? pauseLabel : playLabel}
+        >
+          {isBuffering ? (
+            <Loader2Icon className="animate-spin" />
+          ) : isPlaying ? (
+            <PauseIcon />
+          ) : (
+            <PlayIcon />
+          )}
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          onClick={() => handleSkipBy(10)}
+          disabled={isLive}
+          aria-label={forwardLabel}
+          title={forwardLabel}
+        >
+          <RotateCwIcon />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          onClick={handleNext}
+          aria-label={nextLabel}
+          title={nextLabel}
+        >
+          <SkipForwardIcon />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          onClick={onToggleShuffle}
+          aria-label={shuffleLabel}
+          title={shuffleLabel}
+          className={cn(shuffle && "text-brand")}
+        >
+          <ShuffleIcon />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-xs"
+          onClick={onToggleMute}
+          aria-label={isMuted ? "Unmute" : "Mute"}
+          title={isMuted ? "Unmute" : "Mute"}
+          className={cn(isMuted && "text-muted-foreground")}
+        >
+          {isMuted || volume === 0 ? <VolumeXIcon /> : <Volume2Icon />}
+        </Button>
       </div>
 
       {/* Expandable Playlist Queue */}

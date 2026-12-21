@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom"
 import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react"
 
 import { CaseStudyView } from "@/components/case-study-view"
+import { DemoPreviewCard } from "@/components/demo-preview-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -66,33 +67,39 @@ export function CommercialPage() {
               return (
                 <div
                   key={demo.id}
-                  className="flex flex-col gap-2.5 p-4 transition-colors hover:bg-muted/30 md:flex-row md:items-center md:justify-between md:gap-6"
+                  className="flex flex-col gap-3.5 p-4 transition-colors hover:bg-muted/30 md:flex-row md:items-center md:justify-between md:gap-5"
                 >
-                  <div className="flex max-w-2xl flex-col gap-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-semibold tracking-tight text-foreground">
-                        {t(demo.title)}
-                      </h2>
-                      <Badge variant="secondary">{t(demo.tag)}</Badge>
-                    </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {t(demo.description)}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                      {features.map((feature, idx) => (
-                        <React.Fragment key={feature}>
-                          <span>{feature}</span>
-                          {idx < features.length - 1 && (
-                            <span aria-hidden="true">·</span>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                    {demo.disclaimer && (
-                      <p className="text-[11px] text-muted-foreground/85 italic">
-                        {t(demo.disclaimer)}
+                  <div className="flex min-w-0 flex-1 flex-col gap-3.5 sm:flex-row sm:items-center">
+                    <DemoPreviewCard
+                      demoId={demo.id}
+                      urlLabel={t(demo.urlLabel)}
+                    />
+                    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-base font-semibold tracking-tight text-foreground">
+                          {t(demo.title)}
+                        </h2>
+                        <Badge variant="secondary">{t(demo.tag)}</Badge>
+                      </div>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {t(demo.description)}
                       </p>
-                    )}
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                        {features.map((feature, idx) => (
+                          <React.Fragment key={feature}>
+                            <span>{feature}</span>
+                            {idx < features.length - 1 && (
+                              <span aria-hidden="true">·</span>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </div>
+                      {demo.disclaimer && (
+                        <p className="text-[11px] text-muted-foreground/85 italic">
+                          {t(demo.disclaimer)}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   <div className="flex shrink-0 flex-wrap items-center gap-3 md:flex-col md:items-end md:gap-2">

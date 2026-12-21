@@ -1,0 +1,301 @@
+import { cn } from "cn"
+
+interface DemoPreviewCardProps {
+  demoId: string
+  urlLabel: string
+  className?: string
+}
+
+function BrowserChrome({
+  urlLabel,
+  children,
+}: {
+  urlLabel: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex aspect-video w-full flex-col overflow-hidden rounded-lg border border-border bg-background shadow-xs">
+      <div className="flex h-5 shrink-0 items-center justify-between gap-2 border-b border-border/80 bg-muted/50 px-2">
+        <div className="flex items-center gap-1" aria-hidden="true">
+          <span className="size-1.5 rounded-full bg-muted-foreground/40" />
+          <span className="size-1.5 rounded-full bg-muted-foreground/40" />
+          <span className="size-1.5 rounded-full bg-muted-foreground/40" />
+        </div>
+        <span className="truncate font-mono text-[9px] text-muted-foreground">
+          {urlLabel}
+        </span>
+        <span className="size-1.5 shrink-0 rounded-full bg-status-live" />
+      </div>
+      <div className="relative flex-1 overflow-hidden p-2">{children}</div>
+    </div>
+  )
+}
+
+function FootballnesiaVisual() {
+  const players = [
+    { x: 14, y: 50, n: "1" },
+    { x: 30, y: 18, n: "2" },
+    { x: 30, y: 40, n: "4" },
+    { x: 30, y: 60, n: "5" },
+    { x: 30, y: 82, n: "3" },
+    { x: 50, y: 35, n: "6" },
+    { x: 50, y: 65, n: "8" },
+    { x: 68, y: 22, n: "7" },
+    { x: 68, y: 50, n: "10" },
+    { x: 68, y: 78, n: "11" },
+    { x: 86, y: 50, n: "9" },
+  ]
+
+  return (
+    <div className="grid size-full grid-cols-12 gap-1.5">
+      {/* Mini Visual Starting XI Pitch */}
+      <div className="relative col-span-8 overflow-hidden rounded border border-brand-border/70 bg-brand-soft/45">
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="absolute inset-0 size-full text-brand/30"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+          aria-hidden="true"
+        >
+          <line x1="50" y1="0" x2="50" y2="100" />
+          <circle cx="50" cy="50" r="14" />
+          <rect x="0" y="25" width="14" height="50" />
+          <rect x="86" y="25" width="14" height="50" />
+        </svg>
+        {players.map((p) => (
+          <span
+            key={p.n}
+            style={{ left: `${p.x}%`, top: `${p.y}%` }}
+            className="absolute flex size-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-brand bg-background font-mono text-[7px] font-bold text-brand"
+          >
+            {p.n}
+          </span>
+        ))}
+        <span className="absolute right-1 bottom-1 rounded bg-background/85 px-1 py-0.5 font-mono text-[7px] font-semibold text-brand">
+          4-2-3-1 XI
+        </span>
+      </div>
+
+      {/* Mini Stats Column */}
+      <div className="col-span-4 flex flex-col justify-between gap-1">
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[8px] text-muted-foreground">PLAYERS</div>
+          <div className="font-mono text-[11px] font-bold text-foreground tabular-nums">
+            3,055
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[8px] text-muted-foreground">FIXTURES</div>
+          <div className="font-mono text-[11px] font-bold text-brand tabular-nums">
+            1,077
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[8px] text-muted-foreground">LEAGUES</div>
+          <div className="font-mono text-[10px] font-semibold text-foreground tabular-nums">
+            5 · 96 Clubs
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function SibkatVisual() {
+  return (
+    <div className="grid size-full grid-cols-12 gap-1.5">
+      {/* Mini 32-District GeoJSON Choropleth */}
+      <div className="relative col-span-8 overflow-hidden rounded border border-border/80 bg-muted/35 p-1">
+        <svg
+          viewBox="0 0 160 100"
+          className="size-full"
+          fill="none"
+          aria-hidden="true"
+        >
+          <polygon
+            points="18,18 58,12 68,42 30,48"
+            className="fill-brand/35 stroke-brand/70"
+            strokeWidth="1"
+          />
+          <polygon
+            points="58,12 104,16 112,46 68,42"
+            className="fill-brand/60 stroke-brand"
+            strokeWidth="1"
+          />
+          <polygon
+            points="104,16 144,26 136,58 112,46"
+            className="fill-brand/20 stroke-brand/60"
+            strokeWidth="1"
+          />
+          <polygon
+            points="30,48 68,42 78,82 36,84"
+            className="fill-brand/45 stroke-brand/80"
+            strokeWidth="1"
+          />
+          <polygon
+            points="68,42 112,46 122,86 78,82"
+            className="fill-brand/75 stroke-brand"
+            strokeWidth="1"
+          />
+          <circle cx="88" cy="30" r="3" className="fill-foreground" />
+          <circle cx="96" cy="64" r="3" className="fill-foreground" />
+          <circle cx="52" cy="64" r="2.5" className="fill-foreground/80" />
+        </svg>
+        <span className="absolute right-1 bottom-1 rounded bg-background/90 px-1 py-0.5 font-mono text-[7px] font-medium text-brand">
+          GeoJSON · 32 Kec.
+        </span>
+      </div>
+
+      {/* Drill-down summary */}
+      <div className="col-span-4 flex flex-col justify-between gap-1">
+        <div className="rounded border border-brand-border/60 bg-brand-soft/40 px-1.5 py-1">
+          <div className="font-mono text-[7px] text-brand">DRILL-DOWN</div>
+          <div className="font-mono text-[9px] font-semibold text-foreground">
+            3 Levels
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">VILLAGES</div>
+          <div className="font-mono text-[10px] font-bold text-foreground tabular-nums">
+            354+
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">MODE</div>
+          <div className="font-mono text-[9px] font-medium text-muted-foreground">
+            Dummy Data
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function AccountingVisual() {
+  const bars = [42, 68, 54, 84, 72, 92]
+  return (
+    <div className="flex size-full flex-col justify-between gap-1.5">
+      <div className="grid grid-cols-3 gap-1">
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">REVENUE</div>
+          <div className="font-mono text-[9px] font-bold text-brand">+24.8%</div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">LEDGER</div>
+          <div className="font-mono text-[9px] font-semibold text-foreground">DR = CR</div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">STOCK</div>
+          <div className="font-mono text-[9px] font-semibold text-foreground">WAC</div>
+        </div>
+      </div>
+
+      <div className="flex flex-1 items-end gap-1.5 rounded border border-border/70 bg-muted/25 px-2 pt-2 pb-1">
+        {bars.map((h, i) => (
+          <div key={i} className="flex flex-1 flex-col items-center gap-0.5">
+            <div
+              style={{ height: `${h}%` }}
+              className={cn(
+                "w-full rounded-t-xs",
+                i === bars.length - 1 ? "bg-brand" : "bg-brand/45"
+              )}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function PosVisual() {
+  return (
+    <div className="grid size-full grid-cols-12 gap-1.5">
+      <div className="col-span-7 flex flex-col justify-between gap-1 rounded border border-border/80 bg-card p-1.5">
+        <div className="flex items-center justify-between font-mono text-[8px] text-muted-foreground">
+          <span>CART · 3 ITEMS</span>
+          <span className="text-brand">EAN-13</span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <div className="flex justify-between font-mono text-[8px]">
+            <span className="truncate text-foreground">SKU-1042</span>
+            <span className="text-muted-foreground">2×</span>
+          </div>
+          <div className="flex justify-between font-mono text-[8px]">
+            <span className="truncate text-foreground">SKU-2088</span>
+            <span className="text-muted-foreground">1×</span>
+          </div>
+        </div>
+        <div className="flex items-center justify-between border-t border-border/70 pt-1 font-mono text-[9px] font-bold">
+          <span>TOTAL</span>
+          <span className="text-brand">PAID</span>
+        </div>
+      </div>
+      <div className="col-span-5 flex flex-col justify-between gap-1">
+        <div className="rounded border border-brand-border/70 bg-brand-soft/45 px-1.5 py-1 text-center font-mono text-[8px] font-semibold text-brand">
+          QRIS · CASH
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1 text-center font-mono text-[8px] text-muted-foreground">
+          AUTO STOCK
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1 text-center font-mono text-[8px] text-muted-foreground">
+          MULTI-WH
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function FullSuiteVisual() {
+  return (
+    <div className="flex size-full flex-col items-center justify-center gap-2 rounded border border-border/70 bg-muted/20 p-2">
+      <div className="flex w-full items-center justify-between gap-1.5">
+        <div className="flex-1 rounded border border-border bg-card px-2 py-1.5 text-center">
+          <div className="font-mono text-[9px] font-bold text-foreground">inni POS</div>
+          <div className="font-mono text-[7px] text-muted-foreground">Cashier</div>
+        </div>
+        <div className="flex flex-col items-center gap-0.5 font-mono text-[8px] font-bold text-brand">
+          <span>⇄</span>
+          <span className="text-[7px]">LOCK</span>
+        </div>
+        <div className="flex-1 rounded border border-brand-border bg-brand-soft/45 px-2 py-1.5 text-center">
+          <div className="font-mono text-[9px] font-bold text-brand">Akun Digi</div>
+          <div className="font-mono text-[7px] text-muted-foreground">Journals</div>
+        </div>
+      </div>
+      <div className="flex w-full items-center justify-center gap-1.5 font-mono text-[8px] text-muted-foreground">
+        <span className="rounded border border-border/70 bg-card px-1.5 py-0.5">
+          DB Backup
+        </span>
+        <span className="rounded border border-border/70 bg-card px-1.5 py-0.5">
+          Offline Desktop
+        </span>
+      </div>
+    </div>
+  )
+}
+
+export function DemoPreviewCard({
+  demoId,
+  urlLabel,
+  className,
+}: DemoPreviewCardProps) {
+  return (
+    <div className={cn("w-full shrink-0 md:w-56 lg:w-64", className)}>
+      <BrowserChrome urlLabel={urlLabel}>
+        {demoId === "footballnesia" ? (
+          <FootballnesiaVisual />
+        ) : demoId === "sibkat-cianjur" ? (
+          <SibkatVisual />
+        ) : demoId === "akun-digi" ? (
+          <AccountingVisual />
+        ) : demoId === "inni-pos" ? (
+          <PosVisual />
+        ) : (
+          <FullSuiteVisual />
+        )}
+      </BrowserChrome>
+    </div>
+  )
+}

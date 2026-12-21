@@ -286,6 +286,54 @@ export function LofiProvider({ children }: { children: React.ReactNode }) {
     setActiveYoutube((curr) => (curr?.id === id ? null : curr))
   }, [])
 
+  // Wire browser Media Session API for Lo-Fi MP3 (keyboard media keys & OS media widget)
+  React.useEffect(() => {
+    if (activeYoutube || typeof navigator === "undefined" || !("mediaSession" in navigator)) {
+      return undefined
+    }
+    const track = LOFI_PLAYLIST[currentIndex]
+    const ms = navigator.mediaSession
+    if (typeof MediaMetadata !== "undefined") {
+      ms.metadata = new MediaMetadata({
+        title: track.title,
+        artist: track.artist,
+        album: "Eric Dallan Portfolio · Lo-Fi",
+      })
+    }
+    ms.playbackState = isPlaying ? "playing" : "paused"
+
+    const safeSet = (
+      action: MediaSessionAction,
+      handler: MediaSessionActionHandler | null
+    ) => {
+      try {
+        ms.setActionHandler(action, handler)
+      } catch {
+        // Unsupported action in this browser
+      }
+    }
+
+    safeSet("play", () => {
+      if (!playingRef.current) togglePlay()
+    })
+    safeSet("pause", () => {
+      if (playingRef.current) togglePlay()
+    })
+    safeSet("previoustrack", prevTrack)
+    safeSet("nexttrack", nextTrack)
+    safeSet("seekbackward", () => skipBy(-10))
+    safeSet("seekforward", () => skipBy(10))
+
+    return () => {
+      safeSet("play", null)
+      safeSet("pause", null)
+      safeSet("previoustrack", null)
+      safeSet("nexttrack", null)
+      safeSet("seekbackward", null)
+      safeSet("seekforward", null)
+    }
+  }, [activeYoutube, currentIndex, isPlaying, togglePlay, prevTrack, nextTrack, skipBy])
+
   const value = React.useMemo<LofiContextValue>(
     () => ({
       tracks: LOFI_PLAYLIST,
