@@ -42,6 +42,7 @@ interface YTPlayerInstance {
   playVideoAt: (index: number) => void
   setShuffle: (shufflePlaylist: boolean) => void
   setLoop: (loopPlaylists: boolean) => void
+  setPlaybackQuality?: (suggestedQuality: string) => void
   getPlaylist: () => string[] | null
   getPlaylistIndex: () => number
   getVideoData: () => YTVideoData
@@ -71,7 +72,41 @@ declare global {
   }
 }
 
-const videoTitleCache = new Map<string, string>()
+const TITLE_CACHE_STORAGE_KEY = "ed_yt_title_cache"
+const MAX_CACHED_TITLES = 200
+
+function loadTitleCache(): Map<string, string> {
+  const map = new Map<string, string>()
+  try {
+    const raw = window.localStorage.getItem(TITLE_CACHE_STORAGE_KEY)
+    if (!raw) return map
+    const parsed = JSON.parse(raw) as Record<string, unknown>
+    for (const [k, v] of Object.entries(parsed)) {
+      if (typeof v === "string") map.set(k, v)
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return map
+}
+
+const videoTitleCache =
+  typeof window !== "undefined" ? loadTitleCache() : new Map<string, string>()
+
+function saveTitleToCache(videoId: string, title: string): void {
+  videoTitleCache.set(videoId, title)
+  try {
+    const entries = Array.from(videoTitleCache.entries()).slice(
+      -MAX_CACHED_TITLES
+    )
+    window.localStorage.setItem(
+      TITLE_CACHE_STORAGE_KEY,
+      JSON.stringify(Object.fromEntries(entries))
+    )
+  } catch {
+    // Ignore quota errors
+  }
+}
 
 async function fetchVideoTitle(videoId: string): Promise<string | null> {
   const cached = videoTitleCache.get(videoId)
@@ -84,7 +119,7 @@ async function fetchVideoTitle(videoId: string): Promise<string | null> {
     if (!res.ok) return null
     const data = (await res.json()) as { title?: string }
     if (data.title && typeof data.title === "string") {
-      videoTitleCache.set(videoId, data.title)
+      saveTitleToCache(videoId, data.title)
       return data.title
     }
   } catch {
@@ -208,6 +243,7 @@ export function YoutubeEmbedPlayer({
   const shuffleRef = React.useRef(shuffle)
   const volumeRef = React.useRef(volume)
   const mutedRef = React.useRef(isMuted)
+  const showVideoRef = React.useRef(false)
 
   const [isPlaying, setIsPlaying] = React.useState(false)
   const [isBuffering, setIsBuffering] = React.useState(true)
@@ -240,7 +276,7 @@ export function YoutubeEmbedPlayer({
       if (data?.title) {
         setNowPlayingTitle(data.title)
         if (data.video_id) {
-          videoTitleCache.set(data.video_id, data.title)
+          saveTitleToCache(data.video_id, data.title)
           const vid = data.video_id
           const title = data.title
           setVideoTitles((prev) =>
@@ -290,8 +326,20 @@ export function YoutubeEmbedPlayer({
     }
   }, [shuffle, item.playlistId, syncPlaylistMeta])
 
-  // Poll playback progress while active so the seek bar mirrors the Lo-Fi MP3 player
   React.useEffect(() => {
+    showVideoRef.current = showVideo
+    if (!showVideo && playerRef.current) {
+      try {
+        playerRef.current.setPlaybackQuality?.("tiny")
+      } catch {
+        // Ignore if unsupported
+      }
+    }
+  }, [showVideo])
+
+  // Poll playback progress only while playing (saves CPU/battery when paused)
+  React.useEffect(() => {
+    if (!isPlaying) return undefined
     const id = window.setInterval(() => {
       const player = playerRef.current
       if (!player) return
@@ -309,15 +357,15 @@ export function YoutubeEmbedPlayer({
       }
     }, 500)
     return () => window.clearInterval(id)
-  }, [item.id])
+  }, [item.id, isPlaying])
 
-  // Lazily fetch titles for playlist items when queue is opened in sidebar or popover
+  // Lazily fetch titles for playlist items when queue is opened (cached in localStorage to avoid repeat requests)
   React.useEffect(() => {
     if ((!showQueue && !titlesRequested) || playlistVideos.length === 0) {
       return undefined
     }
     let active = true
-    const targets = playlistVideos.slice(0, 30)
+    const targets = playlistVideos.slice(0, 15)
 
     void (async () => {
       for (const vid of targets) {
@@ -369,9 +417,13 @@ export function YoutubeEmbedPlayer({
 
         const playerVars: Record<string, string | number> = {
           autoplay: 1,
-          rel: 1,
+          rel: 0,
           modestbranding: 1,
           playsinline: 1,
+          iv_load_policy: 3, // Disable annotations
+          cc_load_policy: 0, // Disable auto-captions download
+          fs: 0,
+          vq: "tiny", // Request lowest 144p video bitrate for audio-first playback
           origin: window.location.origin,
         }
         if (item.playlistId) {
@@ -404,6 +456,9 @@ export function YoutubeEmbedPlayer({
                   event.target.setLoop(true)
                   event.target.setShuffle(shuffleRef.current)
                 }
+                if (!showVideoRef.current) {
+                  event.target.setPlaybackQuality?.("tiny")
+                }
                 event.target.playVideo()
               } catch {
                 // Ignore if player hasn't buffered yet
@@ -417,6 +472,13 @@ export function YoutubeEmbedPlayer({
               if (event.data === 1) {
                 setIsPlaying(true)
                 setIsBuffering(false)
+                if (!showVideoRef.current) {
+                  try {
+                    event.target.setPlaybackQuality?.("tiny")
+                  } catch {
+                    // Ignore
+                  }
+                }
               } else if (event.data === 2 || event.data === 5) {
                 setIsPlaying(false)
                 setIsBuffering(false)
@@ -550,8 +612,8 @@ export function YoutubeEmbedPlayer({
         artwork: activeVideoId
           ? [
               {
-                src: `https://i.ytimg.com/vi/${activeVideoId}/hqdefault.jpg`,
-                sizes: "480x360",
+                src: `https://i.ytimg.com/vi/${activeVideoId}/default.jpg`,
+                sizes: "120x90",
                 type: "image/jpeg",
               },
             ]
