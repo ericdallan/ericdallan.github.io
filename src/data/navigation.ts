@@ -50,7 +50,7 @@ export const NAV_ITEMS: NavItem[] = [
     id: "arcade",
     path: "/arcade",
     label: { en: "Arcade", id: "Arcade" },
-    meta: { en: "9 games", id: "9 game" },
+    meta: { en: "10 games", id: "10 game" },
     icon: Gamepad2Icon,
   },
   {

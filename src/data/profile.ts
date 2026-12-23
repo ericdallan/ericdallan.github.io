@@ -294,8 +294,8 @@ export const UI_COPY = {
   arcadePage: {
     title: { en: "Arcade", id: "Arcade" },
     subtitle: {
-      en: "9 minigames split into Work Simulations (SLA, SAP, Audit) and Classic Arcade (Penalty/Free Kick, Basketball, Duck Hunt, RPG, Hopper, Snake).",
-      id: "9 minigame terbagi menjadi Simulasi Kerja (SLA, SAP, Audit) dan Arcade Klasik (Penalti/Free Kick, Basket, Tembak Bebek, RPG, Hopper, Snake).",
+      en: "10 minigames split into Work Simulations (SLA, SAP, Audit) and Classic Arcade (Penalty/Free Kick, Goalkeeper POV, Basketball, Duck Hunt, RPG, Hopper, Snake).",
+      id: "10 minigame terbagi menjadi Simulasi Kerja (SLA, SAP, Audit) dan Arcade Klasik (Penalti/Free Kick, POV Kiper, Basket, Tembak Bebek, RPG, Hopper, Snake).",
     },
     workGroupTab: { en: "Work Simulations", id: "Simulasi Kerja" },
     classicGroupTab: { en: "Classic Arcade", id: "Arcade Klasik" },
@@ -303,6 +303,7 @@ export const UI_COPY = {
     sapTab: { en: "SAP 40-Char", id: "SAP 40-Char" },
     auditTab: { en: "Audit Catch", id: "Audit Catch" },
     penaltyTab: { en: "Penalty / Free Kick", id: "Penalti / Free Kick" },
+    keeperTab: { en: "Goalkeeper POV", id: "POV Kiper" },
     hoopTab: { en: "Basketball", id: "Basket" },
     duckTab: { en: "Duck Hunt", id: "Tembak Bebek" },
     rpgTab: { en: "Pixel RPG", id: "Pixel RPG" },

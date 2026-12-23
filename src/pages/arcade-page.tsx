@@ -12,6 +12,7 @@ import { AuditCatch } from "@/components/arcade/audit-catch"
 import { BugHopper } from "@/components/arcade/bug-hopper"
 import { DuckHunt } from "@/components/arcade/duck-hunt"
 import { HoopShot } from "@/components/arcade/hoop-shot"
+import { KeeperSave } from "@/components/arcade/keeper-save"
 import { OpsDispatch } from "@/components/arcade/ops-dispatch"
 import { PenaltyKick } from "@/components/arcade/penalty-kick"
 import { PixelRpg } from "@/components/arcade/pixel-rpg"
@@ -39,6 +40,7 @@ type ArcadeTab =
   | "sap"
   | "audit"
   | "penalty"
+  | "keeper"
   | "hoop"
   | "duck"
   | "rpg"
@@ -48,6 +50,7 @@ type ArcadeTab =
 const WORK_TABS: ArcadeTab[] = ["dispatch", "sap", "audit"]
 const CLASSIC_TABS: ArcadeTab[] = [
   "penalty",
+  "keeper",
   "hoop",
   "duck",
   "rpg",
@@ -265,6 +268,40 @@ const GAME_GUIDES: Record<ArcadeTab, GameGuide> = {
       },
     },
   },
+  keeper: {
+    title: {
+      en: "Goalkeeper POV (Penalty & Free Kick)",
+      id: "POV Kiper (Penalti & Tendangan Bebas)",
+    },
+    summary: {
+      en: "Step into the goal and defend against incoming Driven, Finesse, Dipping, and Panenka shots. In Free Kick mode, your own defensive wall partially blocks your view!",
+      id: "Masuk ke gawang dari sudut pandang kiper dan tangkap tendangan Keras, Lengkung, Menukik, hingga Panenka. Di mode Tendangan Bebas, pagar hidup ikut menghalangi pandangan!",
+    },
+    keys: ["Mouse / Touch", "WASD / Arrows"],
+    keyNote: {
+      en: "Move your gloves with mouse, touch, or WASD / Arrow keys to intercept the ball.",
+      id: "Gerakkan sarung tangan pakai mouse, sentuhan, atau tombol WASD / Panah untuk menangkap bola.",
+    },
+    rules: {
+      en: [
+        "Clean Catch (dead-center) = +3 pts · Parry Save = +2 pts",
+        "Free Kick mode adds +1 bonus per save (blinded by the wall)",
+        "Shots get faster with every save — 3 goals conceded ends the match",
+      ],
+      id: [
+        "Tangkap bersih (tepat di tengah) = +3 poin · Tepis = +2 poin",
+        "Mode Tendangan Bebas bonus +1 tiap tangkapan (terhalang pagar)",
+        "Tendangan makin cepat tiap tangkapan — 3 kali kebobolan selesai",
+      ],
+    },
+    relatedCase: {
+      path: "/commercial/footballnesia",
+      label: {
+        en: "Inspect 07 Footballnesia Portal",
+        id: "Lihat 07 Portal Footballnesia",
+      },
+    },
+  },
   hoop: {
     title: { en: "Basketball Shootout", id: "Lempar Bola Basket" },
     summary: {
@@ -344,6 +381,8 @@ export function ArcadePage() {
         return t(copy.auditTab)
       case "penalty":
         return t(copy.penaltyTab)
+      case "keeper":
+        return t(copy.keeperTab)
       case "hoop":
         return t(copy.hoopTab)
       case "duck":
@@ -449,6 +488,9 @@ export function ArcadePage() {
               </TabsContent>
               <TabsContent value="penalty" className="mt-0">
                 <PenaltyKick />
+              </TabsContent>
+              <TabsContent value="keeper" className="mt-0">
+                <KeeperSave />
               </TabsContent>
               <TabsContent value="hoop" className="mt-0">
                 <HoopShot />
