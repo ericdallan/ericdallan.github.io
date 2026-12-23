@@ -53,10 +53,10 @@ export function CommercialPage() {
       >
         <TabsList className="w-fit">
           <TabsTrigger value="demos" className="px-3">
-            {t(copy.demosTab)}
+            {t(copy.demosTab)} ({LIVE_DEMOS.length})
           </TabsTrigger>
           <TabsTrigger value="cases" className="px-3">
-            {t(copy.casesTab)}
+            {t(copy.casesTab)} ({COMMERCIAL_CASES.length})
           </TabsTrigger>
         </TabsList>
 

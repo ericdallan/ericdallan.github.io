@@ -346,16 +346,16 @@ export const UI_COPY = {
   commercialPage: {
     title: { en: "Live Demos & Engineering Cases", id: "Demo Langsung & Studi Kasus" },
     subtitle: {
-      en: "Featured GIS concept demo (SIBKAT Cianjur, dummy data) and commercial accounting/POS products (inni Akun Digi & inni POS) — try live demos or inspect 6 case studies.",
-      id: "Demo konsep GIS aset daerah (SIBKAT Cianjur, data dummy) serta produk akuntansi & kasir komersial (inni Akun Digi & inni POS) — coba demo langsung atau bedah 6 studi kasus.",
+      en: "Live web apps (Website Iklan JMRB, Footballnesia, SIBKAT Cianjur) and commercial accounting/POS products (inni Akun Digi & inni POS) — try live demos or inspect 8 engineering cases.",
+      id: "Aplikasi web live (Website Iklan JMRB, Footballnesia, SIBKAT Cianjur) serta produk akuntansi & kasir komersial (inni Akun Digi & inni POS) — coba demo langsung atau bedah 8 studi kasus.",
     },
-    demosTab: { en: "Live Demos & Products (4)", id: "Demo & Produk (4)" },
-    casesTab: { en: "Engineering Cases (6)", id: "Studi Kasus (6)" },
+    demosTab: { en: "Live Demos & Products", id: "Demo & Produk" },
+    casesTab: { en: "Engineering Cases", id: "Studi Kasus" },
     casesCallout: {
-      en: "Inspect the architecture behind these live apps (SIBKAT GIS & serverless preview, POS sync locking, WAC inventory, licensing, protection, and desktop packaging).",
-      id: "Lihat arsitektur di balik aplikasi live ini (SIBKAT GIS & preview serverless, sinkronisasi POS, stok WAC, lisensi, proteksi kode, dan installer offline).",
+      en: "Inspect the architecture behind these live apps (Tol Purbaleunyi OSRM maps, Footballnesia sync & visual pitch, SIBKAT GIS, POS sync locking, WAC inventory, licensing, and desktop packaging).",
+      id: "Lihat arsitektur di balik aplikasi live ini (peta OSRM Tol Purbaleunyi, sync & pitch Footballnesia, GIS SIBKAT, sinkronisasi POS, stok WAC, lisensi, dan installer offline).",
     },
-    inspectCases: { en: "Open 6 engineering cases", id: "Buka 6 studi kasus teknis" },
+    inspectCases: { en: "Open 8 engineering cases", id: "Buka 8 studi kasus teknis" },
   },
   analystPage: {
     title: { en: "System Analyst Portfolio", id: "Portofolio Analis Sistem" },
