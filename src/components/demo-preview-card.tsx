@@ -31,6 +31,67 @@ function BrowserChrome({
   )
 }
 
+function JmrbCorridorVisual() {
+  return (
+    <div className="grid size-full grid-cols-12 gap-1.5">
+      {/* Mini Tol Purbaleunyi OSRM Corridor Map */}
+      <div className="relative col-span-8 overflow-hidden rounded border border-brand-border/70 bg-muted/35 p-1">
+        <svg
+          viewBox="0 0 160 100"
+          className="size-full"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M14 84 C 42 74, 52 50, 82 44 C 108 38, 124 22, 148 16"
+            className="stroke-brand/35"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M14 84 C 42 74, 52 50, 82 44 C 108 38, 124 22, 148 16"
+            className="stroke-brand"
+            strokeWidth="2"
+            strokeDasharray="4 3"
+            strokeLinecap="round"
+          />
+          <circle cx="34" cy="72" r="4" className="fill-brand" />
+          <circle cx="82" cy="44" r="4.5" className="fill-foreground stroke-brand" strokeWidth="1.5" />
+          <circle cx="130" cy="23" r="4" className="fill-brand" />
+        </svg>
+        <span className="absolute top-1 left-1 rounded bg-background/90 px-1 py-0.5 font-mono text-[7px] font-semibold text-brand">
+          40m OK
+        </span>
+        <span className="absolute right-1 bottom-1 rounded bg-background/90 px-1 py-0.5 font-mono text-[7px] font-medium text-foreground">
+          Tol Purbaleunyi · 88.5 km
+        </span>
+      </div>
+
+      {/* Corridor KPI Tiles */}
+      <div className="col-span-4 flex flex-col justify-between gap-1">
+        <div className="rounded border border-brand-border/60 bg-brand-soft/40 px-1.5 py-1">
+          <div className="font-mono text-[7px] text-brand">STACK</div>
+          <div className="font-mono text-[9px] font-bold text-foreground">
+            Laravel 13
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">ZONES</div>
+          <div className="font-mono text-[9px] font-semibold text-foreground">
+            Zone I–III
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">CLOUD DB</div>
+          <div className="font-mono text-[9px] font-semibold text-brand">
+            Neon PG
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function FootballnesiaVisual() {
   const players = [
     { x: 14, y: 50, n: "1" },
@@ -284,7 +345,9 @@ export function DemoPreviewCard({
   return (
     <div className={cn("w-full shrink-0 md:w-56 lg:w-64", className)}>
       <BrowserChrome urlLabel={urlLabel}>
-        {demoId === "footballnesia" ? (
+        {demoId === "website-iklan-jmrb" ? (
+          <JmrbCorridorVisual />
+        ) : demoId === "footballnesia" ? (
           <FootballnesiaVisual />
         ) : demoId === "sibkat-cianjur" ? (
           <SibkatVisual />

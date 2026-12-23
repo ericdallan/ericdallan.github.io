@@ -139,11 +139,15 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
       "System Documentation",
     ],
     internalLink: {
-      path: "/analyst",
+      path: "/commercial/website-iklan-jmrb",
       label: {
-        en: "View System Analyst Blueprint",
-        id: "Lihat Proyek Analis Sistem",
+        en: "Inspect 2026 Laravel 13 Upgrade",
+        id: "Lihat Upgrade Laravel 13 (2026)",
       },
+    },
+    externalLink: {
+      href: "https://website-iklan-jmrb.vercel.app/",
+      label: "website-iklan-jmrb.vercel.app",
     },
   },
 ]

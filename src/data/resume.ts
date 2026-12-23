@@ -371,6 +371,16 @@ export const RESUME_DATA = {
   ] as ResumeExperienceEntry[],
   featuredProjects: [
     {
+      name: "Website Iklan JMRB — Tol Purbaleunyi Ad Portal & Roadside Simulator (Demo)",
+      url: "https://website-iklan-jmrb.vercel.app/",
+      urlLabel: "website-iklan-jmrb.vercel.app",
+      stack: "Laravel 13.48, PHP 8.3, Vite 8.4, Bootstrap 5.3, Yajra DataTables v13, Leaflet + OSRM, Neon Postgres, Vercel PHP",
+      summary: {
+        en: "Modernized 2022 JMRB internship project from Laravel 9 to Laravel 13.48 with 6 Service classes, 24 B-Tree DB indexes, highway-snapped Leaflet + OSRM Tol Purbaleunyi maps (88.5 km, 40 m roadside proximity simulator), dual collapsible Admin/Tenant panels, monthly Survey Calendar, Chat/Forum, unified auto-guard auth, and dynamic DB SMTP — live on Vercel + Neon Postgres.",
+        id: "Modernisasi proyek magang JMRB 2022 dari Laravel 9 ke Laravel 13.48 dengan 6 kelas Service, 24 indeks B-Tree, peta Leaflet + OSRM koridor Tol Purbaleunyi (88,5 km, simulator jarak 40 m), panel ganda Admin/Tenant, Kalender Survei, Chat/Forum, login terpadu auto-guard, dan SMTP dinamis — live di Vercel + Neon Postgres.",
+      } satisfies LocalizedText,
+    },
+    {
       name: "Footballnesia — Global Football Stats, Formations & Admin Portal",
       url: "https://football-stats-cdhs.vercel.app/",
       urlLabel: "football-stats-cdhs.vercel.app",

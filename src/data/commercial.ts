@@ -2,6 +2,46 @@ import type { CaseStudy, LiveDemoItem } from "@/types/portfolio"
 
 export const LIVE_DEMOS: LiveDemoItem[] = [
   {
+    id: "website-iklan-jmrb",
+    tag: { en: "Laravel 13 · Neon PG", id: "Laravel 13 · Neon PG" },
+    title: {
+      en: "Website Iklan JMRB — Toll Road Ad Portal & Simulator",
+      id: "Website Iklan JMRB — Portal Iklan Tol & Simulator",
+    },
+    description: {
+      en: "Modernized advertising & utility booking portal for the Tol Purbaleunyi (88.5 km) corridor — upgraded from Laravel 9 to Laravel 13.48 + Vite 8 + Neon Postgres with highway-snapped Leaflet OSRM maps, dual Admin/Tenant panels, and dynamic SMTP.",
+      id: "Portal pemesanan iklan & utilitas koridor Tol Purbaleunyi (88,5 km) hasil modernisasi dari Laravel 9 ke Laravel 13.48 + Vite 8 + Neon Postgres dengan peta Leaflet OSRM, panel ganda Admin/Tenant, dan SMTP dinamis.",
+    },
+    disclaimer: {
+      en: "Note: Modernized portfolio demo based on my 2022 JMRB internship project — running on seeded demo data, not the live corporate system.",
+      id: "Catatan: Demo portofolio hasil modernisasi proyek magang JMRB 2022 — menggunakan data demo, bukan sistem produksi resmi perusahaan.",
+    },
+    features: {
+      en: [
+        "88.5 km OSRM Toll Map",
+        "40m Roadside Ad Simulator",
+        "Admin & Tenant Panels",
+        "Survey Calendar & BA Upload",
+        "Chat Room & Forum",
+        "Neon Postgres + 24 Indexes",
+      ],
+      id: [
+        "Peta Tol OSRM 88,5 km",
+        "Simulator Iklan 40m",
+        "Panel Admin & Tenant",
+        "Kalender Survei & BA",
+        "Chat Room & Forum",
+        "Neon Postgres + 24 Indeks",
+      ],
+    },
+    href: "https://website-iklan-jmrb.vercel.app/",
+    urlLabel: {
+      en: "website-iklan-jmrb.vercel.app",
+      id: "website-iklan-jmrb.vercel.app",
+    },
+    ctaLabel: { en: "Open live demo", id: "Buka demo langsung" },
+  },
+  {
     id: "footballnesia",
     tag: { en: "Sports Data · Live", id: "Data Bola · Live" },
     title: {
@@ -969,6 +1009,159 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
         label: {
           en: "PHPUnit feature & auth suite (87 assertions)",
           id: "PHPUnit feature & auth suite (87 assertions)",
+        },
+      },
+    ],
+  },
+  {
+    slug: "website-iklan-jmrb",
+    code: "08",
+    tabLabel: {
+      en: "Iklan JMRB",
+      id: "Iklan JMRB",
+    },
+    category: {
+      en: "Toll Corridor GIS & Legacy Modernization",
+      id: "GIS Koridor Tol & Modernisasi Legacy",
+    },
+    title: {
+      en: "Website Iklan JMRB — Tol Purbaleunyi Ad Booking & Roadside Simulator",
+      id: "Website Iklan JMRB — Portal Iklan Tol Purbaleunyi & Simulator Lokasi",
+    },
+    scopeBadge: {
+      en: "Laravel 9 → 13.48 · Vercel + Neon Postgres",
+      id: "Laravel 9 → 13.48 · Vercel + Neon Postgres",
+    },
+    liveUrl: "https://website-iklan-jmrb.vercel.app/",
+    disclaimer: {
+      en: "Modernized portfolio demo rebuilt from my 2022 JMRB internship project, running on Neon Postgres with seeded demo data (not the live corporate portal).",
+      id: "Demo portofolio hasil modernisasi proyek magang JMRB 2022, berjalan di Neon Postgres dengan data demo (bukan portal resmi produksi perusahaan).",
+    },
+    problem: {
+      en: "The original 2022 internship codebase ran on Laravel 9.19 / PHP 8.0 / Vite 3 with fat controllers, inline Blade styles, separate Admin/User login guards, unindexed tables, manual 10-row HTML tables, and manual text-only Zone/KM coordinate entry with no spatial validation.",
+      id: "Kode proyek magang 2022 berjalan di Laravel 9.19 / PHP 8.0 / Vite 3 dengan fat controller, inline CSS di Blade, login Admin/User terpisah, tabel tanpa indeks, tabel HTML manual (limit 10 baris), serta input manual Zona/KM tanpa validasi spasial.",
+    },
+    built: {
+      en: "Upgraded end-to-end to Laravel 13.48 (PHP 8.3), Vite 8.4, Bootstrap 5.3, and Yajra DataTables v13 with 6 dedicated Service classes, 24 B-Tree database performance indexes, and highway-snapped Leaflet + OSRM Tol Purbaleunyi maps (88.5 km, Zones I–III). Added a Guest 40 m roadside proximity simulator, click-to-place Tenant ad submission, Admin status map, collapsible dual panels, monthly Survey Calendar, consolidated Negotiation/Payment history tabs, redesigned Chat/Forum, unified auto-guard Login, and DB-driven Mail Settings & Templates — deployed live on Vercel PHP + Neon Postgres.",
+      id: "Di-upgrade penuh ke Laravel 13.48 (PHP 8.3), Vite 8.4, Bootstrap 5.3, dan Yajra DataTables v13 dengan 6 kelas Service, 24 indeks B-Tree, serta peta Leaflet + OSRM yang menempel ke jalur Tol Purbaleunyi (88,5 km, Zona I–III). Dilengkapi simulator lokasi 40 m untuk tamu, peta klik-untuk-pasang bagi Tenant, peta status Admin, panel ganda collapsible, Kalender Survei bulanan, tab riwayat Negosiasi/Pembayaran, Chat & Forum baru, Login terpadu auto-guard, dan Pengaturan & Template Email berbasis database — live di Vercel PHP + Neon Postgres.",
+    },
+    flowHeading: {
+      en: "Roadside Ad Placement & End-to-End Booking Flow",
+      id: "Alur Simulasi Lokasi & Pemesanan Iklan Tol",
+    },
+    flows: [
+      {
+        label: {
+          en: "Tol Purbaleunyi Spatial & Booking Workflow",
+          id: "Alur Spasial & Pemesanan Tol Purbaleunyi",
+        },
+        steps: {
+          en: [
+            "OSRM Corridor Map (88.5 km)",
+            "40m Proximity Check",
+            "Auto-Fill Zone/KM/LatLng",
+            "Survey Calendar + BA",
+            "Negotiation → Payment",
+          ],
+          id: [
+            "Peta Koridor OSRM (88,5 km)",
+            "Cek Jarak 40m",
+            "Auto-Isi Zona/KM/Koordinat",
+            "Kalender Survei + BA",
+            "Negosiasi → Pembayaran",
+          ],
+        },
+      },
+      {
+        label: {
+          en: "Service Architecture & Cloud Deployment",
+          id: "Arsitektur Service & Cloud Deployment",
+        },
+        steps: {
+          en: [
+            "Unified Auto-Guard Auth",
+            "6 Domain Services",
+            "Yajra DataTables v13",
+            "DB SMTP & Templates",
+            "Vercel PHP + Neon PG",
+          ],
+          id: [
+            "Login Terpadu Auto-Guard",
+            "6 Domain Service",
+            "Yajra DataTables v13",
+            "SMTP & Template DB",
+            "Vercel PHP + Neon PG",
+          ],
+        },
+      },
+    ],
+    extraSection: {
+      label: { en: "Key Capabilities", id: "Fitur Utama" },
+      items: {
+        en: [
+          "Highway-Snapped Leaflet + OSRM Maps (Zones I–III)",
+          "Guest 40 m Roadside Ad Placement Simulator",
+          "Executive Admin & Customer Tenant Panels",
+          "Monthly Survey Calendar & BA Survey Uploads",
+          "Database-Driven SMTP Settings & Live Test Mail",
+          "24 B-Tree Indexes + Neon Postgres SSL",
+        ],
+        id: [
+          "Peta Leaflet + OSRM Jalur Tol (Zona I–III)",
+          "Simulator Penempatan Iklan 40 m untuk Tamu",
+          "Panel Eksekutif Admin & Panel Tenant",
+          "Kalender Survei Bulanan & Upload BA Survei",
+          "Pengaturan SMTP Database & Uji Kirim Email",
+          "24 Indeks B-Tree + Neon Postgres SSL",
+        ],
+      },
+    },
+    challenge: {
+      en: "Upgrading across four major Laravel versions (9 → 13) while migrating from local Laragon MySQL to serverless Vercel PHP + Neon Postgres (SSL, read-only filesystem, custom Neon env variable prefixes, and PostgreSQL port handling). Solved via clean Service Layer extraction, idempotent migrations + 24 composite/FK indexes, /tmp cache bootstrapping in api/index.php, and prefixed Neon DSN fallbacks in config/database.php.",
+      id: "Melakukan upgrade lintas 4 versi mayor Laravel (9 → 13) sekaligus migrasi dari MySQL lokal Laragon ke serverless Vercel PHP + Neon Postgres (SSL, filesystem read-only, prefix env var Neon, dan port PostgreSQL). Diselesaikan lewat pemisahan Service Layer, migrasi idempoten + 24 indeks komposit/FK, bootstrap cache /tmp di api/index.php, serta fallback DSN Neon di config/database.php.",
+    },
+    stack: {
+      en: [
+        "PHP 8.3 / Laravel 13.48",
+        "Vite 8.4 / Bootstrap 5.3",
+        "Yajra DataTables v13",
+        "Leaflet.js + OSRM",
+        "Neon PostgreSQL",
+        "Vercel PHP",
+        "Laravel Scout / Sanctum 4",
+        "PHPUnit 12",
+      ],
+      id: [
+        "PHP 8.3 / Laravel 13.48",
+        "Vite 8.4 / Bootstrap 5.3",
+        "Yajra DataTables v13",
+        "Leaflet.js + OSRM",
+        "Neon PostgreSQL",
+        "Vercel PHP",
+        "Laravel Scout / Sanctum 4",
+        "PHPUnit 12",
+      ],
+    },
+    metrics: [
+      {
+        value: { en: "88.5 km", id: "88,5 km" },
+        label: {
+          en: "Tol Purbaleunyi corridor snapped on OSRM map",
+          id: "Koridor Tol Purbaleunyi pada peta OSRM",
+        },
+      },
+      {
+        value: { en: "24 Indexes", id: "24 Indeks" },
+        label: {
+          en: "B-Tree DB indexes + 6 clean Service classes",
+          id: "Indeks B-Tree + 6 kelas Service terstruktur",
+        },
+      },
+      {
+        value: { en: "L9 → L13", id: "L9 → L13" },
+        label: {
+          en: "4-major-version upgrade live on Vercel + Neon",
+          id: "Upgrade 4 versi mayor live di Vercel + Neon",
         },
       },
     ],
