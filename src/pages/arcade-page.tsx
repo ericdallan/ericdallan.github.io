@@ -237,24 +237,24 @@ const GAME_GUIDES: Record<ArcadeTab, GameGuide> = {
       id: "Adu Penalti & Tendangan Bebas",
     },
     summary: {
-      en: "Pick a corner to beat the diving goalkeeper, or switch to Free Kick mode and drag sideways to bend the ball around the 3-man wall.",
-      id: "Arahkan tendangan ke sudut gawang melewati kiper, atau pindah ke mode Tendangan Bebas dan geser samping untuk melengkungkan bola melewati pagar hidup.",
+      en: "Aim Low, Mid, or High inside the goal and choose from 4 shot techniques (Driven, Finesse Curve, Dipping Top-Spin, or Panenka Chip). The keeper dives in 2D and learns if you spam the same corner!",
+      id: "Bidik Bawah (Low), Tengah (Mid), atau Atas (High) dan pilih 4 teknik tendangan (Keras, Lengkung, Menukik, atau Panenka). Kiper melompat 2D dan membaca pola kalau kamu terus spam pojok yang sama!",
     },
-    keys: ["Click / Tap", "Drag Sideways"],
+    keys: ["1–4", "Click / Tap", "Drag Sideways"],
     keyNote: {
-      en: "Click/tap where you want to aim. Hold & drag left/right before releasing to add curve.",
-      id: "Klik/tap titik target di gawang. Tahan & geser kiri/kanan sebelum dilepas untuk efek lengkung.",
+      en: "Press 1–4 for Shot Technique. Click/tap to aim (Low/Mid/High) and drag sideways for curve.",
+      id: "Tekan 1–4 ganti teknik. Klik/tap untuk membidik (Low/Mid/High) lalu geser samping untuk lengkung.",
     },
     rules: {
       en: [
-        "Top corner (Top Bins) = +3 pts · Normal goal = +2 pts",
-        "Free Kick mode adds +1 bonus per goal (watch the jumping wall!)",
-        "3 misses (saves, wall blocks, or off target) ends the shootout",
+        "1 Driven (fast low rocket) · 2 Finesse (strong curve around wall)",
+        "3 Dipping (+1 bonus, clears wall) · 4 Panenka (+2 bonus, chips diving keeper)",
+        "Top Bins = +3 pts · Normal goal = +2 pts · Free Kick adds +1 bonus",
       ],
       id: [
-        "Pojok atas (Top Bins) = +3 poin · Gol biasa = +2 poin",
-        "Mode Tendangan Bebas bonus +1 tiap gol (waspadai pagar hidup!)",
-        "3 kali gagal (ditepis, kena pagar, atau meleset) permainan selesai",
+        "1 Keras (roket rendah cepat) · 2 Lengkung (belok tajam lewati pagar)",
+        "3 Menukik (bonus +1, lewati pagar) · 4 Panenka (bonus +2, tipu kiper)",
+        "Top Bins = +3 poin · Gol biasa = +2 poin · Tendangan bebas bonus +1",
       ],
     },
     relatedCase: {

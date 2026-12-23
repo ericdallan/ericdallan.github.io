@@ -7,6 +7,46 @@ import { useLanguage } from "@/context/language-context"
 
 type GameStatus = "idle" | "playing" | "gameover"
 type KickMode = "penalty" | "freekick"
+type ShotTechnique = "driven" | "finesse" | "dipping" | "panenka"
+
+interface TechniqueSpec {
+  speed: number
+  arcLift: number
+  curveMult: number
+  spread: number
+  bonusPts: number
+}
+
+const TECHNIQUE_SPECS: Record<ShotTechnique, TechniqueSpec> = {
+  driven: {
+    speed: 0.062,
+    arcLift: 8,
+    curveMult: 0.55,
+    spread: 11,
+    bonusPts: 0,
+  },
+  finesse: {
+    speed: 0.044,
+    arcLift: 36,
+    curveMult: 1.65,
+    spread: 4,
+    bonusPts: 0,
+  },
+  dipping: {
+    speed: 0.039,
+    arcLift: 92,
+    curveMult: 0.85,
+    spread: 6,
+    bonusPts: 1,
+  },
+  panenka: {
+    speed: 0.024,
+    arcLift: 118,
+    curveMult: 0.35,
+    spread: 5,
+    bonusPts: 2,
+  },
+}
 
 interface KickBanner {
   text: string
@@ -16,6 +56,8 @@ interface KickBanner {
 
 interface PenaltyWorld {
   mode: KickMode
+  technique: ShotTechnique
+  shotHeightZone: "LOW" | "MID" | "HIGH"
   // Ball trajectory (t from 0 -> 1)
   kicking: boolean
   kickT: number
@@ -92,9 +134,14 @@ function saveBest(val: number): void {
   }
 }
 
-function createInitialWorld(mode: KickMode): PenaltyWorld {
+function createInitialWorld(
+  mode: KickMode,
+  technique: ShotTechnique = "finesse"
+): PenaltyWorld {
   return {
     mode,
+    technique,
+    shotHeightZone: "MID",
     kicking: false,
     kickT: 0,
     startX: SPOT_X,
@@ -141,6 +188,7 @@ export function PenaltyKick() {
   const statusRef = React.useRef<GameStatus>("idle")
 
   const [mode, setMode] = React.useState<KickMode>("penalty")
+  const [technique, setTechnique] = React.useState<ShotTechnique>("finesse")
   const [status, setStatus] = React.useState<GameStatus>("idle")
   const [score, setScore] = React.useState(0)
   const [goals, setGoals] = React.useState(0)
@@ -149,9 +197,10 @@ export function PenaltyKick() {
   const [best, setBest] = React.useState<number>(readBest)
 
   const startGame = React.useCallback(
-    (nextMode?: KickMode) => {
+    (nextMode?: KickMode, nextTech?: ShotTechnique) => {
       const activeMode = nextMode ?? mode
-      const fresh = createInitialWorld(activeMode)
+      const activeTech = nextTech ?? technique
+      const fresh = createInitialWorld(activeMode, activeTech)
       if (activeMode === "freekick") {
         fresh.wallX = Math.random() < 0.5 ? CANVAS_W / 2 - 48 : CANVAS_W / 2 + 12
       }
@@ -163,17 +212,34 @@ export function PenaltyKick() {
       setStreak(0)
       setMissesLeft(MAX_MISSES)
     },
-    [mode]
+    [mode, technique]
   )
 
   const handleModeSwitch = (nextMode: KickMode) => {
     setMode(nextMode)
     if (statusRef.current === "playing") {
-      startGame(nextMode)
+      startGame(nextMode, technique)
     } else {
-      worldRef.current = createInitialWorld(nextMode)
+      worldRef.current = createInitialWorld(nextMode, technique)
     }
   }
+
+  const handleTechniqueSwitch = React.useCallback((nextTech: ShotTechnique) => {
+    setTechnique(nextTech)
+    worldRef.current.technique = nextTech
+  }, [])
+
+  // Keyboard shortcuts 1-4 to switch shot technique fast
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "1") handleTechniqueSwitch("driven")
+      else if (e.key === "2") handleTechniqueSwitch("finesse")
+      else if (e.key === "3") handleTechniqueSwitch("dipping")
+      else if (e.key === "4") handleTechniqueSwitch("panenka")
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [handleTechniqueSwitch])
 
   // Main animation loop
   React.useEffect(() => {
@@ -223,21 +289,35 @@ export function PenaltyKick() {
       }
 
       if (w.kicking && !w.resolved) {
-        w.kickT = Math.min(1, w.kickT + 0.042)
+        const spec = TECHNIQUE_SPECS[w.technique]
+        w.kickT = Math.min(1, w.kickT + spec.speed)
         const t = w.kickT
-        // Quadratic Bezier for realistic curve + slight loft
+        // True low / mid / high trajectory + technique loft/dip
         const ctrlX = (w.startX + w.targetX) / 2 + w.curveX
-        const ctrlY = Math.min(w.startY, w.targetY) - 48
+        const heightOffset =
+          w.shotHeightZone === "LOW" ? 18 : w.shotHeightZone === "MID" ? 0 : -18
+        const ctrlY = Math.min(w.startY, w.targetY) - spec.arcLift + heightOffset
         const inv = 1 - t
         w.ballX =
           inv * inv * w.startX + 2 * inv * t * ctrlX + t * t * w.targetX
         w.ballY =
           inv * inv * w.startY + 2 * inv * t * ctrlY + t * t * w.targetY
-        w.ballScale = 1 - t * 0.54
-        w.ballRot += 0.25 + w.curveX * 0.004
+        // Scale reflects loft peak on dipping & panenka chips
+        const loftBoost =
+          (w.technique === "panenka" || w.technique === "dipping" ? 0.22 : 0.06) *
+          Math.sin(t * Math.PI)
+        w.ballScale = 1 - t * 0.54 + loftBoost
+        w.ballRot += 0.22 + Math.abs(w.curveX) * 0.004 + spec.speed * 4
 
         // Keeper dives in 2D (both X and Y, leaping upward for top-corner shots)
-        w.keeperDiveT = Math.min(1, t * 1.18)
+        // Driven rockets arrive faster than keeper dive; Panenka lets keeper commit early!
+        const keeperReactRate =
+          w.technique === "driven"
+            ? 0.94
+            : w.technique === "panenka"
+              ? 1.55
+              : 1.18
+        w.keeperDiveT = Math.min(1, t * keeperReactRate)
         const ease = 1 - Math.pow(1 - w.keeperDiveT, 2)
         w.keeperX = CANVAS_W / 2 + (w.keeperTargetX - CANVAS_W / 2) * ease
         w.keeperY =
@@ -246,10 +326,12 @@ export function PenaltyKick() {
         // Wall jumps midway in freekick mode
         if (w.mode === "freekick") {
           w.wallJumpT = Math.sin(Math.min(1, t * 1.4) * Math.PI)
-          // Check wall block around t = 0.52..0.62
-          if (t >= 0.52 && t <= 0.62) {
+          // Dipping & Panenka sail OVER the jumping wall; Driven/Finesse must bend around it
+          const clearsWall =
+            w.technique === "dipping" || w.technique === "panenka"
+          if (!clearsWall && t >= 0.5 && t <= 0.62) {
             const wallCenterX = w.wallX + 24
-            const wallTopY = 170 - w.wallJumpT * 18
+            const wallTopY = 166 - w.wallJumpT * 18
             if (
               Math.abs(w.ballX - wallCenterX) < 30 &&
               w.ballY > wallTopY &&
@@ -321,12 +403,17 @@ export function PenaltyKick() {
             setMissesLeft(w.missesLeft)
             w.banner = { text: "GREAT SAVE!", color: "#ef4444", ttl: 42 }
           } else {
-            // Goal! Check top corner ("Top Bins") bonus
+            // Goal! Check technique & corner bonuses
             const isTopCorner =
               w.targetY < GOAL_TOP + 40 &&
               (w.targetX < GOAL_LEFT + 68 || w.targetX > GOAL_RIGHT - 68)
+            const isLowCorner =
+              w.targetY > GOAL_BOTTOM - 34 &&
+              (w.targetX < GOAL_LEFT + 68 || w.targetX > GOAL_RIGHT - 68)
             const modeBonus = w.mode === "freekick" ? 1 : 0
-            const pts = (isTopCorner ? 3 : 2) + modeBonus
+            const techBonus = TECHNIQUE_SPECS[w.technique].bonusPts
+            const basePts = isTopCorner ? 3 : 2
+            const pts = basePts + modeBonus + techBonus
             w.goals += 1
             w.streak += 1
             w.score += pts
@@ -339,9 +426,22 @@ export function PenaltyKick() {
               if (next > prev) saveBest(next)
               return next
             })
+            const label =
+              w.technique === "panenka"
+                ? `PANENKA! +${pts}`
+                : w.technique === "dipping"
+                  ? `DIPPING! +${pts}`
+                  : isTopCorner
+                    ? `TOP BINS! +${pts}`
+                    : isLowCorner && w.technique === "driven"
+                      ? `LOW ROCKET! +${pts}`
+                      : `GOAL! +${pts}`
             w.banner = {
-              text: isTopCorner ? `TOP BINS! +${pts}` : `GOAL! +${pts}`,
-              color: isTopCorner ? "#fde047" : "#10b981",
+              text: label,
+              color:
+                isTopCorner || w.technique === "panenka"
+                  ? "#fde047"
+                  : "#10b981",
               ttl: 44,
             }
           }
@@ -478,8 +578,14 @@ export function PenaltyKick() {
         }
       }
 
-      // Aim reticle inside goal when ready
+      // Aim reticle + live LOW / MID / HIGH zone indicator when ready
       if (statusRef.current === "playing" && !w.kicking) {
+        const zoneLabel =
+          w.aimY < GOAL_TOP + 38
+            ? "HIGH"
+            : w.aimY > GOAL_BOTTOM - 36
+              ? "LOW"
+              : "MID"
         ctx.strokeStyle = "#10b981"
         ctx.lineWidth = 1.6
         ctx.beginPath()
@@ -490,19 +596,25 @@ export function PenaltyKick() {
         ctx.lineTo(w.aimX, w.aimY + 14)
         ctx.stroke()
 
-        // Curve preview line when dragging
+        ctx.font = "bold 9px monospace"
+        ctx.textAlign = "left"
+        ctx.fillStyle = "#10b981"
+        ctx.fillText(zoneLabel, w.aimX + 14, w.aimY + 3)
+
+        // Curve & arc preview line when dragging
         if (w.isDraggingCurve) {
+          const spec = TECHNIQUE_SPECS[w.technique]
           const previewCurve = Math.max(
-            -90,
-            Math.min(90, (w.dragCurX - w.dragOriginX) * 0.9)
+            -110,
+            Math.min(110, (w.dragCurX - w.dragOriginX) * spec.curveMult)
           )
-          ctx.strokeStyle = "rgba(16, 185, 129, 0.6)"
+          ctx.strokeStyle = "rgba(16, 185, 129, 0.65)"
           ctx.setLineDash([4, 4])
           ctx.beginPath()
           ctx.moveTo(SPOT_X, SPOT_Y)
           ctx.quadraticCurveTo(
             (SPOT_X + w.aimX) / 2 + previewCurve,
-            Math.min(SPOT_Y, w.aimY) - 48,
+            Math.min(SPOT_Y, w.aimY) - spec.arcLift,
             w.aimX,
             w.aimY
           )
@@ -585,13 +697,24 @@ export function PenaltyKick() {
     const w = worldRef.current
     if (!w.isDraggingCurve || w.kicking) return
     w.isDraggingCurve = false
-    const curve = Math.max(-90, Math.min(90, (w.dragCurX - w.dragOriginX) * 0.9))
+    const spec = TECHNIQUE_SPECS[w.technique]
+    const curve = Math.max(
+      -110,
+      Math.min(110, (w.dragCurX - w.dragOriginX) * spec.curveMult)
+    )
 
-    // Slight realistic kick dispersion on extreme top-corner shots (risk vs reward)
-    const isAimingHigh = w.aimY < GOAL_TOP + 42
-    const spread = isAimingHigh ? 11 : 4
-    const finalTargetX = w.aimX + (Math.random() - 0.5) * spread
-    const finalTargetY = w.aimY + (Math.random() - 0.5) * spread
+    // Determine LOW / MID / HIGH shot zone & realistic technique dispersion
+    const heightZone: "LOW" | "MID" | "HIGH" =
+      w.aimY < GOAL_TOP + 38
+        ? "HIGH"
+        : w.aimY > GOAL_BOTTOM - 36
+          ? "LOW"
+          : "MID"
+    w.shotHeightZone = heightZone
+    const highExtraSpread = heightZone === "HIGH" ? 5 : 0
+    const totalSpread = spec.spread + highExtraSpread
+    const finalTargetX = w.aimX + (Math.random() - 0.5) * totalSpread
+    const finalTargetY = w.aimY + (Math.random() - 0.5) * totalSpread
 
     w.startX = SPOT_X
     w.startY = SPOT_Y
@@ -709,6 +832,58 @@ export function PenaltyKick() {
           <RotateCcwIcon data-icon="inline-start" />
           {locale === "en" ? "Restart" : "Ulang"}
         </Button>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="font-mono text-[10px] text-muted-foreground">
+            {locale === "en" ? "Technique:" : "Teknik:"}
+          </span>
+          {(
+            [
+              {
+                id: "driven",
+                key: "1",
+                en: "Driven (Low)",
+                idLabel: "Keras (Bawah)",
+              },
+              {
+                id: "finesse",
+                key: "2",
+                en: "Finesse (Curve)",
+                idLabel: "Lengkung (Finesse)",
+              },
+              {
+                id: "dipping",
+                key: "3",
+                en: "Dipping (Top-Spin)",
+                idLabel: "Menukik (Dip)",
+              },
+              {
+                id: "panenka",
+                key: "4",
+                en: "Panenka (Chip)",
+                idLabel: "Panenka (Chip)",
+              },
+            ] as const
+          ).map((tech) => (
+            <button
+              key={tech.id}
+              type="button"
+              onClick={() => handleTechniqueSwitch(tech.id)}
+              className={
+                technique === tech.id
+                  ? "inline-flex items-center gap-1 rounded-md border border-brand-border bg-brand-soft px-2 py-0.5 font-medium text-brand"
+                  : "inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-muted-foreground transition-colors hover:text-foreground"
+              }
+            >
+              <span className="font-mono text-[10px] opacity-70">
+                {tech.key}
+              </span>
+              <span>{locale === "en" ? tech.en : tech.idLabel}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="relative overflow-hidden rounded-lg border bg-background">
