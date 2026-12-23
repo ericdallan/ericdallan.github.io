@@ -19,12 +19,12 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
     },
     isInternal: true,
     problem: {
-      en: "Field delivery telemetry and GPS pipelines generated high-volume anomaly data across multiple operational categories, but warehouse/branch reviews, driver clarifications, Corrective Action Requests (CAR), and multi-tier management approvals were fragmented and difficult to audit end-to-end.",
-      id: "Pipeline data pengiriman dan GPS menghasilkan data anomali dalam jumlah besar tiap harinya. Tapi proses review di gudang dan cabang, klarifikasi driver, pembuatan CAR (Corrective Action Request), sampai approval manajemen masih terpisah-pisah dan susah diaudit dari awal sampai akhir.",
+      en: "Delivery GPS sensors produced thousands of daily alerts, but warehouse reviews, driver explanations, corrective actions (CAR), and manager approvals were scattered across spreadsheets and emails. Tracking an issue from start to finish took too much manual work.",
+      id: "Data GPS armada kirim ribuan catatan anomali setiap hari, tapi pengecekan gudang, klarifikasi driver, dokumen perbaikan (CAR), dan persetujuan atasan masih tercecer di Excel dan email. Susah melacak masalah dari awal sampai beres.",
     },
     built: {
-      en: "Collaborating with Data Engineers who maintained the telemetry ETL pipeline, I built an enterprise Laravel 13 web portal that ingests processed delivery and anomaly batches via a 5-minute automated visibility gate, visualizes 7 anomaly categories and Haversine-calculated frequent-visit hotspots on interactive Leaflet.js maps, and orchestrates the full compliance lifecycle — from operational review and issue escalation to CAR generation, 3-tier sequential approvals, auditor verification with automatic revision loops, and 16 database-driven email templates.",
-      id: "Bareng tim Data Engineer yang menangani pipeline ETL telemetri, saya membangun portal web Laravel 13 untuk menampilkan data pengiriman dan anomali secara otomatis tiap 5 menit, memvisualisasikan 7 jenis anomali dan titik kunjungan rutin (pakai rumus Haversine) di peta interaktif Leaflet.js, lalu menghubungkannya ke alur review, eskalasi isu, pembuatan CAR, approval 3 tingkat, verifikasi auditor (termasuk revisi otomatis kalau ditolak), plus 16 template email dinamis dari database.",
+      en: "Working alongside Data Engineers who ran the GPS pipeline, I built a web portal in Laravel 13. It pulls new delivery batches every 5 minutes, plots 7 types of route anomalies on interactive Leaflet maps, and turns flagged issues into trackable CAR forms with 3-step manager approval, auditor checks, and automated email alerts.",
+      id: "Bersama tim Data Engineer yang mengolah data GPS, saya membuat portal web dengan Laravel 13. Data kiriman masuk otomatis tiap 5 menit, lalu 7 jenis anomali rute ditampilkan di peta Leaflet. Dari situ, tim bisa langsung meneruskan temuan jadi CAR dengan persetujuan 3 tingkat, pengecekan auditor, dan notifikasi email otomatis.",
     },
     flowHeading: { en: "Architecture Flow", id: "Alur Sistem" },
     flows: [
@@ -89,8 +89,8 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Preventing memory bottlenecks during 9-sheet anomaly exports and bulk outlet imports while reliably catching device disconnect events written via both Eloquent and direct ETL SQL batches. Solved with OpenSpout streaming exports and queued async imports, a dual real-time Eloquent Observer + 5-minute scheduler sweep for disconnect alerts, cached KPI aggregations, and an audited CAR state machine that spawns revision child records when audits require rework.",
-      id: "Tantangannya ada dua: mencegah kehabisan memori saat export laporan anomali 9-sheet dan import data outlet massal, sekaligus memastikan alert perangkat disconnect tetap ketangkap baik lewat Eloquent maupun insert SQL langsung dari ETL. Solusinya pakai OpenSpout streaming + queue job untuk export/import, deteksi ganda lewat Eloquent Observer + cron job tiap 5 menit, caching KPI, dan state machine CAR yang otomatis bikin revisi baru kalau hasil audit perlu perbaikan.",
+      en: "Exporting 9-sheet Excel reports used to run out of memory, and GPS disconnect alerts were sometimes missed when data came from direct SQL jobs instead of Laravel. I fixed exports using OpenSpout streaming plus background queues, and added a 5-minute backup check alongside real-time observers so no disconnect alert gets missed.",
+      id: "Export laporan Excel 9 sheet sempat bikin server kehabisan memori, dan alert GPS putus kadang terlewat kalau data masuk langsung lewat SQL. Solusinya saya pakai streaming OpenSpout dan queue background untuk export, lalu pasang pengecekan ganda (real-time observer + jadwal tiap 5 menit) agar semua alert pasti terkirim.",
     },
     stack: {
       en: [
@@ -158,12 +158,12 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
     },
     isInternal: true,
     problem: {
-      en: "An existing internal developer reporting system tracked top-level SLA dates per issue, but teams lacked a way to break issues down into granular sub-tasks (Internal Completion, User Confirmation, Deploy Live), track post-meeting deadline shifts, manage group priorities, or generate weekly management Gantt schedules without manual Excel formatting.",
-      id: "Sistem pelaporan developer internal yang sudah ada baru mencatat tanggal SLA secara global per isu. Tim belum bisa memecah isu jadi sub-task detail (Penyelesaian Internal, Konfirmasi User, Deploy Live), melacak perubahan target setelah meeting, mengatur prioritas per grup, atau bikin jadwal Gantt mingguan tanpa repot format Excel manual.",
+      en: "The existing developer reporting tool only tracked one overall deadline per ticket. Teams had no clean way to split work into sub-tasks (coding, user testing, go-live), track rescheduled dates after meetings, or build weekly Gantt reports without formatting Excel by hand.",
+      id: "Aplikasi laporan developer yang lama cuma mencatat satu tanggal target per tiket. Tim belum bisa memecah pekerjaan jadi sub-tugas (coding, tes user, deploy), mencatat perubahan jadwal setelah meeting, atau bikin laporan Gantt mingguan tanpa format Excel manual.",
     },
     built: {
-      en: "Engineered the Project Timeline module enhancement inside the Laravel 12 reporting application: an Excel-like live spreadsheet editor (Tabulator 5.5) with 400ms debounced inline auto-save, multi-date meeting pickers (Flatpickr), multi-PIC assignment, right-click sub-task insertion, a bi-directional Report ↔ Timeline sync service with field diff preview, and a dynamic weekly Gantt-chart Excel exporter.",
-      id: "Saya mengembangkan modul Project Timeline di atas aplikasi pelaporan Laravel 12 yang sudah jalan: editor live grid mirip Excel pakai Tabulator 5.5 dengan auto-save otomatis (debounce 400ms), input multi-tanggal meeting (Flatpickr), assign multi-PIC, klik kanan untuk tambah sub-task, fitur sync dua arah antara Report ↔ Timeline lengkap dengan preview perubahan, serta export Gantt-chart mingguan otomatis ke Excel.",
+      en: "Added a Project Timeline module inside the Laravel 12 app with an Excel-like live table (Tabulator). Developers can edit cells inline with auto-save, pick multiple meeting dates, assign multiple PICs, sync updates both ways with their main issue reports, and export a formatted weekly Gantt chart to Excel in one click.",
+      id: "Saya menambahkan modul Project Timeline di aplikasi Laravel 12 ini dengan tabel live mirip Excel (Tabulator). Developer bisa edit langsung dengan auto-save, pilih banyak tanggal meeting, atur beberapa PIC, sinkron dua arah dengan laporan utama, lalu export jadwal Gantt mingguan ke Excel sekali klik.",
     },
     flowHeading: { en: "Architecture Flow", id: "Alur Sistem" },
     flows: [
@@ -205,8 +205,8 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
       },
     ],
     challenge: {
-      en: "Keeping bi-directional synchronization safe from infinite push-back loops or accidental edits to completed reports, while generating styled weekly Gantt workbooks without PHP memory spikes. Solved with a two-step preview/apply Query Builder pull sync, completion-status locking, sibling sub-task field propagation, and 500-ID chunked PhpSpreadsheet exports with cached cell-style XfIndex references and live =TODAY() remaining-day formulas.",
-      id: "Menjaga sync dua arah supaya nggak kena infinite loop atau nggak sengaja mengubah report yang sudah selesai, sambil tetap bisa generate file Excel Gantt dengan banyak styling tanpa bikin memori PHP jebol. Diselesaikan lewat mekanisme preview-dulu-baru-apply pakai Query Builder, lock otomatis kalau status sudah Selesai, propagasi perubahan ke sub-task satu grup, dan export PhpSpreadsheet per 500 data dengan cache style XfIndex plus rumus aktif =TODAY().",
+      en: "Two-way sync can easily cause update loops or overwrite already-finished tickets, and heavy Excel styling can slow PHP down. I added a preview-before-apply step for syncing, locked completed tasks from accidental edits, and processed Gantt exports in 500-row batches with cached cell styles and live =TODAY() formulas.",
+      id: "Sinkronisasi dua arah rawan kena loop berulang atau tidak sengaja mengubah tiket yang sudah selesai, dan styling Excel berat bisa bikin PHP lemot. Saya buat tampilan preview sebelum sync diterapkan, kunci otomatis tiket yang sudah Selesai, dan proses export Gantt per 500 baris dengan cache style plus rumus aktif =TODAY().",
     },
     stack: {
       en: [
@@ -270,12 +270,12 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
     },
     isInternal: true,
     problem: {
-      en: "SAP MM03 material descriptions across plants and departments lacked a unified naming standard — causing inconsistent terminology, duplicate entries, descriptions exceeding SAP's strict 40-character short-text limit, and slow manual cleanup in spreadsheets.",
-      id: "Deskripsi material SAP MM03 di tiap plant dan departemen belum punya standar penamaan yang seragam. Akibatnya istilah sering beda-beda, muncul duplikasi data, panjang nama melebihi batas maksimal 40 karakter di SAP, dan perapihan data di spreadsheet makan banyak waktu.",
+      en: "Each factory plant and department named SAP materials differently. Names were inconsistent, duplicates piled up, many went over SAP's strict 40-character limit, and cleaning them up in Excel took weeks.",
+      id: "Tiap pabrik dan departemen punya cara sendiri menamai material di SAP. Akibatnya nama tidak seragam, banyak data ganda, sering lewat batas 40 karakter SAP, dan merapikannya manual di Excel makan waktu lama.",
     },
     built: {
-      en: "Built a Laravel 13 enterprise governance platform that standardizes SAP material descriptions across 5 structured naming groups with live 40-character validation, uppercase & dimension normalization (e.g., 250Gx12), and reference-based auto-extraction from historical master data. Features multi-plant record grouping with per-plant edit modals, department-scoped PIC access control, completion KPI dashboards with drill-down analytics, two-phase OpenSpout streaming bulk Excel import/export, and full activity & mail audit trails.",
-      id: "Saya membangun portal Laravel 13 untuk menstandardisasi nama material SAP ke dalam 5 grup penamaan terstruktur, lengkap dengan validasi real-time batas 40 karakter, auto-kapital & format ukuran (misalnya 250Gx12), serta auto-extract dari data master historis. Dilengkapi grouping data multi-plant dengan modal edit per plant, pembatasan akses PIC per departemen, dashboard KPI kelengkapan yang bisa di-drill-down, import/export Excel streaming pakai OpenSpout, dan audit log lengkap.",
+      en: "Built a Laravel 13 web app that guides staff to name materials using 5 standard templates. It checks the 40-character limit in real time, formats text and sizes automatically (like 250Gx12), suggests names from past records, restricts edits by department PIC, and supports bulk Excel import and export.",
+      id: "Saya membuat web app Laravel 13 yang membantu staf menyusun nama material sesuai 5 format baku. Sistem otomatis cek batas 40 karakter secara langsung, rapikan huruf kapital dan ukuran (misal 250Gx12), memberi saran dari data lama, membatasi akses sesuai departemen PIC, dan mendukung import/export Excel massal.",
     },
     flowHeading: { en: "Architecture Flow", id: "Alur Sistem" },
     flows: [
@@ -342,8 +342,8 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Supporting identical SAP material codes across multiple plants (plus nullable codes for newly requested materials) while keeping bulk multi-sheet Excel imports fast, formula-aware, and memory-safe. Solved with a composite unique constraint across material code and plant, SQL grouping with plant-selection modals, a two-phase OpenSpout importer that resolves cross-sheet references in 500/300-row upsert batches, and atomic cleanup of unused group attributes whenever a material's category changes.",
-      id: "Menangani kode material SAP yang sama di banyak plant (plus kode kosong untuk material baru yang belum dapat nomor SAP), sambil menjaga import Excel multi-sheet tetap cepat, bisa baca referensi formula, dan aman di memori. Diatasi dengan composite unique key (kode material + plant), grouping SQL dengan modal pilih plant, importer OpenSpout 2 tahap per 500/300 baris, serta pembersihan otomatis kolom grup lama kalau tipe material diubah.",
+      en: "One SAP material code can exist in several plants, while brand-new material requests don't have a code yet, and large Excel uploads needed to stay fast. I used a combined (material code + plant) unique key, grouped rows by plant in the UI, and built a 2-step OpenSpout importer that saves data in 500/300-row batches.",
+      id: "Satu kode material SAP bisa dipakai di beberapa pabrik, sementara pengajuan baru belum punya kode sama sekali, dan upload Excel besar harus tetap cepat. Saya pakai kunci unik gabungan (kode + pabrik), mengelompokkan tampilan per pabrik, dan membuat importer OpenSpout 2 tahap yang menyimpan data per 500/300 baris.",
     },
     stack: {
       en: [
@@ -411,12 +411,12 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
     },
     isInternal: true,
     problem: {
-      en: "Standard Operating Procedures, revision approvals, and confidential Internal Audit records (CARs, Audit Reports, Risk Matrices) were spread across 3 group entities without centralized version history, fine-grained view/download access control, or protection against direct PDF link sharing and stale audit-access approvals.",
-      id: "Dokumen SOP, approval revisi, dan data rahasia Audit Internal (CAR, Laporan Audit, Risk Matrix) tersebar di 3 entitas perusahaan tanpa riwayat versi terpusat, izin lihat/download yang ketat, maupun proteksi dari penyebaran link PDF langsung dan izin akses audit yang sudah kedaluwarsa.",
+      en: "Company SOPs and confidential Internal Audit files (CARs, Audit Reports, Risk Matrices) were spread across 3 subsidiaries with no central version history. Anyone with a PDF link could forward it, and old audit access approvals never expired even after new findings were added.",
+      id: "Dokumen SOP dan file rahasia Audit Internal (CAR, Laporan Audit, Risk Matrix) tersebar di 3 anak perusahaan tanpa riwayat versi terpusat. Link PDF bisa dibagikan bebas, dan izin akses audit lama tetap terbuka walau sudah ada temuan baru.",
     },
     built: {
-      en: "Built a Laravel 13 multi-entity governance platform across 30 relational domain tables combining two integrated suites: (1) an SOP lifecycle system with proposal triage, multi-stage revision & Manager approvals, immutable version history, bulk PDF auto-matching (by document number & title similarity), and watermarked signed-URL iframe PDF previews; and (2) an Internal Audit suite featuring Data-Version Access Control (DVAC), versioned CAR workflows with batch Excel preview imports, auto-filled Audit Reports, a 4×4 Residual Risk Matrix, 18 DB-driven email templates, and first-login password enforcement.",
-      id: "Saya membangun platform tata kelola multi-entitas berbasis Laravel 13 (30 tabel domain) yang menyatukan dua modul besar: (1) manajemen siklus SOP lengkap dari pengajuan baru, workflow revisi & approval Manager, riwayat versi permanen, bulk upload PDF dengan auto-matching (nomor dokumen & kemiripan judul), sampai preview PDF ber-watermark via signed URL; dan (2) modul Audit Internal dengan Data-Version Access Control (DVAC), manajemen CAR berversi + batch import Excel dengan preview, Laporan Audit yang auto-fill dari CAR selesai, Risk Matrix 4×4, 18 template email dari DB, serta wajib ganti password saat login pertama.",
+      en: "Built one Laravel 13 portal (30 tables) covering both SOPs and Internal Audit. For SOPs, it handles new proposals, revision approvals, version history, bulk PDF filename matching, and watermarked in-browser previews. For Audit, it manages versioned CARs, a 4x4 Risk Matrix, auto-filled Excel Audit Reports, and strict data-version access control.",
+      id: "Saya membuat satu portal Laravel 13 (30 tabel) untuk SOP sekaligus Audit Internal. Di sisi SOP ada pengajuan baru, persetujuan revisi, riwayat versi, upload PDF massal yang otomatis mencocokkan nama file, dan preview ber-watermark. Di sisi Audit ada CAR berversi, Risk Matrix 4x4, Laporan Audit Excel otomatis, dan kontrol akses ketat.",
     },
     flowHeading: { en: "Architecture Flow", id: "Alur Sistem" },
     flows: [
@@ -483,8 +483,8 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Preventing unauthorized redistribution of sensitive SOP PDFs while ensuring non-auditor access to Internal Audit records automatically expires whenever new findings or CARs are modified. Solved PDF security with 10-minute user-bound cryptographic signed URLs validated against same-origin iframe fetch headers and strict CSP frame-ancestors; solved audit governance with a custom DVAC middleware comparing each user's approved watermark timestamp against the latest CAR and Audit Report updates, forcing re-approval on any data change.",
-      id: "Mencegah penyebaran ilegal file PDF SOP yang sensitif sekaligus memastikan akses non-auditor ke data Audit Internal otomatis kedaluwarsa tiap kali ada temuan atau CAR baru yang diubah. Untuk PDF, saya pakai signed URL terikat user berdurasi 10 menit dengan validasi header same-origin iframe dan CSP frame-ancestors; sementara akses audit dikunci lewat middleware DVAC kustom yang membandingkan timestamp approval user dengan update terbaru CAR & Laporan Audit, jadi user wajib request ulang setiap ada perubahan data.",
+      en: "Sensitive SOP PDFs couldn't be downloadable via shared URLs, and non-auditors shouldn't keep viewing audit pages after new findings are added. I locked PDF previews behind 10-minute user-specific signed links with strict iframe headers, and built a custom DVAC middleware that automatically expires a user's approval whenever any CAR or report changes.",
+      id: "File PDF SOP tidak boleh bisa di-download lewat link yang diteruskan, dan non-auditor tidak boleh tetap bisa melihat halaman audit kalau ada temuan baru. Preview PDF saya kunci dengan signed URL khusus user yang habis dalam 10 menit, dan akses audit saya jaga pakai middleware DVAC yang otomatis meminta izin ulang setiap kali data CAR atau laporan berubah.",
     },
     stack: {
       en: [
@@ -552,12 +552,12 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
     },
     isInternal: true,
     problem: {
-      en: "An existing legacy customer support portal (Laravel 5.8) relied on manual email retrieval, faced reliability issues converting submissions from multi-topic frontend ticket forms into tracked tickets, and lacked a unified role-scoped KPI dashboard for monitoring open tickets across channels.",
-      id: "Portal customer support legacy (Laravel 5.8) yang sudah berjalan masih mengandalkan penarikan email manual, mengalami kendala saat mengonversi input dari berbagai form tiket frontend menjadi tiket terdaftar, dan belum punya dashboard KPI berbasis role untuk memantau tiket terbuka di semua kanal.",
+      en: "An older customer support portal (Laravel 5.8) still required staff to pull incoming emails by hand, had bugs when saving tickets from public web forms, and had no dashboard to show how many tickets were open per channel.",
+      id: "Portal customer service lama (Laravel 5.8) masih harus tarik email masuk secara manual, sering gagal menyimpan tiket dari form website publik, dan belum punya dashboard untuk melihat jumlah tiket terbuka di tiap kanal.",
     },
     built: {
-      en: "Engineered three focused enhancements on top of the existing Laravel 5.8 ticketing platform: (1) an automated IMAP email retrieval service & dynamic interval scheduler (5 min to daily) with paginated fetching, UID deduplication, spam filtering, automatic RE: reply threading, and an 8-hour cached mailbox quota monitor; (2) fixes to the multi-topic frontend form intake pipeline (both public web forms and emailed deep-link forms) for reliable ticket creation and routing; and (3) a role-scoped Ticket Analytics Dashboard showing open-ticket matrices, per-channel distribution (Web, Email, Direct Message), and yearly aging indicators.",
-      id: "Saya mengembangkan tiga peningkatan terarah di atas platform ticketing Laravel 5.8 yang sudah jalan: (1) service penarikan email IMAP otomatis + scheduler berinterval dinamis (5 menit hingga harian) dengan pagination, deduplikasi UID, filter spam, threading balasan RE: otomatis, plus monitor kapasitas mailbox tiap 8 jam; (2) perbaikan alur intake dari berbagai form tiket frontend (baik form web publik maupun form via link email) agar tiket masuk dan ter-routing dengan stabil; serta (3) Dashboard Analitik Tiket berbasis role untuk memantau matriks tiket terbuka, distribusi kanal (Web, Email, Direct Message), dan indikator umur tiket tahunan.",
+      en: "Added three practical upgrades inside the existing Laravel 5.8 app: an automatic IMAP email fetcher with configurable schedules (every 5 minutes to daily) and spam/reply handling, bug fixes for public ticket forms so submissions route properly, and a KPI dashboard showing open tickets across Web, Email, and Direct Message by user role.",
+      id: "Saya tambahkan tiga perbaikan langsung di aplikasi Laravel 5.8 yang sudah berjalan: penarik email IMAP otomatis dengan jadwal fleksibel (5 menit sampai harian) plus filter spam dan balasan, perbaikan form tiket publik agar masuk ke PIC yang tepat, serta dashboard KPI tiket terbuka untuk kanal Web, Email, dan Direct Message sesuai role.",
     },
     flowHeading: { en: "Architecture Flow", id: "Alur Sistem" },
     flows: [
@@ -624,8 +624,8 @@ export const ENTERPRISE_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Adding reliable background automation and real-time analytics inside a legacy PHP 7 / Laravel 5.8 codebase with complex multi-role visibility (Admin, Manager, Regional/Area Leads, Staff) and multi-channel tickets without disrupting active CS operations. Solved by isolating mail ingestion and KPI aggregation into dedicated Service classes, deduplicating IMAP UIDs in paginated batches, caching mailbox quota checks to keep page loads fast, and enforcing strict role-scoped SQL queries.",
-      id: "Menambahkan otomasi background yang stabil dan analitik real-time ke codebase legacy PHP 7 / Laravel 5.8 dengan aturan visibilitas multi-role (Admin, Manager, Pimpinan Regional/Area, Staff) dan multi-kanal tanpa mengganggu operasional CS yang sedang aktif. Diatasi dengan memisahkan logika penarikan email dan agregasi dashboard ke Service class tersendiri, deduplikasi UID IMAP per batch, caching pengecekan kapasitas mailbox supaya halaman tetap ringan, serta query SQL ketat sesuai cakupan tiap role.",
+      en: "Upgrading an active PHP 7 / Laravel 5.8 app without breaking live CS operations or showing tickets to the wrong regional manager. I isolated mail fetching and dashboard queries into clean Service classes, fetched emails in 25-message pages with UID deduplication, cached mailbox storage checks for 8 hours, and scoped every query by role.",
+      id: "Menambah fitur ke aplikasi lama PHP 7 / Laravel 5.8 tanpa mengganggu tim CS yang sedang aktif bekerja dan tanpa salah menampilkan tiket antar wilayah. Logika tarik email dan dashboard saya pisahkan ke Service class sendiri, email ditarik per 25 pesan agar tidak duplikat, cek kapasitas inbox di-cache 8 jam, dan semua query dibatasi ketat sesuai role.",
     },
     stack: {
       en: [

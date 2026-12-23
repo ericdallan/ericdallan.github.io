@@ -9,8 +9,8 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
       id: "Website Iklan JMRB — Portal Iklan Tol & Simulator",
     },
     description: {
-      en: "Modernized advertising & utility booking portal for the Tol Purbaleunyi (88.5 km) corridor — upgraded from Laravel 9 to Laravel 13.48 + Vite 8 + Neon Postgres with highway-snapped Leaflet OSRM maps, dual Admin/Tenant panels, and dynamic SMTP.",
-      id: "Portal pemesanan iklan & utilitas koridor Tol Purbaleunyi (88,5 km) hasil modernisasi dari Laravel 9 ke Laravel 13.48 + Vite 8 + Neon Postgres dengan peta Leaflet OSRM, panel ganda Admin/Tenant, dan SMTP dinamis.",
+      en: "Toll road ad booking portal for the 88.5 km Tol Purbaleunyi route. Upgraded from Laravel 9 to Laravel 13.48 with an interactive highway map simulator, separate Admin/Tenant panels, and Neon Postgres.",
+      id: "Portal pemesanan iklan untuk jalur Tol Purbaleunyi (88,5 km). Di-upgrade dari Laravel 9 ke Laravel 13.48 dengan simulator lokasi di peta tol, panel Admin & Tenant, serta database Neon Postgres.",
     },
     disclaimer: {
       en: "Note: Modernized portfolio demo based on my 2022 JMRB internship project — running on seeded demo data, not the live corporate system.",
@@ -49,8 +49,8 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
       id: "Footballnesia — Portal Statistik & Formasi Sepak Bola",
     },
     description: {
-      en: "Full-stack football data, match formations, and statistics portal modernized from a legacy procedural PHP app into Laravel 12, Inertia.js v2, React 19, TypeScript, and shadcn/ui — deployed live on Vercel.",
-      id: "Portal data sepak bola, formasi pertandingan, dan statistik full-stack hasil modernisasi PHP prosedural ke Laravel 12, Inertia.js v2, React 19, TypeScript, dan shadcn/ui — live di Vercel.",
+      en: "Football stats and match lineup portal built with Laravel 12, React 19, and shadcn/ui. Browse 5 leagues, 96 clubs, 3,055 player profiles, and visual Starting XI formations on a pitch.",
+      id: "Portal statistik dan formasi sepak bola dengan Laravel 12, React 19, dan shadcn/ui. Lihat data 5 liga, 96 klub, 3.055 pemain, dan visual Starting XI langsung di lapangan.",
     },
     features: {
       en: [
@@ -85,8 +85,8 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
       id: "SIBKAT Cianjur — Portal Aset & GIS Daerah",
     },
     description: {
-      en: "Independent demo prototype for regional asset mapping, maintenance tracking, and public aspirations — built with Laravel 13, Inertia.js v2, React 19, and Leaflet GeoJSON.",
-      id: "Prototipe demo mandiri untuk pemetaan aset daerah, pelacakan pemeliharaan, dan aspirasi publik — dibangun dengan Laravel 13, Inertia.js v2, React 19, dan peta Leaflet GeoJSON.",
+      en: "Demo web app for mapping regional assets across 32 districts, tracking repairs, and letting citizens submit GPS-tagged reports (built with Laravel 13, React 19, and Leaflet).",
+      id: "Demo aplikasi peta aset daerah di 32 kecamatan, pemantauan perbaikan aset, dan laporan warga dengan titik GPS (dibangun dengan Laravel 13, React 19, dan Leaflet).",
     },
     disclaimer: {
       en: "Note: Demo app running on seeded dummy data — not an official portal and not used in production by local government (Pemda).",
@@ -119,8 +119,8 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
     tag: { en: "Accounting App", id: "Aplikasi Akuntansi" },
     title: { en: "inni Akun Digi", id: "inni Akun Digi" },
     description: {
-      en: "Full-featured accounting application for business financial management — vouchers, general ledger, balance sheets, P&L reports, and real-time dashboards.",
-      id: "Aplikasi keuangan bisnis lengkap — catat voucher, lihat buku besar, neraca, laporan laba rugi, dan dashboard real-time.",
+      en: "Business accounting app covering transaction vouchers, general ledger, balance sheets, profit & loss reports, inventory, and live financial dashboards.",
+      id: "Aplikasi pembukuan bisnis lengkap: catat voucher, buku besar, neraca, laba rugi, stok, sampai dashboard keuangan real-time.",
     },
     features: {
       en: [
@@ -149,8 +149,8 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
     tag: { en: "Point of Sale", id: "Kasir (POS)" },
     title: { en: "inni POS", id: "inni POS" },
     description: {
-      en: "Cashier system with multi-payment support (QRIS, e-wallet, cash), automatic stock deduction, multi-warehouse support, and shift sales reports.",
-      id: "Sistem kasir dengan dukungan pembayaran multi-metode (QRIS, e-wallet, tunai), pengurangan stok otomatis, multi-gudang, dan laporan penjualan per shift.",
+      en: "Retail cashier app with barcode scanning, QRIS/e-wallet/cash checkout, automatic stock deduction across warehouses, and shift sales reports.",
+      id: "Aplikasi kasir toko dengan scan barcode, pembayaran QRIS/e-wallet/tunai, potong stok otomatis antar gudang, dan laporan per shift.",
     },
     features: {
       en: [
@@ -185,8 +185,8 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
       id: "Akuntansi + Kasir Terhubung Otomatis",
     },
     description: {
-      en: "Complete business ecosystem — POS transactions automatically posted to double-entry accounting journals without manual input.",
-      id: "Paket bisnis all-in-one — setiap transaksi di kasir langsung masuk ke jurnal akuntansi otomatis tanpa input ulang.",
+      en: "All-in-one POS and Accounting bundle where every cashier sale posts directly to accounting journals automatically, with offline Windows installer support.",
+      id: "Paket gabungan Kasir + Akuntansi: setiap penjualan di kasir otomatis jadi jurnal akuntansi, dan bisa jalan offline di Windows.",
     },
     features: {
       en: [
@@ -219,12 +219,12 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       id: "POS → Accounting Sync Engine",
     },
     problem: {
-      en: "POS transactions and accounting records lived in separate systems. Every sale had to be manually re-entered as a journal entry — creating risk of data mismatch and slow month-end closing.",
-      id: "Transaksi POS dan pencatatan akuntansi berada di sistem yang berbeda. Setiap transaksi harus di-input ulang secara manual sebagai jurnal — rawan selisih data dan memperlambat tutup buku akhir bulan.",
+      en: "Cashier sales and accounting books were completely separate. Staff had to re-type every sale as a journal entry by hand, which caused number mismatches and slowed down month-end closing.",
+      id: "Aplikasi kasir dan pembukuan akuntansi dulu terpisah. Staf harus mencatat ulang setiap transaksi penjualan ke jurnal secara manual, jadi sering selisih angka dan bikin tutup buku akhir bulan lama.",
     },
     built: {
-      en: "Built a sync engine that maps each completed POS transaction to its corresponding double-entry journal (debit/credit) in real-time, without manual input.",
-      id: "Saya membangun sync engine yang memetakan setiap transaksi POS ke entri jurnal akuntansi (debit/kredit) secara real-time, tanpa input manual.",
+      en: "Built an automatic sync engine that turns every finished cashier transaction into a balanced debit/credit accounting journal right away, with zero manual re-entry.",
+      id: "Saya membuat mesin sinkronisasi otomatis yang langsung mengubah setiap transaksi kasir selesai menjadi jurnal debit/kredit seimbang, tanpa perlu input ulang.",
     },
     flowHeading: { en: "Architecture Flow", id: "Alur Sistem" },
     flows: [
@@ -248,8 +248,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       },
     ],
     challenge: {
-      en: "Race condition — simultaneous transactions caused duplicate or incomplete journal entries. Fixed with database-level pessimistic locking and transaction rollback to keep each sync atomic.",
-      id: "Race condition — transaksi yang masuk bersamaan menyebabkan jurnal ganda atau tidak lengkap. Diatasi dengan pessimistic locking di level database dan rollback transaksi agar setiap sync bersifat atomik.",
+      en: "When two cashiers checked out at the exact same second, the system sometimes created duplicate or half-written journals. I fixed this with database row locking (SELECT FOR UPDATE) and automatic rollbacks so each sync either finishes cleanly or cancels completely.",
+      id: "Saat dua kasir melakukan transaksi di detik yang sama, jurnal kadang tercatat ganda atau terpotong. Saya atasi dengan row locking di database (SELECT FOR UPDATE) dan rollback otomatis supaya setiap transaksi pasti tercatat utuh.",
     },
     stack: {
       en: [
@@ -301,12 +301,12 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       id: "Weighted Average Cost Inventory Valuation",
     },
     problem: {
-      en: "Inventory values weren't updated when new stock arrived at different prices, making COGS figures inaccurate and balance sheets unreliable.",
-      id: "Nilai stok tidak diperbarui saat barang masuk dengan harga berbeda, sehingga laporan HPP tidak akurat dan neraca tidak bisa diandalkan.",
+      en: "Whenever new stock arrived at a different supplier price, the system didn't update average item cost. That made profit margins and balance sheets inaccurate.",
+      id: "Saat stok baru datang dengan harga beli berbeda, sistem tidak menghitung ulang harga modal rata-rata barang. Akibatnya laporan HPP dan neraca jadi meleset.",
     },
     built: {
-      en: "Implemented WAC (Weighted Average Cost) valuation — every purchase transaction triggers a recalculation of the average unit cost across existing stock.",
-      id: "Mengimplementasikan metode WAC (Weighted Average Cost) — setiap transaksi pembelian memicu kalkulasi ulang harga rata-rata per unit dari seluruh stok yang ada.",
+      en: "Added Weighted Average Cost (WAC) calculation so every purchase, sale, or return automatically updates the real unit cost of remaining inventory.",
+      id: "Saya terapkan perhitungan harga rata-rata tertimbang (WAC) agar setiap pembelian, penjualan, dan retur otomatis memperbarui nilai modal stok yang tersisa.",
     },
     flowHeading: { en: "WAC Formula", id: "Rumus WAC" },
     flows: [
@@ -346,8 +346,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Handling purchase returns — the average cost had to be recalculated proportionally, not just reversed by quantity. Floating-point precision was managed carefully to prevent value deviation from accumulating across transactions.",
-      id: "Tantangan teknisnya ada di penanganan retur pembelian — harga rata-rata harus dikalkulasi ulang secara proporsional, bukan sekadar dikurangi kuantitasnya. Presisi floating-point dijaga ketat agar tidak terjadi deviasi nilai yang terakumulasi lintas transaksi.",
+      en: "Purchase returns couldn't just subtract stock quantity; the average unit cost had to be recalculated accurately without rounding errors adding up over time. I handled this with exact decimal arithmetic inside database transactions.",
+      id: "Retur pembelian tidak bisa sekadar mengurangi jumlah stok; harga modal rata-rata harus dihitung ulang tanpa bikin selisih pembulatan menumpuk. Saya tangani dengan perhitungan desimal presisi di dalam database transaction.",
     },
     stack: {
       en: [
@@ -397,12 +397,12 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       id: "Proprietary Software Licensing Ecosystem",
     },
     problem: {
-      en: "Distributed software had no copy protection. Clients could install it on any machine freely, and there was no internal record of which clients had been issued a license.",
-      id: "Software yang didistribusikan tidak memiliki proteksi salinan. Klien bisa menginstalnya di mesin manapun secara bebas, dan tidak ada catatan internal klien mana yang sudah mendapat lisensi.",
+      en: "Clients could copy our installer to any PC without paying for extra seats, and our team had no central list of which clients held active licenses.",
+      id: "Klien bisa menyalin installer ke komputer mana saja tanpa batas, dan tim internal tidak punya catatan rapi siapa saja yang sudah punya lisensi aktif.",
     },
     built: {
-      en: "Built two components: a secured internal web app for generating and managing license keys per client (with OTP 2FA), and a middleware layer embedded in every distributed app that validates the license on each launch.",
-      id: "Membangun dua komponen: web app internal terproteksi untuk generate dan kelola kunci lisensi per klien (dengan OTP 2FA), dan middleware yang tertanam di setiap aplikasi untuk memvalidasi lisensi setiap kali aplikasi dibuka.",
+      en: "Built two tools that work together: an internal license generator (protected with OTP login) to issue and track keys per client, and a verifier middleware inside each app that checks the license every time it opens.",
+      id: "Saya membuat dua bagian yang saling terhubung: web generator lisensi internal (pakai login OTP) untuk bikin dan catat kunci tiap klien, serta middleware di dalam aplikasi yang mengecek lisensi tiap kali aplikasi dibuka.",
     },
     flowHeading: { en: "System Architecture", id: "Alur Arsitektur" },
     flows: [
@@ -470,8 +470,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "License keys had to be device-specific — a key issued to Client A must not work on Client B's machine. Solved by encoding client and device parameters into the key, verified by the middleware on every launch.",
-      id: "Kunci lisensi harus terikat ke perangkat spesifik — kunci milik Klien A tidak boleh bisa dipakai di mesin Klien B. Diselesaikan dengan mengenkode parameter klien dan perangkat ke dalam kunci, divalidasi middleware setiap kali aplikasi dibuka.",
+      en: "A license key issued for Client A shouldn't work if copied to Client B's computer. I encoded both client and machine identifiers into each key so the app blocks mismatched devices on startup.",
+      id: "Kunci lisensi milik Klien A tidak boleh bisa dipakai kalau disalin ke komputer Klien B. Saya gabungkan identitas klien dan perangkat ke dalam kunci agar aplikasi langsung menolak mesin yang berbeda.",
     },
     stack: {
       en: [
@@ -525,12 +525,12 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       id: "Custom PHP Obfuscation Engine",
     },
     problem: {
-      en: "Distributed installers exposed the full PHP source — controllers, business logic, and service layer code could be extracted and read without any barrier.",
-      id: "Installer yang didistribusikan mengekspos seluruh source PHP — controller, logika bisnis, dan service layer rentan diekstrak dan dibaca tanpa hambatan.",
+      en: "Because the offline desktop installer shipped PHP files directly, anyone who opened the install folder could read and copy our business logic.",
+      id: "Karena installer desktop offline menyertakan file PHP secara langsung, siapa pun yang membuka folder instalasi bisa membaca dan menyalin source code bisnis kami.",
     },
     built: {
-      en: "Built a custom PHP obfuscation engine that runs automatically before each installer is packaged — scrambling variable names, encoding strings, injecting junk code, and minifying whitespace, while preserving Laravel's internal dependencies.",
-      id: "Membangun engine obfuscation PHP kustom yang berjalan otomatis sebelum setiap installer dikemas — mengacak nama variabel, mengenkode string, menyisipkan kode palsu, dan minifikasi whitespace, sambil mempertahankan dependensi internal Laravel.",
+      en: "Created a custom PHP obfuscation script that runs automatically before packaging each installer. It scrambles variable names, encodes strings, and strips formatting across 6 layers so the code is unreadable while still running normally.",
+      id: "Saya membuat script obfuscation PHP sendiri yang otomatis jalan sebelum installer dikemas. Script ini mengacak nama variabel, menyamarkan teks, dan memadatkan kode dalam 6 lapis supaya sulit dibaca tapi tetap jalan normal.",
     },
     flowHeading: { en: "Architecture Flow", id: "Alur Sistem" },
     flows: [
@@ -573,8 +573,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Ensuring obfuscation didn't break Laravel's internal dependencies — named arguments, specific variable names, and file structures must stay intact. Added a pre-scan step to whitelist framework-sensitive patterns in each file before any transformation runs.",
-      id: "Tantangan utamanya adalah memastikan obfuscation tidak merusak dependensi internal Laravel — named arguments, nama variabel tertentu, dan struktur file harus tetap utuh. Ditambahkan tahap pre-scan untuk whitelist pola sensitif framework di setiap file sebelum transformasi dijalankan.",
+      en: "Blindly scrambling PHP code breaks Laravel features like named arguments and framework hooks. I added a pre-scan whitelist step that detects and protects framework-critical names before obfuscating each file.",
+      id: "Mengacak kode PHP sembarangan bisa merusak fitur bawaan Laravel seperti named arguments. Saya tambahkan tahap pre-scan untuk melindungi pola penting Laravel sebelum file diacak.",
     },
     stack: {
       en: [
@@ -626,12 +626,12 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       id: "Web App → Hybrid Desktop Packaging",
     },
     problem: {
-      en: "Clients in locations with no reliable internet needed the app to run offline, but the application was built on Laravel (web-based). They also expected a standard desktop install experience, not a manual server setup.",
-      id: "Klien di lokasi tanpa internet stabil butuh aplikasi yang bisa berjalan offline, tapi aplikasinya dibangun di atas Laravel (berbasis web). Mereka juga mengharapkan pengalaman instalasi desktop standar, bukan setup server manual.",
+      en: "Many retail clients had unstable internet and needed our Laravel web app to work fully offline, with a simple next-next Windows installer instead of manual server setup.",
+      id: "Banyak klien toko punya koneksi internet tidak stabil dan butuh aplikasi Laravel kami bisa jalan penuh secara offline, cukup klik installer Windows biasa tanpa ribet setup server.",
     },
     built: {
-      en: "Distributed the app as a Windows installer (.exe) that bundles the Laravel app, PHP runtime, and database together. Each installer includes embedded license middleware that validates on every launch.",
-      id: "Mendistribusikan aplikasi sebagai installer Windows (.exe) yang mem-bundle aplikasi Laravel, PHP runtime, dan database sekaligus. Setiap installer menyertakan middleware lisensi yang memvalidasi setiap kali aplikasi dibuka.",
+      en: "Packaged the Laravel app, PHP runtime, and local database into standalone Windows installers (.exe) using PHPExeDesktop and InnoSetup, complete with built-in license verification.",
+      id: "Saya mengemas aplikasi Laravel, PHP runtime, dan database lokal menjadi file installer Windows (.exe) siap pakai lewat PHPExeDesktop dan InnoSetup, lengkap dengan cek lisensi di dalamnya.",
     },
     flowHeading: { en: "Packaging & Runtime Flow", id: "Proses Packaging & Lisensi" },
     flows: [
@@ -675,8 +675,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       },
     ],
     challenge: {
-      en: "Managing 4 product modules (Basic, Full, Retail, Manufacturing) — each with different features, DB schemas, and license tiers — without duplicating the codebase. Solved with a shared core, module-level feature flags, and separate migration sets per module.",
-      id: "Mengelola 4 modul produk (Basic, Full, Retail, Manufacturing) — masing-masing dengan fitur, skema DB, dan tier lisensi berbeda — tanpa menduplikasi kodebase. Diselesaikan dengan core bersama, feature flag per modul, dan migration set terpisah per modul.",
+      en: "We sold 4 different editions (Basic, Full, Retail, Manufacturing) with different features and tables, and maintaining 4 copies of the code would be a nightmare. I kept one shared codebase controlled by module feature flags and separate migrations per edition.",
+      id: "Kami menjual 4 paket berbeda (Basic, Full, Retail, Manufacturing) dengan fitur dan tabel berbeda, dan menyalin kode jadi 4 repo bakal susah dirawat. Saya pakai satu codebase utama yang diatur lewat feature flag dan migrasi terpisah per paket.",
     },
     stack: {
       en: [
@@ -743,12 +743,12 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       id: "Aplikasi demo dengan data dummy — dibuat sebagai prototipe portofolio, bukan sistem resmi dan belum/tidak digunakan oleh Pemda.",
     },
     problem: {
-      en: "Regional government asset inventories across 32 districts and 354+ villages lacked transparent geographic visibility, proactive maintenance scheduling for damaged assets, and an auditable channel for citizens to submit and track asset-related reports without exposing personal reporter details.",
-      id: "Data aset daerah di 32 kecamatan dan 354+ desa sebelumnya belum memiliki pemetaan geografis yang transparan, pengawasan jadwal pemeliharaan aset rusak yang terpusat, maupun kanal aspirasi warga yang bisa dilacak publik sambil tetap menjaga privasi pelapor.",
+      en: "Local asset lists across 32 districts and 354+ villages are hard to inspect in plain tables. Citizens also had no easy way to report damaged public facilities and track repairs without exposing their personal info.",
+      id: "Daftar aset daerah di 32 kecamatan dan 354+ desa sulit dipantau kalau cuma berupa tabel biasa. Warga juga butuh cara mudah untuk melapor fasilitas rusak dan memantau perbaikannya tanpa data pribadinya terbuka ke publik.",
     },
     built: {
-      en: "Architected an end-to-end Laravel 13 + Inertia.js v2 + React 19 + TypeScript application combining a public transparency portal (Leaflet GeoJSON 32-district choropleth with 3-level District → Village → Asset drill-down, 4 Chart.js KPI visualizations, CSV/JSON public exports, and CAPTCHA-protected citizen aspirations with GPS MapPicker, auto-ticket ASP-YYYY-XXXX, masked reporter identity, and follow-up timeline) with a full BKAD Admin suite (executive 6-month maintenance trends, bulk CSV asset import, auto-condition update on completed maintenance, 3-role district-scoped RBAC, runtime encrypted SMTP + queued email templates, and permanent audit logs).",
-      id: "Membangun aplikasi terpadu Laravel 13 + Inertia.js v2 + React 19 + TypeScript yang menggabungkan portal publik (peta choropleth GeoJSON 32 kecamatan dengan drill-down 3 tingkat Kecamatan → Desa → Aset, 4 grafik Chart.js, export CSV/JSON, serta formulir aspirasi warga dengan MapPicker GPS, CAPTCHA sesi, tiket otomatis ASP-YYYY-XXXX, masking privasi pelapor, dan riwayat tindak lanjut) dengan panel Admin BKAD (tren biaya maintenance 6 bulan, bulk import CSV, auto-update kondisi aset saat maintenance selesai, RBAC 3 peran berbasis wilayah, SMTP terenkripsi + antrean email, serta audit log permanen).",
+      en: "Built a demo portal using Laravel 13, Inertia.js, and React 19. Visitors can explore a 32-district map down to individual assets, view charts, and submit photo/GPS reports with a tracking ticket. Admins get bulk CSV import, maintenance tracking, 3-role regional access, and audit logs.",
+      id: "Saya membuat prototipe portal dengan Laravel 13, Inertia.js, dan React 19. Pengunjung bisa melihat peta 32 kecamatan sampai detail aset, grafik ringkas, dan kirim laporan berkoordinat GPS yang dapat nomor tiket. Admin bisa import CSV massal, catat perbaikan, atur akses 3 peran wilayah, dan pantau audit log.",
     },
     flowHeading: { en: "Architecture Flow", id: "Alur Arsitektur" },
     flows: [
@@ -813,8 +813,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Running a full Laravel 13 + Inertia React 19 application seamlessly both on local MySQL (Laragon) and as an always-live serverless preview on Vercel without breaking local config. Solved with isolated Vercel PHP bootstrap configuration that auto-migrates and seeds an ephemeral SQLite store on cold start while preserving MySQL + database queues for production deployments, paired with PHPUnit 11 unit/feature test coverage.",
-      id: "Menjalankan aplikasi penuh Laravel 13 + Inertia React 19 secara mulus baik di MySQL lokal (Laragon) maupun sebagai live preview serverless di Vercel tanpa mengganggu konfigurasi lokal. Diselesaikan lewat bootstrap preview Vercel terpisah yang otomatis menjalankan migrasi & seeder SQLite saat cold start sambil tetap mendukung MySQL + queue worker di produksi, dilengkapi pengujian PHPUnit 11.",
+      en: "Running a full Laravel + React app both on local MySQL and as a free serverless Vercel demo without breaking local settings. I added a separate Vercel bootstrap that auto-seeds an in-memory/tmp SQLite database on cold start, while keeping MySQL and queue workers intact for normal servers.",
+      id: "Menjalankan aplikasi Laravel + React ini di MySQL lokal sekaligus sebagai live demo serverless di Vercel tanpa merusak setting lokal. Saya buat bootstrap khusus Vercel yang otomatis migrasi dan isi data dummy SQLite di /tmp saat start, sedangkan MySQL dan queue tetap normal untuk server biasa.",
     },
     stack: {
       en: [
@@ -885,12 +885,12 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
     },
     liveUrl: "https://football-stats-cdhs.vercel.app/",
     problem: {
-      en: "A legacy 2021 procedural PHP & Bootstrap football site suffered from fragmented role tables (separate admin/editor/user tables with plaintext passwords), static content, and no structured pipeline for fetching cross-country matches, formations, or player statistics without hitting external API rate limits.",
-      id: "Aplikasi sepak bola PHP prosedural & Bootstrap lama (2021) memiliki tabel peran terpisah (admin/editor/user dengan password plaintext), konten statis, dan belum punya alur terstruktur untuk menarik data pertandingan lintas negara, formasi, maupun statistik pemain tanpa terkena batas rate-limit API eksternal.",
+      en: "My old 2021 college football website used plain PHP with separate login tables, unencrypted passwords, and static HTML pages. It had no real way to pull live matches, formations, or player stats across leagues.",
+      id: "Website sepak bola lama buatan saya tahun 2021 masih pakai PHP biasa dengan tabel login terpisah, password belum di-hash, dan halaman statis. Belum ada cara untuk menarik jadwal laga, formasi, atau statistik pemain lintas liga.",
     },
     built: {
-      en: "Re-architected from scratch into a service-layered Laravel 12 + Inertia.js v2 + React 19 + TypeScript + shadcn/ui platform syncing 5 leagues, 96 clubs, 3,055 player profiles, and 1,077 fixtures via a swappable FootballDataProvider contract. Features interactive visual Starting XI pitch formations, club formation history with W-D-L records, a cross-league Statistics Hub, and a unified policy-protected Admin Panel.",
-      id: "Dibangun ulang menjadi platform Laravel 12 + Inertia.js v2 + React 19 + TypeScript + shadcn/ui berlapis service yang menyinkronkan 5 liga, 96 klub, 3.055 profil pemain, dan 1.077 laga lewat kontrak FootballDataProvider yang mudah diganti. Dilengkapi visualisasi formasi Starting XI di lapangan, riwayat formasi klub dengan rekor M-S-K, Statistics Hub lintas liga, serta panel admin berbasis policy terpadu.",
+      en: "Rebuilt it into a modern Laravel 12 + React 19 + shadcn/ui portal syncing 5 leagues, 96 clubs, 3,055 players, and 1,077 matches. Users can inspect visual Starting XI lineups on a pitch, browse club formation history, compare league stats, and admins can manage fixtures, news, and data syncs.",
+      id: "Saya bangun ulang jadi portal Laravel 12 + React 19 + shadcn/ui yang menyimpan data 5 liga, 96 klub, 3.055 pemain, dan 1.077 pertandingan. Pengunjung bisa melihat formasi Starting XI langsung di visual lapangan, cek riwayat formasi klub, bandingkan statistik liga, dan admin bisa kelola jadwal, berita, serta sync data.",
     },
     flowHeading: {
       en: "Data Sync, Visual Pitch & Serverless Pipeline",
@@ -964,8 +964,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Fetching cross-country matches, formations, and 3,000+ player records without hitting external API rate limits or breaking on Vercel's read-only serverless filesystem. Solved with a sync-and-cache provider pattern that hydrates detailed lineups on demand into relational tables, paired with a custom Vercel PHP entrypoint (api/index.php) that redirects Laravel storage to /tmp and copies the synced SQLite snapshot on cold start—verified by 29 passing PHPUnit tests (87 assertions).",
-      id: "Menyajikan data pertandingan lintas negara, formasi, dan 3.000+ pemain tanpa terkena rate-limit API eksternal maupun gagal di filesystem read-only Vercel. Diselesaikan lewat pola sync-and-cache dengan hidrasi lineup on-demand ke tabel relasional, serta entrypoint Vercel PHP (api/index.php) yang mengarahkan storage Laravel ke /tmp dan menyalin snapshot SQLite tersinkronisasi saat cold start—terverifikasi 29 tes PHPUnit (87 assertions).",
+      en: "Calling external football APIs on every page visit would be slow and hit daily rate limits, and Vercel's filesystem is read-only. I stored synced data in local relational tables, fetched detailed lineups only when a match is opened, and booted a synced SQLite snapshot in /tmp on Vercel (verified with 29 PHPUnit tests).",
+      id: "Kalau memanggil API bola di tiap buka halaman pasti lambat dan kena batas kuota, ditambah Vercel punya filesystem read-only. Jadi data saya simpan dulu ke tabel database, lineup detail baru ditarik saat laga dibuka, dan di Vercel aplikasi menyalin snapshot SQLite ke /tmp (terverifikasi 29 tes PHPUnit).",
     },
     stack: {
       en: [
@@ -1038,12 +1038,12 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       id: "Demo portofolio hasil modernisasi proyek magang JMRB 2022, berjalan di Neon Postgres dengan data demo (bukan portal resmi produksi perusahaan).",
     },
     problem: {
-      en: "The original 2022 internship codebase ran on Laravel 9.19 / PHP 8.0 / Vite 3 with fat controllers, inline Blade styles, separate Admin/User login guards, unindexed tables, manual 10-row HTML tables, and manual text-only Zone/KM coordinate entry with no spatial validation.",
-      id: "Kode proyek magang 2022 berjalan di Laravel 9.19 / PHP 8.0 / Vite 3 dengan fat controller, inline CSS di Blade, login Admin/User terpisah, tabel tanpa indeks, tabel HTML manual (limit 10 baris), serta input manual Zona/KM tanpa validasi spasial.",
+      en: "My 2022 internship project was stuck on Laravel 9 with bloated controllers, inline styles, separate login pages for admins and tenants, and plain text inputs for highway zones and KM markers with no map check.",
+      id: "Proyek magang saya tahun 2022 masih pakai Laravel 9 dengan controller menumpuk, CSS inline di Blade, halaman login admin/tenant terpisah, dan input zona/KM tol manual tanpa peta sama sekali.",
     },
     built: {
-      en: "Upgraded end-to-end to Laravel 13.48 (PHP 8.3), Vite 8.4, Bootstrap 5.3, and Yajra DataTables v13 with 6 dedicated Service classes, 24 B-Tree database performance indexes, and highway-snapped Leaflet + OSRM Tol Purbaleunyi maps (88.5 km, Zones I–III). Added a Guest 40 m roadside proximity simulator, click-to-place Tenant ad submission, Admin status map, collapsible dual panels, monthly Survey Calendar, consolidated Negotiation/Payment history tabs, redesigned Chat/Forum, unified auto-guard Login, and DB-driven Mail Settings & Templates — deployed live on Vercel PHP + Neon Postgres.",
-      id: "Di-upgrade penuh ke Laravel 13.48 (PHP 8.3), Vite 8.4, Bootstrap 5.3, dan Yajra DataTables v13 dengan 6 kelas Service, 24 indeks B-Tree, serta peta Leaflet + OSRM yang menempel ke jalur Tol Purbaleunyi (88,5 km, Zona I–III). Dilengkapi simulator lokasi 40 m untuk tamu, peta klik-untuk-pasang bagi Tenant, peta status Admin, panel ganda collapsible, Kalender Survei bulanan, tab riwayat Negosiasi/Pembayaran, Chat & Forum baru, Login terpadu auto-guard, dan Pengaturan & Template Email berbasis database — live di Vercel PHP + Neon Postgres.",
+      en: "Upgraded it to Laravel 13.48 (PHP 8.3) and Vite 8 with clean Service classes, separate collapsible Admin and Tenant panels, and interactive Tol Purbaleunyi maps (88.5 km). Guests can test roadside ad spots with a 40 m distance check, tenants can click the map to book, and admins manage surveys, negotiations, payments, chat, forum, and SMTP templates.",
+      id: "Saya upgrade ke Laravel 13.48 (PHP 8.3) dan Vite 8 dengan Service class rapi, panel Admin dan Tenant terpisah yang bisa di-collapse, serta peta interaktif Tol Purbaleunyi (88,5 km). Tamu bisa simulasi titik iklan dengan cek jarak 40 m, tenant tinggal klik peta untuk pesan, dan admin kelola survei, negosiasi, pembayaran, chat, forum, sampai template email.",
     },
     flowHeading: {
       en: "Roadside Ad Placement & End-to-End Booking Flow",
@@ -1117,8 +1117,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       },
     },
     challenge: {
-      en: "Upgrading across four major Laravel versions (9 → 13) while migrating from local Laragon MySQL to serverless Vercel PHP + Neon Postgres (SSL, read-only filesystem, custom Neon env variable prefixes, and PostgreSQL port handling). Solved via clean Service Layer extraction, idempotent migrations + 24 composite/FK indexes, /tmp cache bootstrapping in api/index.php, and prefixed Neon DSN fallbacks in config/database.php.",
-      id: "Melakukan upgrade lintas 4 versi mayor Laravel (9 → 13) sekaligus migrasi dari MySQL lokal Laragon ke serverless Vercel PHP + Neon Postgres (SSL, filesystem read-only, prefix env var Neon, dan port PostgreSQL). Diselesaikan lewat pemisahan Service Layer, migrasi idempoten + 24 indeks komposit/FK, bootstrap cache /tmp di api/index.php, serta fallback DSN Neon di config/database.php.",
+      en: "Jumping 4 major Laravel versions (9 to 13) while moving from local MySQL to serverless Vercel + Neon Postgres (SSL, read-only disk, and custom Neon env names). I split business logic into 6 services, added 24 database indexes, routed Laravel cache to /tmp, and wired Postgres SSL fallbacks so local MySQL and cloud Neon both work smoothly.",
+      id: "Loncat 4 versi mayor Laravel (9 ke 13) sambil pindah dari MySQL lokal ke serverless Vercel + Neon Postgres (SSL, disk read-only, dan nama env khusus Neon). Logika saya pecah jadi 6 service, tambah 24 indeks database, arahkan cache ke /tmp, dan siapkan fallback koneksi Postgres SSL supaya jalan mulus di lokal maupun cloud.",
     },
     stack: {
       en: [

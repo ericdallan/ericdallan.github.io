@@ -16,8 +16,8 @@ export const ANALYST_PROJECTS: AnalystProject[] = [
     },
     category: { en: "Web Platform", id: "Web Platform" },
     description: {
-      en: "Designed a web platform to digitize ad slot booking — covering price negotiation, survey scheduling, and online payment previously handled manually via phone and email.",
-      id: "Merancang platform web untuk digitasi proses pemesanan slot iklan — mencakup negosiasi harga, penjadwalan survei, dan pembayaran online yang sebelumnya dilakukan manual via telepon dan email.",
+      en: "Designed a web platform to move highway ad slot bookings online, covering price negotiation, site survey scheduling, and payment tracking previously done via phone and email.",
+      id: "Merancang sistem web untuk memindahkan pemesanan slot iklan tol ke online, mulai dari negosiasi harga, jadwal survei lokasi, sampai pembayaran yang sebelumnya lewat telepon dan email.",
     },
     features: {
       en: [
@@ -51,8 +51,8 @@ export const ANALYST_PROJECTS: AnalystProject[] = [
     },
     category: { en: "E-Government", id: "E-Government" },
     description: {
-      en: "Digitized village administrative document services (residency letters, poverty certificates, etc.) to reduce queues at the village office and provide residents with real-time submission status tracking.",
-      id: "Digitasi layanan surat-menyurat desa (SKU, SKTM, dll.) untuk memangkas antrean di kantor desa dan memberikan pelacakan status pengajuan secara real-time kepada warga.",
+      en: "Moved village letter requests (domicile, business, and aid letters) online so residents don't have to queue at the village office and can check request status from home.",
+      id: "Membuat pengajuan surat desa (SKU, SKTM, dll.) bisa dilakukan online supaya warga tidak perlu antre lama di kantor desa dan bisa cek progres surat dari rumah.",
     },
     features: {
       en: [
@@ -85,8 +85,8 @@ export const ANALYST_PROJECTS: AnalystProject[] = [
     },
     category: { en: "E-Commerce", id: "E-Commerce" },
     description: {
-      en: "Designed a B2B e-commerce system to sell palm oil products online — including product catalog, order tracking, multi-payment, and a sales analytics dashboard.",
-      id: "Merancang sistem e-commerce B2B untuk menjual produk minyak sawit secara online — mencakup katalog produk, pelacakan pesanan, multi-metode pembayaran, dan dashboard analitik penjualan.",
+      en: "Designed a B2B online ordering system for palm oil products with a product catalog, order tracking, multiple payment options, and a sales summary dashboard.",
+      id: "Merancang aplikasi pemesanan online B2B untuk produk minyak sawit, lengkap dengan katalog, pelacakan pesanan, pilihan pembayaran, dan ringkasan penjualan.",
     },
     features: {
       en: [
@@ -121,8 +121,8 @@ export const ANALYST_PROJECTS: AnalystProject[] = [
     },
     category: { en: "Crowdsourcing", id: "Crowdsourcing" },
     description: {
-      en: "Designed a crowdsourcing platform to help Umrah pilgrims verify and compare travel agencies using Kemenag registry data. Built with Iterative Incremental methodology, focused on the Verification Module.",
-      id: "Merancang platform crowdsourcing untuk membantu calon jamaah Umrah memverifikasi dan membandingkan biro travel berdasarkan data Kemenag. Dikembangkan dengan metode Iterative Incremental, fokus pada Modul Verifikasi.",
+      en: "Designed a platform where Umrah pilgrims can verify licensed travel agencies against Ministry of Religious Affairs (Kemenag) data and compare packages. My focus was the Verification Module.",
+      id: "Merancang platform bagi calon jamaah untuk mengecek izin biro travel Umrah berdasarkan data Kemenag dan membandingkan paket. Fokus pengerjaan saya ada di Modul Verifikasi.",
     },
     features: {
       en: [

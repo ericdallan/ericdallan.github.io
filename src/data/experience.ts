@@ -17,14 +17,14 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     },
     highlights: {
       en: [
-        "Engineered background schedulers, automated IMAP email retrieval, issue escalation, multi-level approval workflows, and SAP material naming automation.",
-        "Built real-time KPI dashboards, Leaflet.js GPS tracking & trip anomaly maps in collaboration with Data Engineers, and comprehensive audit trails.",
-        "Delivered multi-entity SOP directories with watermarked signed-URL PDF previews, DVAC internal audit middleware, audit-ready Excel workflows, cross-domain portal refactoring, RBAC middleware, and 3-step email OTP recovery.",
+        "Built scheduled background jobs, automatic IMAP email ticket fetching, multi-step approval flows, and a 40-character SAP material naming tool.",
+        "Worked with Data Engineers to build real-time KPI dashboards and interactive Leaflet maps for tracking GPS delivery anomalies.",
+        "Created an internal SOP & Audit portal across 3 subsidiaries with watermarked PDF previews, automatic audit access re-approval (DVAC), RBAC, and email OTP login recovery.",
       ],
       id: [
-        "Membangun background scheduler, penarikan email IMAP otomatis, alur eskalasi isu & approval bertingkat, sampai tool standardisasi penamaan material SAP.",
-        "Membuat dashboard KPI real-time, peta tracking GPS & deteksi anomali driver pakai Leaflet.js bareng tim Data Engineer, lengkap dengan audit trail.",
-        "Mengembangkan direktori SOP multi-entitas dengan preview PDF ber-watermark, middleware audit DVAC, import/export Excel siap audit, refaktor navigasi lintas domain portal korporat & investor, middleware RBAC, serta reset password OTP 3 tahap.",
+        "Membuat job otomatis di background, penarik email tiket IMAP, alur persetujuan bertingkat, dan alat standardisasi penamaan material SAP (batas 40 karakter).",
+        "Bekerja bareng tim Data Engineer membangun dashboard KPI real-time dan peta Leaflet interaktif untuk memantau anomali pengiriman GPS.",
+        "Membangun portal SOP & Audit untuk 3 anak perusahaan dengan preview PDF ber-watermark, kontrol akses audit otomatis (DVAC), RBAC, dan reset password lewat email OTP.",
       ],
     },
     skills: [
@@ -67,14 +67,14 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     },
     highlights: {
       en: [
-        "Engineered a real-time POS → Accounting sync engine with DB-level pessimistic locking, Weighted Average Cost (WAC) inventory valuation, and a proprietary software licensing ecosystem (OTP 2FA generator + embedded verifier middleware).",
-        "Orchestrated 4 product modules (Basic, Full, Retail, Manufacturing), built a custom 6-layer PHP obfuscation engine, packaged Laravel apps into offline Windows installers (PHPExeDesktop + InnoSetup), and managed production, demo, and QA staging deployments.",
-        "Conducted on-site external audits to verify client accounting system implementations against SOP and applicable financial regulations.",
+        "Built an automatic POS-to-Accounting sync engine (with database row locking), Weighted Average Cost (WAC) stock calculation, and a per-device software licensing system.",
+        "Maintained 4 product editions from one codebase, built a 6-layer PHP code obfuscator, and packaged Laravel web apps into offline Windows installers (.exe).",
+        "Visited client offices as an external auditor to check that their accounting software setup matched SOPs and financial reporting rules.",
       ],
       id: [
-        "Membangun sync engine POS → Akuntansi secara real-time dengan DB locking, valuasi stok Weighted Average Cost (WAC), serta sistem lisensi software (generator OTP 2FA + middleware validasi di tiap aplikasi).",
-        "Mengelola 4 modul produk (Basic, Full, Retail, Manufacturing), membuat engine obfuscation PHP 6 lapis, mengemas aplikasi Laravel jadi installer Windows offline (PHPExeDesktop + InnoSetup), sekaligus menangani deployment produksi, demo, dan QA staging.",
-        "Melakukan audit eksternal langsung di lokasi klien untuk memastikan implementasi sistem akuntansi sesuai SOP dan standar keuangan yang berlaku.",
+        "Membuat mesin sinkronisasi otomatis dari Kasir (POS) ke jurnal Akuntansi dengan row locking, perhitungan stok rata-rata (WAC), dan sistem lisensi per perangkat.",
+        "Merawat 4 paket produk dari satu codebase, membuat obfuscator PHP 6 lapis, dan mengemas aplikasi web Laravel jadi installer Windows offline (.exe).",
+        "Turun langsung ke lokasi klien sebagai auditor eksternal untuk memastikan penggunaan sistem akuntansi sesuai SOP dan aturan laporan keuangan.",
       ],
     },
     skills: [

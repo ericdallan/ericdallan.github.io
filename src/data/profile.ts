@@ -35,12 +35,12 @@ export const PROFILE = {
   } satisfies LocalizedText,
   bioParagraphs: {
     en: [
-      "I engineer internal enterprise web applications — workflow automation, Leaflet.js logistics analytics, SAP master data governance, multi-entity SOP & DVAC audit platforms, and legacy IMAP ticketing pipelines.",
-      "Previously Full Stack Developer & External Auditor at PT. Integrasindo Multi Kreasi, building commercial accounting (inni Akun Digi) and POS (inni POS) systems from scratch with audit-grade data integrity.",
+      "I build internal web applications at PT Niramas Utama, from GPS delivery tracking maps and SAP material naming tools to SOP/audit portals and automated email ticketing.",
+      "Before this, I worked as a Full Stack Developer and External Auditor at PT. Integrasindo Multi Kreasi, building commercial accounting (inni Akun Digi) and cashier (inni POS) apps from scratch.",
     ],
     id: [
-      "Saya merancang dan membangun aplikasi web internal enterprise — mencakup otomasi workflow, analitik logistik Leaflet.js, standardisasi master data SAP, portal SOP & audit DVAC multi-entitas, hingga otomasi email IMAP.",
-      "Sebelumnya Full Stack Developer sekaligus Auditor Eksternal di PT. Integrasindo Multi Kreasi, membangun aplikasi akuntansi (inni Akun Digi) dan kasir (inni POS) dari nol dengan fokus integritas data.",
+      "Saya membangun aplikasi web internal di PT Niramas Utama, mulai dari peta tracking GPS pengiriman dan alat penamaan material SAP, sampai portal SOP/audit dan otomatisasi tiket email.",
+      "Sebelumnya saya bekerja sebagai Full Stack Developer sekaligus Auditor Eksternal di PT. Integrasindo Multi Kreasi, membangun aplikasi akuntansi (inni Akun Digi) dan kasir (inni POS) dari nol.",
     ],
   },
   primaryCta: {
@@ -88,8 +88,8 @@ export const QUICK_ENTRIES: QuickEntry[] = [
     title: { en: "Enterprise Systems", id: "Sistem Enterprise" },
     count: { en: "E1–E5", id: "E1–E5" },
     description: {
-      en: "Logistics anomaly & CAR compliance portal, Tabulator Gantt timeline, SAP naming governance, multi-entity SOP & DVAC audit, and IMAP automation.",
-      id: "Portal anomali logistik & CAR, live grid Gantt Tabulator, generator penamaan SAP, portal SOP & audit DVAC multi-entitas, serta otomasi IMAP.",
+      en: "5 internal systems built at PT Niramas Utama: GPS anomaly maps, project timeline Gantt, SAP naming tool, SOP/audit portal, and auto-IMAP ticketing.",
+      id: "5 sistem internal di PT Niramas Utama: peta anomali GPS, timeline Gantt, penamaan SAP, portal SOP/audit, dan penarik email tiket otomatis.",
     },
     actionLabel: { en: "Open Enterprise", id: "Buka Enterprise" },
     icon: Building2Icon,
@@ -99,8 +99,8 @@ export const QUICK_ENTRIES: QuickEntry[] = [
     title: { en: "Projects & Demos", id: "Proyek & Demo" },
     count: { en: "Demos + 8", id: "Demo + 8" },
     description: {
-      en: "Try Website Iklan JMRB (Tol Purbaleunyi simulator), Footballnesia, SIBKAT Cianjur, inni Akun Digi & inni POS live, plus 8 architecture deep-dives.",
-      id: "Coba langsung Website Iklan JMRB (simulator Tol Purbaleunyi), Footballnesia, SIBKAT Cianjur, inni Akun Digi & inni POS, plus 8 bedah arsitektur.",
+      en: "Try live web apps (Website Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS) and read 8 plain-language technical breakdowns.",
+      id: "Coba langsung aplikasi live (Website Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS) beserta 8 studi kasus teknisnya.",
     },
     actionLabel: { en: "Open Projects & Demos", id: "Buka Proyek & Demo" },
     icon: FolderKanbanIcon,
@@ -110,8 +110,8 @@ export const QUICK_ENTRIES: QuickEntry[] = [
     title: { en: "System Analyst", id: "Analis Sistem" },
     count: { en: "4 Docs", id: "4 Proyek" },
     description: {
-      en: "SDLC specifications, UML diagrams, ERDs, and Figma blueprints across digital ad booking, e-government, B2B e-commerce, and Umrah verification.",
-      id: "Spesifikasi SDLC, diagram UML, ERD, dan rancangan Figma untuk pemesanan iklan digital, layanan desa, e-commerce B2B, dan verifikasi travel Umrah.",
+      en: "System requirements, UML diagrams, database ERDs, and Figma UI mockups across 4 real projects.",
+      id: "Analisis kebutuhan sistem, diagram UML, desain database ERD, dan mockup Figma dari 4 proyek.",
     },
     actionLabel: { en: "Open Analyst", id: "Buka Analis" },
     icon: FileCode2Icon,
@@ -224,8 +224,8 @@ export const UI_COPY = {
       id: "Buka halaman, studi kasus, demo, atau ubah preferensi dengan cepat.",
     },
     placeholder: {
-      en: "Search pages, case studies (E1–E5, 01–06), demos, or actions…",
-      id: "Cari halaman, studi kasus (E1–E5, 01–06), demo, atau aksi…",
+      en: "Search pages, case studies (E1–E5, 01–08), demos, or actions…",
+      id: "Cari halaman, studi kasus (E1–E5, 01–08), demo, atau aksi…",
     },
     empty: { en: "No matching results.", id: "Tidak ada hasil yang cocok." },
     groups: {
@@ -344,34 +344,34 @@ export const UI_COPY = {
     },
   },
   commercialPage: {
-    title: { en: "Live Demos & Engineering Cases", id: "Demo Langsung & Studi Kasus" },
+    title: { en: "Live Demos & Case Studies", id: "Demo Langsung & Studi Kasus" },
     subtitle: {
-      en: "Live web apps (Website Iklan JMRB, Footballnesia, SIBKAT Cianjur) and commercial accounting/POS products (inni Akun Digi & inni POS) — try live demos or inspect 8 engineering cases.",
-      id: "Aplikasi web live (Website Iklan JMRB, Footballnesia, SIBKAT Cianjur) serta produk akuntansi & kasir komersial (inni Akun Digi & inni POS) — coba demo langsung atau bedah 8 studi kasus.",
+      en: "Try my live web apps and commercial products, or read how the backend works across 8 case studies.",
+      id: "Coba langsung aplikasi web dan produk komersial yang saya bangun, atau baca cara kerjanya di 8 studi kasus.",
     },
     demosTab: { en: "Live Demos & Products", id: "Demo & Produk" },
-    casesTab: { en: "Engineering Cases", id: "Studi Kasus" },
+    casesTab: { en: "Case Studies", id: "Studi Kasus" },
     casesCallout: {
-      en: "Inspect the architecture behind these live apps (Tol Purbaleunyi OSRM maps, Footballnesia sync & visual pitch, SIBKAT GIS, POS sync locking, WAC inventory, licensing, and desktop packaging).",
-      id: "Lihat arsitektur di balik aplikasi live ini (peta OSRM Tol Purbaleunyi, sync & pitch Footballnesia, GIS SIBKAT, sinkronisasi POS, stok WAC, lisensi, dan installer offline).",
+      en: "Curious how these apps work under the hood? Read all 8 case studies covering maps, data sync, inventory math, and licensing.",
+      id: "Penasaran gimana cara kerja di balik layar? Baca 8 studi kasus mulai dari peta, sinkronisasi data, hitung stok, sampai lisensi.",
     },
-    inspectCases: { en: "Open 8 engineering cases", id: "Buka 8 studi kasus teknis" },
+    inspectCases: { en: "Open 8 case studies", id: "Buka 8 studi kasus" },
   },
   analystPage: {
     title: { en: "System Analyst Portfolio", id: "Portofolio Analis Sistem" },
     subtitle: {
-      en: "Requirement analysis, UML modeling, ERD design, and Figma blueprints across 4 domains. Full artifacts are hosted in the Drive archive.",
-      id: "Riset kebutuhan, pemodelan UML, desain ERD, dan rancangan Figma di 4 domain bisnis. Seluruh dokumen tersedia di arsip Google Drive.",
+      en: "Requirements docs, UML diagrams, database ERDs, and Figma mockups from 4 projects. Full files are in Google Drive.",
+      id: "Dokumen kebutuhan sistem, diagram UML, desain ERD, dan mockup Figma dari 4 proyek. File lengkapnya ada di Google Drive.",
     },
     openArchive: { en: "Open Google Drive Archive", id: "Buka Arsip Google Drive" },
     scopeLabel: { en: "Scope", id: "Cakupan" },
-    deliverablesLabel: { en: "Artifacts", id: "Dokumen" },
+    deliverablesLabel: { en: "Deliverables", id: "Dokumen" },
   },
   contactPage: {
     title: { en: "Get in Touch", id: "Hubungi Saya" },
     subtitle: {
-      en: "Open to technical discussions, Full Stack roles, and enterprise systems engineering.",
-      id: "Terbuka untuk diskusi teknis, peluang Full Stack Web Developer, dan pengembangan sistem enterprise.",
+      en: "Open to Full Stack Developer roles, System Analyst work, or just chatting about web projects.",
+      id: "Terbuka untuk peluang Full Stack Developer, System Analyst, atau diskusi santai soal proyek web.",
     },
     copyEmail: { en: "Copy", id: "Salin" },
     copied: { en: "Copied", id: "Tersalin" },
