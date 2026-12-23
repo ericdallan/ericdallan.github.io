@@ -2,6 +2,7 @@ import * as React from "react"
 import { Link } from "react-router-dom"
 import {
   ArrowRightIcon,
+  BriefcaseIcon,
   Gamepad2Icon,
   KeyboardIcon,
   TrophyIcon,
@@ -9,7 +10,10 @@ import {
 
 import { AuditCatch } from "@/components/arcade/audit-catch"
 import { BugHopper } from "@/components/arcade/bug-hopper"
+import { DuckHunt } from "@/components/arcade/duck-hunt"
+import { HoopShot } from "@/components/arcade/hoop-shot"
 import { OpsDispatch } from "@/components/arcade/ops-dispatch"
+import { PenaltyKick } from "@/components/arcade/penalty-kick"
 import { PixelRpg } from "@/components/arcade/pixel-rpg"
 import { SapPrefixSprint } from "@/components/arcade/sap-prefix-sprint"
 import { TerminalSnake } from "@/components/arcade/terminal-snake"
@@ -28,7 +32,28 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useLanguage } from "@/context/language-context"
 import { UI_COPY } from "@/data/profile"
 
-type ArcadeTab = "dispatch" | "sap" | "audit" | "rpg" | "hopper" | "snake"
+type ArcadeCategory = "work" | "classic"
+
+type ArcadeTab =
+  | "dispatch"
+  | "sap"
+  | "audit"
+  | "penalty"
+  | "hoop"
+  | "duck"
+  | "rpg"
+  | "hopper"
+  | "snake"
+
+const WORK_TABS: ArcadeTab[] = ["dispatch", "sap", "audit"]
+const CLASSIC_TABS: ArcadeTab[] = [
+  "penalty",
+  "hoop",
+  "duck",
+  "rpg",
+  "hopper",
+  "snake",
+]
 
 interface GameGuide {
   title: { en: string; id: string }
@@ -206,22 +231,131 @@ const GAME_GUIDES: Record<ArcadeTab, GameGuide> = {
       ],
     },
   },
+  penalty: {
+    title: {
+      en: "Penalty & Free Kick Shootout",
+      id: "Adu Penalti & Tendangan Bebas",
+    },
+    summary: {
+      en: "Pick a corner to beat the diving goalkeeper, or switch to Free Kick mode and drag sideways to bend the ball around the 3-man wall.",
+      id: "Arahkan tendangan ke sudut gawang melewati kiper, atau pindah ke mode Tendangan Bebas dan geser samping untuk melengkungkan bola melewati pagar hidup.",
+    },
+    keys: ["Click / Tap", "Drag Sideways"],
+    keyNote: {
+      en: "Click/tap where you want to aim. Hold & drag left/right before releasing to add curve.",
+      id: "Klik/tap titik target di gawang. Tahan & geser kiri/kanan sebelum dilepas untuk efek lengkung.",
+    },
+    rules: {
+      en: [
+        "Top corner (Top Bins) = +3 pts · Normal goal = +2 pts",
+        "Free Kick mode adds +1 bonus per goal (watch the jumping wall!)",
+        "3 misses (saves, wall blocks, or off target) ends the shootout",
+      ],
+      id: [
+        "Pojok atas (Top Bins) = +3 poin · Gol biasa = +2 poin",
+        "Mode Tendangan Bebas bonus +1 tiap gol (waspadai pagar hidup!)",
+        "3 kali gagal (ditepis, kena pagar, atau meleset) permainan selesai",
+      ],
+    },
+    relatedCase: {
+      path: "/commercial/footballnesia",
+      label: {
+        en: "Inspect 07 Footballnesia Portal",
+        id: "Lihat 07 Portal Footballnesia",
+      },
+    },
+  },
+  hoop: {
+    title: { en: "Basketball Shootout", id: "Lempar Bola Basket" },
+    summary: {
+      en: "Pull back and aim along the dotted arc to sink shots before the 45-second buzzer. The hoop starts moving once you pass 6 points.",
+      id: "Tarik ke belakang dan arahkan garis bidik untuk memasukkan bola sebelum waktu 45 detik habis. Ring mulai bergerak setelah skor 6.",
+    },
+    keys: ["Drag", "Release"],
+    keyNote: {
+      en: "Click or touch and drag backward to aim, then release to shoot.",
+      id: "Klik atau sentuh lalu tarik ke belakang untuk membidik, lepas untuk melempar.",
+    },
+    rules: {
+      en: [
+        "Clean swish without touching the rim = +3 pts",
+        "Rim or backboard bucket = +2 pts (+1 bonus at 3+ streak)",
+        "45-second shot clock with saved high score",
+      ],
+      id: [
+        "Masuk bersih (swish) tanpa kena ring = +3 poin",
+        "Masuk kena ring/papan = +2 poin (bonus +1 saat streak 3+)",
+        "Waktu main 45 detik dengan skor terbaik tersimpan",
+      ],
+    },
+  },
+  duck: {
+    title: { en: "Duck Hunt Arcade", id: "Tembak Bebek Arcade" },
+    summary: {
+      en: "Classic arcade shooting gallery. Aim and shoot flying ducks before they escape the sky — watch out for fast golden ducks worth extra points.",
+      id: "Game tembak bebek klasik. Bidik dan tembak bebek terbang sebelum kabur ke atas — incar bebek emas cepat untuk poin ekstra.",
+    },
+    keys: ["Click / Tap", "R"],
+    keyNote: {
+      en: "Click or tap ducks to shoot. Press R to reload anytime (auto-reloads at 0).",
+      id: "Klik atau tap bebek untuk menembak. Tekan R untuk isi ulang (otomatis saat 0).",
+    },
+    rules: {
+      en: [
+        "Normal duck = +100 pts · Golden duck = +250 pts",
+        "Every 5 hits advances the wave with faster & dual ducks",
+        "3 lives — losing a duck that flies away costs 1 heart",
+      ],
+      id: [
+        "Bebek biasa = +100 poin · Bebek emas = +250 poin",
+        "Tiap 5 bebek masuk ronde baru dengan kecepatan lebih tinggi",
+        "3 nyawa — bebek yang kabur mengurangi 1 hati",
+      ],
+    },
+  },
 }
 
-const VALID_TABS: ArcadeTab[] = [
-  "dispatch",
-  "sap",
-  "audit",
-  "rpg",
-  "hopper",
-  "snake",
-]
+const VALID_TABS: ArcadeTab[] = [...WORK_TABS, ...CLASSIC_TABS]
 
 export function ArcadePage() {
   const { locale, t } = useLanguage()
+  const [category, setCategory] = React.useState<ArcadeCategory>("work")
   const [activeTab, setActiveTab] = React.useState<ArcadeTab>("dispatch")
   const copy = UI_COPY.arcadePage
   const guide = GAME_GUIDES[activeTab]
+
+  const handleCategoryChange = (nextCategory: ArcadeCategory) => {
+    setCategory(nextCategory)
+    const groupTabs = nextCategory === "work" ? WORK_TABS : CLASSIC_TABS
+    if (!groupTabs.includes(activeTab)) {
+      setActiveTab(groupTabs[0])
+    }
+  }
+
+  const visibleTabs = category === "work" ? WORK_TABS : CLASSIC_TABS
+
+  const getTabLabel = (tab: ArcadeTab) => {
+    switch (tab) {
+      case "dispatch":
+        return t(copy.dispatchTab)
+      case "sap":
+        return t(copy.sapTab)
+      case "audit":
+        return t(copy.auditTab)
+      case "penalty":
+        return t(copy.penaltyTab)
+      case "hoop":
+        return t(copy.hoopTab)
+      case "duck":
+        return t(copy.duckTab)
+      case "rpg":
+        return t(copy.rpgTab)
+      case "hopper":
+        return t(copy.hopperTab)
+      case "snake":
+        return t(copy.snakeTab)
+    }
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -230,6 +364,42 @@ export function ArcadePage() {
           {t(copy.title)}
         </h1>
         <p className="text-sm text-muted-foreground">{t(copy.subtitle)}</p>
+      </div>
+
+      {/* Category Switcher: Work Simulations (3) vs Classic Arcade (6) */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="inline-flex rounded-lg border bg-muted/40 p-1">
+          <button
+            type="button"
+            onClick={() => handleCategoryChange("work")}
+            className={
+              category === "work"
+                ? "inline-flex items-center gap-1.5 rounded-md bg-background px-3 py-1.5 text-xs font-medium text-foreground shadow-xs"
+                : "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            }
+          >
+            <BriefcaseIcon className="size-3.5 text-brand" />
+            <span>{t(copy.workGroupTab)}</span>
+            <Badge variant="secondary" className="h-4 px-1.5 font-mono text-[10px]">
+              {WORK_TABS.length}
+            </Badge>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleCategoryChange("classic")}
+            className={
+              category === "classic"
+                ? "inline-flex items-center gap-1.5 rounded-md bg-background px-3 py-1.5 text-xs font-medium text-foreground shadow-xs"
+                : "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            }
+          >
+            <Gamepad2Icon className="size-3.5 text-brand" />
+            <span>{t(copy.classicGroupTab)}</span>
+            <Badge variant="secondary" className="h-4 px-1.5 font-mono text-[10px]">
+              {CLASSIC_TABS.length}
+            </Badge>
+          </button>
+        </div>
       </div>
 
       <Tabs
@@ -242,24 +412,11 @@ export function ArcadePage() {
         className="flex flex-col gap-4"
       >
         <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1 sm:w-fit">
-          <TabsTrigger value="dispatch" className="px-3 py-1.5">
-            {t(copy.dispatchTab)}
-          </TabsTrigger>
-          <TabsTrigger value="sap" className="px-3 py-1.5">
-            {t(copy.sapTab)}
-          </TabsTrigger>
-          <TabsTrigger value="audit" className="px-3 py-1.5">
-            {t(copy.auditTab)}
-          </TabsTrigger>
-          <TabsTrigger value="rpg" className="px-3 py-1.5">
-            {t(copy.rpgTab)}
-          </TabsTrigger>
-          <TabsTrigger value="hopper" className="px-3 py-1.5">
-            {t(copy.hopperTab)}
-          </TabsTrigger>
-          <TabsTrigger value="snake" className="px-3 py-1.5">
-            {t(copy.snakeTab)}
-          </TabsTrigger>
+          {visibleTabs.map((tab) => (
+            <TabsTrigger key={tab} value={tab} className="px-3 py-1.5">
+              {getTabLabel(tab)}
+            </TabsTrigger>
+          ))}
         </TabsList>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
@@ -289,6 +446,15 @@ export function ArcadePage() {
               </TabsContent>
               <TabsContent value="audit" className="mt-0">
                 <AuditCatch />
+              </TabsContent>
+              <TabsContent value="penalty" className="mt-0">
+                <PenaltyKick />
+              </TabsContent>
+              <TabsContent value="hoop" className="mt-0">
+                <HoopShot />
+              </TabsContent>
+              <TabsContent value="duck" className="mt-0">
+                <DuckHunt />
               </TabsContent>
               <TabsContent value="rpg" className="mt-0">
                 <PixelRpg />

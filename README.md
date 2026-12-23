@@ -9,7 +9,7 @@ Interactive multi-page technical portfolio built with React, TypeScript, Vite, T
 - `/enterprise` & `/enterprise/:slug` — 5 NDA-safe PT Niramas Utama enterprise case studies (`E1`–`E5`) + interactive **CAR Workflow Simulator** on `E1`
 - `/commercial` & `/commercial/:slug` — Live demos (**Website Iklan JMRB**, **Footballnesia**, **SIBKAT Cianjur GIS Portal**, `inni Akun Digi`, `inni POS`) & 8 architecture case studies (`01`–`08`) + interactive **POS Sync Lock Simulator** on `01`
 - `/analyst` — System analysis, UML/ERD & Figma blueprints
-- `/arcade` — 6 interactive minigames (`Ops Dispatch`, `SAP 40-Char`, `Audit Catch`, `Pixel RPG`, `Bug Hopper`, `Snake`)
+- `/arcade` — 9 interactive minigames split into **Work Simulations** (`Ops Dispatch`, `SAP 40-Char`, `Audit Catch`) and **Classic Arcade** (`Penalty / Free Kick`, `Basketball`, `Duck Hunt`, `Pixel RPG`, `Bug Hopper`, `Snake`)
 - `/contact` — Direct channels with one-click email copy
 
 Includes `EN`/`ID` bilingual switching, Dark/Light themes, `Ctrl+K` Command Palette, persistent Lo-Fi & YouTube playlist player, and ATS A4 PDF printing.
