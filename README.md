@@ -7,7 +7,7 @@ Interactive multi-page technical portfolio built with React, TypeScript, Vite, T
 - `/` — Overview (role summary, career spec strip, quick entry cards, 1-click **Print / PDF CV**)
 - `/experience` — LinkedIn-verified work history & technical stack
 - `/enterprise` & `/enterprise/:slug` — 5 NDA-safe PT Niramas Utama enterprise case studies (`E1`–`E5`) + interactive **CAR Workflow Simulator** on `E1`
-- `/commercial` & `/commercial/:slug` — Live demos (**Website Iklan JMRB**, **Footballnesia**, **SIBKAT Cianjur GIS Portal**, `inni Akun Digi`, `inni POS`) & 8 architecture case studies (`01`–`08`) + interactive **POS Sync Lock Simulator** on `01`
+- `/commercial` & `/commercial/:slug` — Live demos (**Sistem Keuangan Keluarga**, **Website Iklan JMRB**, **Footballnesia**, **SIBKAT Cianjur GIS Portal**, `inni Akun Digi`, `inni POS`) & 9 architecture case studies (`01`–`09`) + interactive **POS Sync Lock Simulator** on `01`
 - `/analyst` — System analysis, UML/ERD & Figma blueprints
 - `/arcade` — 10 interactive minigames split into **Work Simulations** (`Ops Dispatch`, `SAP 40-Char`, `Audit Catch`) and **Classic Arcade** (`Penalty / Free Kick`, `Goalkeeper POV`, `Basketball`, `Duck Hunt`, `Pixel RPG`, `Bug Hopper`, `Snake`)
 - `/contact` — Direct channels with one-click email copy

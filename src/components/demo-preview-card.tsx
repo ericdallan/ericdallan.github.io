@@ -31,6 +31,53 @@ function BrowserChrome({
   )
 }
 
+function FamilyFinanceVisual() {
+  const months = [38, 56, 48, 72, 64, 86]
+  return (
+    <div className="grid size-full grid-cols-12 gap-1.5">
+      <div className="col-span-8 flex flex-col justify-between gap-1.5">
+        <div className="flex items-center justify-between rounded border border-brand-border/70 bg-brand-soft/45 px-1.5 py-1 font-mono text-[8px]">
+          <span className="font-semibold text-foreground">APPROVAL FLOW</span>
+          <span className="font-bold text-brand">LOCKED ✓</span>
+        </div>
+        <div className="flex flex-1 items-end gap-1 rounded border border-border/80 bg-muted/25 px-1.5 pt-2 pb-1">
+          {months.map((h, i) => (
+            <div key={i} className="flex flex-1 flex-col items-center">
+              <div
+                style={{ height: `${h}%` }}
+                className={cn(
+                  "w-full rounded-t-xs",
+                  i === months.length - 1 ? "bg-brand" : "bg-brand/45"
+                )}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="col-span-4 flex flex-col justify-between gap-1">
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">EXPORT</div>
+          <div className="font-mono text-[9px] font-bold text-foreground">
+            Excel Pivot
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">RECEIPTS</div>
+          <div className="font-mono text-[9px] font-semibold text-brand">
+            Private Disk
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">PHPUNIT</div>
+          <div className="font-mono text-[9px] font-semibold text-foreground">
+            18 Passed
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function JmrbCorridorVisual() {
   return (
     <div className="grid size-full grid-cols-12 gap-1.5">
@@ -345,7 +392,9 @@ export function DemoPreviewCard({
   return (
     <div className={cn("w-full shrink-0 md:w-56 lg:w-64", className)}>
       <BrowserChrome urlLabel={urlLabel}>
-        {demoId === "website-iklan-jmrb" ? (
+        {demoId === "sistem-keuangan-keluarga" ? (
+          <FamilyFinanceVisual />
+        ) : demoId === "website-iklan-jmrb" ? (
           <JmrbCorridorVisual />
         ) : demoId === "footballnesia" ? (
           <FootballnesiaVisual />

@@ -2,6 +2,54 @@ import type { CaseStudy, LiveDemoItem } from "@/types/portfolio"
 
 export const LIVE_DEMOS: LiveDemoItem[] = [
   {
+    id: "sistem-keuangan-keluarga",
+    tag: { en: "Laravel 13 · Livewire 3", id: "Laravel 13 · Livewire 3" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "Technical Interview · PT Niramas Utama",
+        id: "Tes Teknis · PT Niramas Utama",
+      },
+    },
+    title: {
+      en: "Sistem Keuangan Keluarga — Family Finance & Approval Portal",
+      id: "Sistem Keuangan Keluarga — Keuangan & Approval Workflow",
+    },
+    description: {
+      en: "Family finance management app built with Laravel 13, Livewire 3, and Bootstrap 5. Handles income, expenses with private receipt uploads, fund request approvals, multi-sheet Excel pivot exports, and live PDF preview.",
+      id: "Aplikasi manajemen keuangan keluarga dengan Laravel 13, Livewire 3, dan Bootstrap 5. Mengelola pemasukan, pengeluaran ber-struk privat, persetujuan pengajuan dana, export Excel Pivot multi-sheet, dan preview PDF langsung.",
+    },
+    disclaimer: {
+      en: "Note: Built as a Full Stack Developer technical interview project for PT Niramas Utama and hosted in Vercel demo mode with sample data — not an official company system.",
+      id: "Catatan: Dibuat sebagai proyek tes teknis Full Stack Developer untuk PT Niramas Utama dan berjalan dalam mode demo (data simulasi di Vercel) — bukan sistem resmi perusahaan.",
+    },
+    features: {
+      en: [
+        "Approval Lock (lockForUpdate)",
+        "Private Receipt Storage",
+        "Multi-Sheet Excel Pivot",
+        "Live PDF Modal Preview",
+        "Role-Based User Guide",
+        "18 Passing PHPUnit Tests",
+      ],
+      id: [
+        "Approval Aman (lockForUpdate)",
+        "Struk di Private Storage",
+        "Export Excel Pivot Multi-Sheet",
+        "Preview PDF Langsung",
+        "User Guide per Role + PDF",
+        "18 Tes PHPUnit Lulus",
+      ],
+    },
+    href: "https://sistem-keuangan-keluarga-alpha.vercel.app/",
+    urlLabel: {
+      en: "sistem-keuangan-keluarga-alpha.vercel.app",
+      id: "sistem-keuangan-keluarga-alpha.vercel.app",
+    },
+    ctaLabel: { en: "Open live demo", id: "Buka demo langsung" },
+  },
+  {
     id: "website-iklan-jmrb",
     tag: { en: "Laravel 13 · Neon PG", id: "Laravel 13 · Neon PG" },
     experienceRef: {
@@ -1298,6 +1346,167 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
         label: {
           en: "4-major-version upgrade live on Vercel + Neon",
           id: "Upgrade 4 versi mayor live di Vercel + Neon",
+        },
+      },
+    ],
+  },
+  {
+    slug: "sistem-keuangan-keluarga",
+    code: "09",
+    tabLabel: {
+      en: "Family Finance",
+      id: "Keuangan Keluarga",
+    },
+    category: {
+      en: "Approval Workflow & Reporting · Livewire 3",
+      id: "Approval Workflow & Pelaporan · Livewire 3",
+    },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "Technical Interview · PT Niramas Utama",
+        id: "Tes Teknis · PT Niramas Utama",
+      },
+    },
+    title: {
+      en: "Sistem Keuangan Keluarga — Role-Based Finance & Approval System",
+      id: "Sistem Keuangan Keluarga — Manajemen Keuangan & Approval",
+    },
+    scopeBadge: {
+      en: "Laravel 13 · Livewire 3 · 18 Tests",
+      id: "Laravel 13 · Livewire 3 · 18 Tes",
+    },
+    liveUrl: "https://sistem-keuangan-keluarga-alpha.vercel.app/",
+    disclaimer: {
+      en: "Built as a Full Stack Developer technical interview project for PT Niramas Utama and deployed in Vercel demo mode (ephemeral SQLite sample data) — not an official corporate system.",
+      id: "Dibuat sebagai proyek tes teknis Full Stack Developer untuk PT Niramas Utama dan dijalankan dalam mode demo di Vercel (data simulasi SQLite) — bukan sistem resmi perusahaan.",
+    },
+    problem: {
+      en: "Managing family budgets across multiple members often gets messy when spending receipts are scattered, fund requests aren't approved in one place, and monthly summaries have to be calculated by hand in spreadsheets.",
+      id: "Mengatur keuangan keluarga bareng beberapa anggota sering berantakan saat bukti belanja tercecer, pengajuan dana tidak tercatat rapi, dan rekap bulanan masih harus dihitung manual di Excel.",
+    },
+    built: {
+      en: "Built a Laravel 13 + Livewire 3 web app with separate roles (Admin/Husband, Wife, Children) and a clean 11-service layer. Family members can log expenses with private receipt uploads and request funds; when Admin approves a request, it automatically creates an income entry and notifies the requester. Includes tabbed reports, multi-sheet Excel Pivot exports with live formulas, DomPDF modal previews, and role-based PDF user guides.",
+      id: "Saya membuat web app Laravel 13 + Livewire 3 dengan peran terpisah (Admin/Suami, Istri, Anak) dan 11 kelas Service yang rapi. Anggota keluarga bisa catat pengeluaran beserta struk privat dan ajukan dana; begitu Admin menyetujui, sistem otomatis mencatat pemasukan dan mengirim notifikasi. Dilengkapi laporan bertab, export Excel Pivot multi-sheet berumus aktif, preview PDF di modal, serta panduan pengguna PDF per peran.",
+    },
+    flowHeading: {
+      en: "Approval Workflow & Reporting Pipeline",
+      id: "Alur Approval & Pelaporan",
+    },
+    flows: [
+      {
+        label: {
+          en: "Safe Approval & Private Evidence Flow",
+          id: "Alur Approval Aman & Struk Privat",
+        },
+        steps: {
+          en: [
+            "User Request / Expense",
+            "Private Disk + Policy",
+            "Admin Approve (lockForUpdate)",
+            "Auto-Create Income",
+            "Polymorphic Notification",
+          ],
+          id: [
+            "Pengajuan / Pengeluaran",
+            "Private Storage + Policy",
+            "Approve Admin (lockForUpdate)",
+            "Auto-Catat Pemasukan",
+            "Notifikasi Polymorphic",
+          ],
+        },
+      },
+      {
+        label: {
+          en: "Reporting, Pivot Export & Serverless Demo",
+          id: "Laporan, Export Pivot & Demo Vercel",
+        },
+        steps: {
+          en: [
+            "Composite DB Indexes",
+            "Cached 12-Mo Chart",
+            "Multi-Sheet Excel Pivot",
+            "DomPDF Live Preview",
+            "18 PHPUnit Tests",
+          ],
+          id: [
+            "Composite Index DB",
+            "Cache Grafik 12 Bulan",
+            "Excel Pivot Multi-Sheet",
+            "Preview Modal DomPDF",
+            "18 Tes PHPUnit",
+          ],
+        },
+      },
+    ],
+    extraSection: {
+      label: { en: "Key Capabilities", id: "Fitur Utama" },
+      items: {
+        en: [
+          "RBAC Policies (Admin, Wife, Children)",
+          "Double-Approval Lock (DB::transaction + lockForUpdate)",
+          "Private Receipt Storage + ExpensePolicy",
+          "Multi-Sheet Excel Pivot (=SUM & Ratios)",
+          "DomPDF Reports with In-App Modal Preview",
+          "Interactive Role-Based User Guide + PDF",
+        ],
+        id: [
+          "RBAC Policy (Admin, Istri, Anak)",
+          "Anti Double-Approve (DB::transaction + lockForUpdate)",
+          "Struk di Private Storage + ExpensePolicy",
+          "Export Excel Pivot Multi-Sheet (=SUM & Rasio)",
+          "Laporan DomPDF dengan Modal Preview",
+          "User Guide Interaktif per Role + Download PDF",
+        ],
+      },
+    },
+    challenge: {
+      en: "Two main challenges: preventing double-approval if an admin clicks approve twice quickly, and keeping uploaded receipt files private instead of publicly accessible by URL. I wrapped approvals in DB::transaction() with lockForUpdate() for strict idempotency, stored receipts on Laravel's private local disk behind ExpensePolicy, and covered the entire flow with 18 PHPUnit 12 feature tests.",
+      id: "Dua tantangan utama: mencegah double-approval saat admin klik setuju dua kali bersamaan, dan menjaga file struk belanja tetap privat agar tidak bisa dibuka sembarang orang lewat URL. Saya bungkus proses approval dalam DB::transaction() + lockForUpdate(), simpan struk di private storage di balik ExpensePolicy, dan verifikasi seluruh alur lewat 18 tes PHPUnit 12.",
+    },
+    stack: {
+      en: [
+        "PHP 8.3 / Laravel 13",
+        "Livewire 3",
+        "Bootstrap 5 / DataTables 2",
+        "Chart.js",
+        "Maatwebsite Excel (Pivot)",
+        "DomPDF",
+        "MySQL / SQLite",
+        "PHPUnit 12",
+      ],
+      id: [
+        "PHP 8.3 / Laravel 13",
+        "Livewire 3",
+        "Bootstrap 5 / DataTables 2",
+        "Chart.js",
+        "Maatwebsite Excel (Pivot)",
+        "DomPDF",
+        "MySQL / SQLite",
+        "PHPUnit 12",
+      ],
+    },
+    metrics: [
+      {
+        value: { en: "18 Tests", id: "18 Tes" },
+        label: {
+          en: "PHPUnit 12 suite (locks, policies, pivot & PDF)",
+          id: "Suite PHPUnit 12 (locking, policy, pivot & PDF)",
+        },
+      },
+      {
+        value: { en: "11 Services", id: "11 Service" },
+        label: {
+          en: "Clean service layer + PHP 8.3 Backed Enums",
+          id: "Service layer terpisah + Backed Enum PHP 8.3",
+        },
+      },
+      {
+        value: { en: "Private", id: "Privat" },
+        label: {
+          en: "Policy-guarded receipt storage & UUID routes",
+          id: "Penyimpanan struk ber-Policy & route UUID",
         },
       },
     ],

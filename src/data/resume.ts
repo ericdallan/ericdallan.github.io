@@ -371,6 +371,16 @@ export const RESUME_DATA = {
   ] as ResumeExperienceEntry[],
   featuredProjects: [
     {
+      name: "Sistem Keuangan Keluarga — Family Finance & Approval Portal (Technical Interview Demo)",
+      url: "https://sistem-keuangan-keluarga-alpha.vercel.app/",
+      urlLabel: "sistem-keuangan-keluarga-alpha.vercel.app",
+      stack: "Laravel 13, PHP 8.3, Livewire 3, Bootstrap 5, DataTables 2, Maatwebsite Excel (Pivot), DomPDF, PHPUnit 12",
+      summary: {
+        en: "Built as a Full Stack Developer technical interview project for PT Niramas Utama (hosted in Vercel demo mode with sample data): features RBAC policies, double-approval locking (DB::transaction + lockForUpdate), automatic income recording on approval, policy-guarded private receipt storage, multi-sheet Excel Pivot exports with live formulas, DomPDF modal previews, and 18 passing PHPUnit 12 tests.",
+        id: "Dibuat sebagai proyek tes teknis Full Stack Developer untuk PT Niramas Utama (berjalan dalam mode demo di Vercel dengan data simulasi): mencakup RBAC policy, anti double-approval (DB::transaction + lockForUpdate), pencatatan pemasukan otomatis, penyimpanan struk privat ber-Policy, export Excel Pivot multi-sheet berumus aktif, preview modal DomPDF, dan 18 tes PHPUnit 12.",
+      } satisfies LocalizedText,
+    },
+    {
       name: "Website Iklan JMRB — Tol Purbaleunyi Ad Portal & Roadside Simulator (Demo)",
       url: "https://website-iklan-jmrb.vercel.app/",
       urlLabel: "website-iklan-jmrb.vercel.app",
