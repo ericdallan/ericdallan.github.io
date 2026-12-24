@@ -31,6 +31,53 @@ function BrowserChrome({
   )
 }
 
+function SmartPosHybridVisual() {
+  return (
+    <div className="grid size-full grid-cols-12 gap-1.5">
+      <div className="col-span-7 flex flex-col justify-between gap-1 rounded border border-border/80 bg-card p-1.5">
+        <div className="flex items-center justify-between font-mono text-[7px] text-muted-foreground">
+          <span>HYBRID INVOICE</span>
+          <span className="text-brand">2-IN-1</span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <div className="flex justify-between font-mono text-[8px]">
+            <span className="truncate text-foreground">Retail · Beras 5kg</span>
+            <span className="text-brand">+Profit</span>
+          </div>
+          <div className="flex justify-between font-mono text-[8px]">
+            <span className="truncate text-foreground">PPOB · BRILink</span>
+            <span className="text-brand">+Admin Fee</span>
+          </div>
+        </div>
+        <div className="flex items-center justify-between border-t border-border/70 pt-1 font-mono text-[8px] font-bold">
+          <span>NET PROFIT</span>
+          <span className="text-brand">SYNCED ✓</span>
+        </div>
+      </div>
+      <div className="col-span-5 flex flex-col justify-between gap-1">
+        <div className="rounded border border-brand-border/70 bg-brand-soft/45 px-1.5 py-1">
+          <div className="font-mono text-[7px] text-brand">DEPOSITS</div>
+          <div className="font-mono text-[9px] font-bold text-foreground">
+            Auto Cut
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">ALERTS</div>
+          <div className="font-mono text-[9px] font-semibold text-foreground">
+            Auto Email
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">ROLES</div>
+          <div className="font-mono text-[8px] font-semibold text-muted-foreground">
+            Owner·Kasir
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function FamilyFinanceVisual() {
   const months = [38, 56, 48, 72, 64, 86]
   return (
@@ -392,7 +439,9 @@ export function DemoPreviewCard({
   return (
     <div className={cn("w-full shrink-0 md:w-56 lg:w-64", className)}>
       <BrowserChrome urlLabel={urlLabel}>
-        {demoId === "sistem-keuangan-keluarga" ? (
+        {demoId === "smartpos-hybrid" ? (
+          <SmartPosHybridVisual />
+        ) : demoId === "sistem-keuangan-keluarga" ? (
           <FamilyFinanceVisual />
         ) : demoId === "website-iklan-jmrb" ? (
           <JmrbCorridorVisual />

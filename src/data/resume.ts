@@ -371,6 +371,16 @@ export const RESUME_DATA = {
   ] as ResumeExperienceEntry[],
   featuredProjects: [
     {
+      name: "SmartPOS Hybrid — Retail & PPOB Agency Cashier (Demo)",
+      url: "https://kelontong-wandi.vercel.app/",
+      urlLabel: "kelontong-wandi.vercel.app",
+      stack: "Laravel 13, PHP 8.3, Tailwind CSS 4, Alpine.js, Yajra DataTables v13, MySQL/SQLite, Vercel PHP",
+      summary: {
+        en: "Hybrid POS and P&L app for grocery stores with PPOB/agency services (developed under PT. Integrasindo Multi Kreasi, hosted in Vercel demo mode): combines retail items and agency transactions in one invoice, separates retail profit from agency admin fees, tracks 3 expense types, and sends automatic owner email alerts on low stock, critical deposits, or large expenses.",
+        id: "Aplikasi kasir dan laba rugi hybrid untuk toko kelontong dengan layanan PPOB/agen (dikembangkan di PT. Integrasindo Multi Kreasi, berjalan dalam mode demo Vercel): menggabungkan transaksi retail dan jasa agen dalam 1 struk, memisahkan laba retail dari komisi admin agen, mencatat 3 tipe pengeluaran, serta mengirim alert email otomatis ke Owner saat stok minim, deposit kritis, atau pengeluaran besar.",
+      } satisfies LocalizedText,
+    },
+    {
       name: "Sistem Keuangan Keluarga — Family Finance & Approval Portal (Technical Interview Demo)",
       url: "https://sistem-keuangan-keluarga-alpha.vercel.app/",
       urlLabel: "sistem-keuangan-keluarga-alpha.vercel.app",

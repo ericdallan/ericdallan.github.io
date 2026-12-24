@@ -36,7 +36,7 @@ export const NAV_ITEMS: NavItem[] = [
     id: "commercial",
     path: "/commercial",
     label: { en: "Projects & Demos", id: "Proyek & Demo" },
-    meta: { en: "Demos + 9", id: "Demo + 9" },
+    meta: { en: "Demos + 10", id: "Demo + 10" },
     icon: FolderKanbanIcon,
   },
   {

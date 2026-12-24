@@ -21,6 +21,7 @@ import { UI_COPY } from "@/data/profile"
 type DemoFilter = "all" | "work" | "personal"
 
 const DEMO_TO_CASE_SLUG: Record<string, string> = {
+  "smartpos-hybrid": "smartpos-hybrid",
   "sistem-keuangan-keluarga": "sistem-keuangan-keluarga",
   "website-iklan-jmrb": "website-iklan-jmrb",
   footballnesia: "footballnesia",

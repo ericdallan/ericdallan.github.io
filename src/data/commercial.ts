@@ -2,6 +2,54 @@ import type { CaseStudy, LiveDemoItem } from "@/types/portfolio"
 
 export const LIVE_DEMOS: LiveDemoItem[] = [
   {
+    id: "smartpos-hybrid",
+    tag: { en: "Retail + PPOB · Laravel 13", id: "Retail + PPOB · Laravel 13" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "Work · PT. Integrasindo Multi Kreasi",
+        id: "Pengalaman · PT. Integrasindo Multi Kreasi",
+      },
+    },
+    title: {
+      en: "SmartPOS Hybrid — Retail & PPOB Agency Cashier",
+      id: "SmartPOS Hybrid — Kasir Toko Kelontong & Agen PPOB",
+    },
+    description: {
+      en: "Hybrid POS and profit-tracking app for grocery stores that also sell PPOB, bank transfers, and courier services. Separates retail gross profit from agency admin fees in one invoice, with automatic stock/deposit alerts.",
+      id: "Aplikasi kasir dan laba rugi untuk toko kelontong yang juga melayani PPOB, transfer bank, dan ekspedisi. Memisahkan laba barang retail dengan komisi jasa agen dalam satu struk, plus alert stok & deposit otomatis.",
+    },
+    disclaimer: {
+      en: "Note: Hybrid Retail + PPOB POS developed under PT. Integrasindo Multi Kreasi. Hosted in Vercel demo mode with sample store data (resets on cold start).",
+      id: "Catatan: Aplikasi kasir Retail + PPOB yang dikembangkan di PT. Integrasindo Multi Kreasi. Berjalan dalam mode demo di Vercel dengan data toko simulasi (reset saat cold start).",
+    },
+    features: {
+      en: [
+        "Dual Retail + PPOB Cart",
+        "Auto Stock & Deposit Deduction",
+        "Hybrid P&L Consolidation",
+        "3-Type Store Expenses",
+        "Owner Auto-Email Alerts",
+        "Owner / Admin / Cashier RBAC",
+      ],
+      id: [
+        "Keranjang Ganda Retail + PPOB",
+        "Potong Stok & Deposit Otomatis",
+        "Laporan Laba Rugi Hybrid",
+        "3 Tipe Pengeluaran Toko",
+        "Alert Email Otomatis ke Owner",
+        "RBAC Owner / Admin / Kasir",
+      ],
+    },
+    href: "https://kelontong-wandi.vercel.app/",
+    urlLabel: {
+      en: "kelontong-wandi.vercel.app",
+      id: "kelontong-wandi.vercel.app",
+    },
+    ctaLabel: { en: "Open live demo", id: "Buka demo langsung" },
+  },
+  {
     id: "sistem-keuangan-keluarga",
     tag: { en: "Laravel 13 · Livewire 3", id: "Laravel 13 · Livewire 3" },
     experienceRef: {
@@ -1507,6 +1555,163 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
         label: {
           en: "Policy-guarded receipt storage & UUID routes",
           id: "Penyimpanan struk ber-Policy & route UUID",
+        },
+      },
+    ],
+  },
+  {
+    slug: "smartpos-hybrid",
+    code: "10",
+    tabLabel: {
+      en: "SmartPOS Hybrid",
+      id: "SmartPOS Hybrid",
+    },
+    category: {
+      en: "Hybrid Retail + PPOB Cashier & Accounting",
+      id: "Kasir & Akuntansi Hybrid Retail + PPOB",
+    },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "PT. Integrasindo Multi Kreasi",
+        id: "PT. Integrasindo Multi Kreasi",
+      },
+    },
+    title: {
+      en: "SmartPOS Hybrid — Grocery Retail & PPOB Agency POS System",
+      id: "SmartPOS Hybrid — Sistem Kasir Kelontong & Keagenan PPOB",
+    },
+    scopeBadge: {
+      en: "Laravel 13 · Tailwind 4 · Live on Vercel",
+      id: "Laravel 13 · Tailwind 4 · Live di Vercel",
+    },
+    liveUrl: "https://kelontong-wandi.vercel.app/",
+    disclaimer: {
+      en: "Developed under PT. Integrasindo Multi Kreasi. The live Vercel demo runs on sample store data (ephemeral SQLite fallback) for evaluation purposes.",
+      id: "Dikembangkan di PT. Integrasindo Multi Kreasi. Demo live di Vercel menggunakan data toko simulasi (SQLite sementara) untuk keperluan uji coba.",
+    },
+    problem: {
+      en: "Neighborhood grocery stores that also act as PPOB/bank transfer agents struggle with standard POS apps because customer transfer principals get mixed up with store revenue, making daily cash drawer and real profit calculations wrong.",
+      id: "Toko kelontong yang merangkap agen PPOB/transfer bank sering kesulitan pakai kasir biasa karena uang pokok transfer pelanggan tercampur dengan omzet toko, sehingga hitungan uang laci dan laba bersih jadi meleset.",
+    },
+    built: {
+      en: "Built a Laravel 13 + Tailwind 4 + Alpine.js hybrid POS that handles both physical retail goods and agency/PPOB services in one invoice. Each checkout atomically cuts product stock and vendor deposit balances, separates retail profit from agency admin fees in P&L reports, tracks 3 expense types (routine, restock, deposit top-up), and sends instant owner email alerts for low stock, low deposits, or large expenses.",
+      id: "Saya membuat aplikasi kasir hybrid Laravel 13 + Tailwind 4 + Alpine.js yang memproses barang kelontong dan layanan agen/PPOB dalam satu struk. Tiap transaksi otomatis memotong stok barang dan saldo deposit vendor secara atomik, memisahkan laba retail dengan komisi admin jasa di laporan Laba Rugi, mencatat 3 jenis pengeluaran (rutin, restok, top-up deposit), serta mengirim alert email otomatis ke Owner saat stok minim, deposit kritis, atau pengeluaran besar.",
+    },
+    flowHeading: {
+      en: "Hybrid Checkout & Store Cashflow Pipeline",
+      id: "Alur Kasir Hybrid & Arus Kas Toko",
+    },
+    flows: [
+      {
+        label: {
+          en: "Dual-Mode Retail + PPOB Checkout",
+          id: "Transaksi Ganda Retail + PPOB",
+        },
+        steps: {
+          en: [
+            "Retail + Agency Cart",
+            "DB Transaction",
+            "Cut Stock & Vendor Deposit",
+            "Threshold Email Alerts",
+            "Printable Invoice",
+          ],
+          id: [
+            "Keranjang Retail + PPOB",
+            "DB Transaction",
+            "Potong Stok & Deposit",
+            "Alert Email Otomatis",
+            "Struk Siap Cetak",
+          ],
+        },
+      },
+      {
+        label: {
+          en: "Hybrid Profit Formula",
+          id: "Rumus Laba Bersih Hybrid",
+        },
+        steps: {
+          en: [
+            "Retail Gross Profit",
+            "+ Agency Admin Fees",
+            "- Routine Store Expenses",
+            "= True Store Net Profit",
+          ],
+          id: [
+            "Laba Kotor Retail",
+            "+ Komisi Admin Jasa",
+            "- Beban Rutin Toko",
+            "= Laba Bersih Toko",
+          ],
+        },
+      },
+    ],
+    extraSection: {
+      label: { en: "Key Capabilities", id: "Fitur Utama" },
+      items: {
+        en: [
+          "Single-Invoice Retail + PPOB Checkout",
+          "Separate Retail Profit vs Agency Commission",
+          "3-Type Expenses (Routine, Restock, Top-Up)",
+          "Auto Email Alerts (Stock, Deposit ≤500k, Exp ≥1M)",
+          "Editable DB Mail Templates + Role RBAC",
+          "Serverless Vercel PHP + Auto-Seed SQLite",
+        ],
+        id: [
+          "Kasir 1 Struk untuk Retail + PPOB",
+          "Pisah Laba Retail vs Komisi Admin Agen",
+          "3 Jenis Pengeluaran (Rutin, Restok, Top-Up)",
+          "Alert Email Otomatis (Stok, Deposit ≤500rb, Beban ≥1jt)",
+          "Template Email Dinamis + RBAC 3 Peran",
+          "Serverless Vercel PHP + Auto-Seed SQLite",
+        ],
+      },
+    },
+    challenge: {
+      en: "Keeping store cash drawer totals, physical stock mutations, and third-party vendor deposits strictly accurate across mixed transactions, while also making the app deploy cleanly as a zero-config Vercel preview. Solved by wrapping checkout and restock updates in atomic DB transactions with separate retail/agency item tables, plus a Vercel entrypoint that auto-migrates and seeds /tmp/database.sqlite whenever no cloud DB is attached.",
+      id: "Menjaga saldo uang laci kasir, mutasi stok fisik, dan saldo deposit vendor tetap sinkron di transaksi campuran, sekaligus memastikan demo jalan mulus di Vercel tanpa ribet setup. Saya bungkus proses kasir dan restok dalam DB transaction atomik dengan tabel item retail/agen terpisah, plus entrypoint Vercel yang otomatis migrasi dan mengisi /tmp/database.sqlite jika belum ada DB cloud.",
+    },
+    stack: {
+      en: [
+        "PHP 8.3 / Laravel 13",
+        "Tailwind CSS 4 / Vite 8",
+        "Alpine.js",
+        "Yajra DataTables v13",
+        "MySQL / SQLite",
+        "Dynamic SMTP Templates",
+        "Vercel PHP",
+      ],
+      id: [
+        "PHP 8.3 / Laravel 13",
+        "Tailwind CSS 4 / Vite 8",
+        "Alpine.js",
+        "Yajra DataTables v13",
+        "MySQL / SQLite",
+        "Template Email Dinamis",
+        "Vercel PHP",
+      ],
+    },
+    metrics: [
+      {
+        value: { en: "2-in-1", id: "2-in-1" },
+        label: {
+          en: "Retail goods + PPOB agency in a single invoice",
+          id: "Barang kelontong + jasa PPOB dalam 1 struk",
+        },
+      },
+      {
+        value: { en: "3 Alerts", id: "3 Alert" },
+        label: {
+          en: "Auto owner emails (low stock, deposit, expense)",
+          id: "Email otomatis owner (stok, deposit, beban besar)",
+        },
+      },
+      {
+        value: { en: "3 Roles", id: "3 Peran" },
+        label: {
+          en: "Owner, Admin & Cashier role-based access",
+          id: "Hak akses terpisah Owner, Admin & Kasir",
         },
       },
     ],
