@@ -76,8 +76,8 @@ export const PROFILE_FACTS: ProfileFact[] = [
   {
     label: { en: "Portfolio Scope", id: "Isi Portofolio" },
     value: {
-      en: "15 Case Studies · 7 Live Demos",
-      id: "15 Studi Kasus · 7 Demo Publik",
+      en: "15 Case Studies · 8 Demos & Sites",
+      id: "15 Studi Kasus · 8 Demo & Situs",
     },
   },
 ]
@@ -97,10 +97,10 @@ export const QUICK_ENTRIES: QuickEntry[] = [
   {
     path: "/commercial",
     title: { en: "Projects & Demos", id: "Proyek & Demo" },
-    count: { en: "Demos + 10", id: "Demo + 10" },
+    count: { en: "8 Demos + 10", id: "8 Demo + 10" },
     description: {
-      en: "Try 7 live web apps (SmartPOS Hybrid, Family Finance, Website Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS) and read 10 case studies.",
-      id: "Coba langsung 7 aplikasi live (SmartPOS Hybrid, Keuangan Keluarga, Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS) beserta 10 studi kasus.",
+      en: "Try 8 live demos & product sites (SmartPOS Hybrid, Family Finance, Website Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS, Company Profile) plus 10 case studies.",
+      id: "Coba langsung 8 demo aplikasi & situs produk (SmartPOS Hybrid, Keuangan Keluarga, Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS, Company Profile) beserta 10 studi kasus.",
     },
     actionLabel: { en: "Open Projects & Demos", id: "Buka Proyek & Demo" },
     icon: FolderKanbanIcon,
@@ -174,12 +174,15 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   },
   {
     id: "company",
-    label: { en: "inni Akun Digi", id: "inni Akun Digi" },
+    label: {
+      en: "Company Profile · inni Akun Digi",
+      id: "Company Profile · inni Akun Digi",
+    },
     value: "inniakundigi.co.id",
     isMonoValue: true,
     description: {
-      en: "Product site for the commercial accounting & POS suite I built.",
-      id: "Website produk aplikasi akuntansi dan kasir (POS) yang saya bangun.",
+      en: "Company profile & product website I built for PT. Integrasindo Multi Kreasi (accounting, POS & services).",
+      id: "Website Company Profile & katalog produk/jasa PT. Integrasindo Multi Kreasi yang saya kembangkan.",
     },
     href: "https://inniakundigi.co.id",
     external: true,
@@ -384,8 +387,8 @@ export const UI_COPY = {
     openLink: { en: "Open", id: "Buka" },
     sendEmail: { en: "Send email", id: "Kirim email" },
     workingContextLine: {
-      en: "Based in Bekasi, Jawa Barat, Indonesia · Full Stack Web Developer (Contract) at PT Niramas Utama",
-      id: "Berdomisili di Bekasi, Jawa Barat, Indonesia · Full Stack Web Developer (Kontrak) di PT Niramas Utama",
+      en: "Based in Bekasi, Jawa Barat, Indonesia (Hometown: Cianjur) · Full Stack Web Developer (Contract) at PT Niramas Utama",
+      id: "Berdomisili di Bekasi, Jawa Barat (Asal: Cianjur, Jawa Barat) · Full Stack Web Developer (Kontrak) di PT Niramas Utama",
     },
   },
 }

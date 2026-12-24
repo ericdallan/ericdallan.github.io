@@ -31,7 +31,10 @@ export interface ResumeOrganization {
 
 export const RESUME_DATA = {
   fullName: "Subagja Eric Dallan",
-  location: "Cianjur, Jawa Barat, Indonesia",
+  location: {
+    en: "Bekasi, Jawa Barat, Indonesia (Hometown: Cianjur, Jawa Barat)",
+    id: "Bekasi, Jawa Barat, Indonesia (Asal: Cianjur, Jawa Barat)",
+  } satisfies LocalizedText,
   phone: "+62877-2511-3689",
   email: "ericsubagja66@gmail.com",
   links: {
@@ -55,20 +58,21 @@ export const RESUME_DATA = {
   skills: [
     {
       label: { en: "Languages", id: "Bahasa" },
-      items: "JavaScript, PHP, TypeScript, HTML/CSS, SQL",
+      items: "PHP (8.2–8.3), JavaScript, TypeScript, HTML/CSS, SQL",
     },
     {
       label: { en: "Frameworks", id: "Framework" },
-      items: "Laravel, Inertia.js, React, Tailwind CSS, Bootstrap",
+      items:
+        "Laravel (5.8–13), Livewire 3, Inertia.js, React 19, Alpine.js, Tailwind CSS 4, Bootstrap",
     },
     {
       label: { en: "Tools", id: "Tools" },
       items:
-        "Git/GitHub, Sourcetree, VS Code, Laragon, Postman, PHPExeDesktop, InnoSetup",
+        "Git/GitHub, Sourcetree, VS Code, Laragon, Postman, Vercel, PHPUnit, PHPExeDesktop, InnoSetup",
     },
     {
       label: { en: "Data & BI", id: "Data & BI" },
-      items: "MySQL, SQLite, Pentaho, Tableau",
+      items: "MySQL, PostgreSQL (Neon), SQLite, Pentaho, Tableau",
     },
     {
       label: { en: "Design", id: "Desain" },
@@ -77,13 +81,13 @@ export const RESUME_DATA = {
     {
       label: { en: "Other", id: "Lainnya" },
       items:
-        "UML Diagrams, Google Docs/Sheets, REST APIs, Leaflet.js, Chart.js, OpenSpout",
+        "UML Diagrams, REST APIs, Leaflet.js, Chart.js, Tabulator, Yajra DataTables, OpenSpout, PhpSpreadsheet, DomPDF",
     },
   ] satisfies ResumeSkillRow[],
   experience: [
     {
-      role: { en: "Full Stack Developer", id: "Full Stack Developer" },
-      company: "PT. Niramas Utama Tbk, Indonesia",
+      role: { en: "Full Stack Web Developer", id: "Full Stack Web Developer" },
+      company: "PT. Niramas Utama Tbk, Bekasi, Indonesia",
       period: { en: "May 2026 – Present", id: "Mei 2026 – Sekarang" },
       groups: [
         {
@@ -94,24 +98,24 @@ export const RESUME_DATA = {
           bullets: {
             en: [
               {
-                text: "Engineered background schedulers and automated email retrieval to replace manual processes with configurable intervals.",
+                text: "Engineered background schedulers and automated IMAP email ticket retrieval (with reply threading and spam filtering) on configurable intervals.",
               },
               {
-                text: "Implemented issue escalation and multi-level approval workflows with real-time notifications and customizable email templates.",
+                text: "Implemented issue escalation, CAR compliance, and multi-level approval workflows with real-time notifications and DB-driven email templates.",
               },
               {
-                text: "Developed automated data generators, including an SAP material naming suggestion tool using historical master data.",
+                text: "Built an SAP MM03 material naming governance tool enforcing strict 40-character limits across 5 naming groups and multiple plants.",
               },
             ],
             id: [
               {
-                text: "Membangun background scheduler dan penarikan email otomatis untuk menggantikan proses manual dengan interval yang dapat dikonfigurasi.",
+                text: "Membangun background scheduler dan penarikan tiket email IMAP otomatis (lengkap dengan pengelompokan balasan dan filter spam) pada interval yang dapat diatur.",
               },
               {
-                text: "Mengimplementasikan eskalasi isu dan workflow approval berjenjang dengan notifikasi real-time serta template email dinamis.",
+                text: "Mengimplementasikan eskalasi isu, kepatuhan CAR, dan alur persetujuan bertingkat dengan notifikasi real-time serta template email dinamis.",
               },
               {
-                text: "Mengembangkan generator data otomatis, termasuk alat saran penamaan material SAP berbasis data historis master.",
+                text: "Membangun sistem standardisasi penamaan material SAP MM03 dengan validasi batas 40 karakter untuk 5 grup penamaan lintas plant.",
               },
             ],
           },
@@ -124,48 +128,48 @@ export const RESUME_DATA = {
           bullets: {
             en: [
               {
-                text: "Built real-time KPI dashboards for ticket status, channel distribution (Web, Email, Direct Message), and SAP material completion.",
+                text: "Built real-time KPI dashboards for omnichannel ticket status (Web, Email, Direct Message), developer SLA tracking, and SAP material completion.",
               },
               {
-                text: "Integrated Leaflet.js maps with Data Engineers for GPS tracking, driver anomaly visualization, and interactive trip analysis.",
+                text: "Enhanced an internal developer timeline module with a bi-directional Tabulator live grid and dynamic weekly Gantt-chart Excel exports.",
               },
               {
-                text: "Developed audit trails and activity logs for system executions, email history, and master data changes.",
+                text: "Integrated Leaflet.js maps with Data Engineers for GPS fleet tracking, 7-type route anomaly visualization, and interactive trip analysis.",
               },
             ],
             id: [
               {
-                text: "Membangun dashboard KPI real-time untuk status tiket, distribusi kanal (Web, Email, Direct Message), dan progres kelengkapan material SAP.",
+                text: "Membangun dashboard KPI real-time untuk status tiket omnichannel (Web, Email, Direct Message), pemantauan SLA developer, dan progres kelengkapan material SAP.",
               },
               {
-                text: "Mengintegrasikan peta Leaflet.js bersama Data Engineer untuk pelacakan GPS, visualisasi anomali pengiriman, dan analisis perjalanan interaktif.",
+                text: "Mengembangkan modul timeline proyek dengan live grid interaktif Tabulator dua arah serta ekspor laporan Excel Gantt-chart mingguan berumus aktif.",
               },
               {
-                text: "Mengembangkan audit trail dan log aktivitas untuk eksekusi sistem, riwayat email, serta perubahan master data.",
+                text: "Mengintegrasikan peta Leaflet.js bersama tim Data Engineer untuk pelacakan GPS armada, visualisasi 7 tipe anomali rute, dan analisis perjalanan interaktif.",
               },
             ],
           },
         },
         {
           heading: {
-            en: "Document & Content Management",
-            id: "Manajemen Dokumen & Konten",
+            en: "Document, Internal Audit & Governance",
+            id: "Manajemen Dokumen & Audit Internal",
           },
           bullets: {
             en: [
               {
-                text: "Built multi-tenant SOP directories with subsidiary and department categorization, version control, and document access workflows.",
+                text: "Built a multi-entity SOP & Internal Audit portal across 3 subsidiaries featuring watermarked signed-URL PDF previews, version control, Data-Version Access Control (DVAC), and a 4x4 Residual Risk Matrix.",
               },
               {
-                text: "Implemented bulk document matching and audit-ready Excel import/export processes.",
+                text: "Implemented bulk document matching and high-volume streaming Excel import/export pipelines using OpenSpout and PhpSpreadsheet.",
               },
             ],
             id: [
               {
-                text: "Membangun direktori SOP multi-entitas dengan kategorisasi anak perusahaan & departemen, kontrol versi, dan alur izin akses dokumen.",
+                text: "Membangun portal SOP & Audit Internal untuk 3 anak perusahaan dengan preview PDF ber-watermark (signed URL), kontrol versi, Data-Version Access Control (DVAC), dan matriks risiko 4x4.",
               },
               {
-                text: "Mengimplementasikan bulk document matching serta proses import/export Excel siap audit.",
+                text: "Mengimplementasikan pencocokan dokumen massal serta proses import/export Excel streaming skala besar menggunakan OpenSpout dan PhpSpreadsheet.",
               },
             ],
           },
@@ -175,7 +179,7 @@ export const RESUME_DATA = {
           bullets: {
             en: [
               {
-                text: "Redesigned customer portals, corporate landing pages, and authentication flows to improve usability.",
+                text: "Redesigned customer portals, corporate landing pages, and HRMS SSO authentication flows to improve daily usability.",
               },
               {
                 text: "Refactored website architecture for seamless cross-domain navigation between corporate and investor portals.",
@@ -183,7 +187,7 @@ export const RESUME_DATA = {
             ],
             id: [
               {
-                text: "Mendesain ulang portal pelanggan, landing page korporat, dan alur autentikasi untuk meningkatkan kemudahan penggunaan.",
+                text: "Mendesain ulang portal layanan pelanggan, landing page korporat, dan integrasi login SSO HRMS untuk kemudahan akses pengguna.",
               },
               {
                 text: "Merefaktor arsitektur web untuk navigasi lintas domain yang mulus antara portal korporat dan portal investor.",
@@ -199,18 +203,18 @@ export const RESUME_DATA = {
           bullets: {
             en: [
               {
-                text: "Implemented Role-Based Access Control (RBAC) with custom route middleware.",
+                text: "Implemented multi-axis Role-Based Access Control (RBAC) across role, position, subsidiary, and department scopes via custom middleware.",
               },
               {
-                text: "Built a secure 3-step email OTP recovery flow and administration panels for system settings and user management.",
+                text: "Built a 3-step email OTP password recovery flow, audit/mail logs, and administration panels for system settings and user management.",
               },
             ],
             id: [
               {
-                text: "Mengimplementasikan Role-Based Access Control (RBAC) menggunakan custom route middleware.",
+                text: "Mengimplementasikan Role-Based Access Control (RBAC) multi-dimensi (peran, jabatan, entitas PT, dan departemen) menggunakan custom middleware.",
               },
               {
-                text: "Membangun alur reset password OTP email 3 tahap serta panel administrasi pengaturan sistem dan manajemen pengguna.",
+                text: "Membangun alur pemulihan password OTP email 3 tahap, log aktivitas/email, serta panel administrasi pengaturan sistem dan pengguna.",
               },
             ],
           },
@@ -222,7 +226,7 @@ export const RESUME_DATA = {
         en: "Full Stack Developer / External Auditor",
         id: "Full Stack Developer / Auditor Eksternal",
       },
-      company: "PT. Integrasindo Multi Kreasi, Indonesia",
+      company: "PT. Integrasindo Multi Kreasi, Cianjur, Indonesia",
       period: { en: "Feb 2025 – May 2026", id: "Feb 2025 – Mei 2026" },
       groups: [
         {
@@ -234,37 +238,37 @@ export const RESUME_DATA = {
             en: [
               {
                 lead: "Automated System Integration",
-                text: "Designed and engineered a synchronization engine to automate the conversion of POS transaction data into Accounting records, including automated journal entries and robust handling of race conditions to ensure data integrity.",
+                text: "Engineered a POS-to-Accounting synchronization engine that converts cashier sales into balanced double-entry journals automatically, using pessimistic row locking to prevent race conditions.",
               },
               {
-                lead: "Dynamic Stock Management",
-                text: "Built automated inventory management logic integrated across various transaction types (Sales, Purchases, and Returns) that adjusts stock balances in real-time.",
+                lead: "Dynamic Stock & Hybrid POS",
+                text: "Built real-time multi-warehouse stock logic across sales, purchases, and returns, plus a Hybrid Retail & PPOB Cashier variant combining retail margins and agency fees in one invoice.",
               },
               {
                 lead: "Inventory Valuation",
-                text: "Implemented inventory valuation using the Weighted Average Cost (WAC) method to maintain precise asset value accuracy for every incoming transaction.",
+                text: "Implemented Weighted Average Cost (WAC) inventory valuation to recalculate asset values accurately on every incoming stock transaction.",
               },
               {
                 lead: "Product Security & Licensing",
-                text: "Developed a proprietary licensing ecosystem, including a license key generator and a middleware-based verification system to control software distribution and prevent unauthorized usage.",
+                text: "Built an internal Laravel 12 licensing portal (with Email OTP 2FA, live online user tracking, and CSV/Excel/PDF reports) paired with offline client middleware supporting 5 product editions, 5 duration tiers (Trial to Lifetime), and offline password-recovery keys.",
               },
             ],
             id: [
               {
                 lead: "Integrasi Sistem Otomatis",
-                text: "Merancang dan membangun sync engine untuk mengonversi transaksi POS ke jurnal akuntansi secara otomatis dengan penanganan race condition demi integritas data.",
+                text: "Merancang mesin sinkronisasi yang mengonversi transaksi kasir (POS) menjadi jurnal akuntansi otomatis dengan pessimistic row locking untuk mencegah bentrok data.",
               },
               {
-                lead: "Manajemen Stok Dinamis",
-                text: "Membangun logika inventori otomatis lintas transaksi (Penjualan, Pembelian, dan Retur) yang memperbarui saldo stok secara real-time.",
+                lead: "Stok Dinamis & Kasir Hybrid",
+                text: "Membangun logika stok multi-gudang real-time (penjualan, pembelian, retur) serta varian Kasir Hybrid Retail & PPOB yang menggabungkan laba barang dan komisi agen dalam satu struk.",
               },
               {
                 lead: "Valuasi Persediaan (WAC)",
-                text: "Mengimplementasikan perhitungan nilai stok metode Weighted Average Cost (WAC) untuk menjaga akurasi nilai aset di setiap transaksi masuk.",
+                text: "Mengimplementasikan metode Weighted Average Cost (WAC) agar nilai aset persediaan selalu terhitung akurat setiap ada stok masuk.",
               },
               {
                 lead: "Keamanan Produk & Lisensi",
-                text: "Mengembangkan sistem lisensi proprietary meliputi generator license key dan middleware verifikasi untuk mengontrol distribusi software.",
+                text: "Membangun portal lisensi internal Laravel 12 (dengan Email OTP 2FA, pantau user online, dan ekspor CSV/Excel/PDF) beserta middleware aplikasi klien yang mendukung 5 varian produk, 5 mode durasi offline (Trial–Lifetime), serta generator kunci lupa password offline.",
               },
             ],
           },
@@ -278,37 +282,37 @@ export const RESUME_DATA = {
             en: [
               {
                 lead: "Product Scalability",
-                text: "Orchestrated the development of four specialized modules (Basic, Full, Retail, and Manufacturing) for POS and Accounting applications, ensuring data consistency through Database Transactions.",
+                text: "Orchestrated four Accounting editions (Basic, Full/Lengkap, Retail, and Manufacturing) plus POS from a structured codebase with strict Database Transactions.",
               },
               {
-                lead: "Hybrid Desktop Solutions",
-                text: "Integrated web-based applications into standalone desktop solutions for client local operational needs, managing packaging and creation of independent installers.",
+                lead: "Hybrid Desktop & Code Protection",
+                text: "Built a custom 6-layer PHP source code obfuscator and packaged web applications into standalone offline Windows installers (.exe) using PHPExeDesktop and InnoSetup.",
               },
               {
                 lead: "Background Data Synchronization",
-                text: "Developed an automated data synchronization mechanism with performance throttling, enabling seamless data exchange between applications without compromising responsiveness.",
+                text: "Developed a throttled background sync mechanism so local cashier terminals exchange data smoothly without slowing down checkout.",
               },
               {
-                lead: "Full-Cycle Environment Management",
-                text: "Managed deployment and maintenance of the company's digital ecosystem, including corporate profile, POS & Accounting demo platforms for pre-sales, and a dedicated staging server for QA.",
+                lead: "Company Profile & Environment Management",
+                text: "Developed and deployed the official company profile website (inniakundigi.co.id) showcasing company products and services, alongside public POS & Accounting demo servers and a QA staging environment.",
               },
             ],
             id: [
               {
                 lead: "Skalabilitas Produk",
-                text: "Mengarahkan pengembangan empat varian modul (Basic, Full, Retail, dan Manufacturing) untuk aplikasi POS dan Akuntansi dengan konsistensi Database Transactions.",
+                text: "Mengelola empat varian paket Akuntansi (Basic, Lengkap, Retail, dan Manufaktur) serta POS dengan konsistensi Database Transactions.",
               },
               {
-                lead: "Solusi Desktop Hybrid",
-                text: "Mengemas aplikasi web menjadi software desktop offline untuk operasional lokal klien, termasuk pembuatan installer mandiri.",
+                lead: "Desktop Offline & Proteksi Kode",
+                text: "Membuat obfuscator source code PHP 6 lapis dan mengemas aplikasi web menjadi installer desktop Windows offline (.exe) menggunakan PHPExeDesktop dan InnoSetup.",
               },
               {
-                lead: "Sinkronisasi Data Latar Belakang",
-                text: "Mengembangkan mekanisme sinkronisasi data otomatis dengan performance throttling agar pertukaran data berjalan lancar tanpa mengganggu kecepatan aplikasi.",
+                lead: "Sinkronisasi Latar Belakang",
+                text: "Mengembangkan sinkronisasi data otomatis dengan pengaturan jeda beban (throttling) agar transaksi kasir tetap responsif.",
               },
               {
-                lead: "Manajemen Environment Menyeluruh",
-                text: "Mengelola deployment website profil perusahaan, server demo POS & Akuntansi untuk pre-sales, serta server staging khusus QA.",
+                lead: "Company Profile & Manajemen Server",
+                text: "Mengembangkan dan men-deploy website Company Profile perusahaan (inniakundigi.co.id) yang menampilkan produk serta layanan perusahaan, sekaligus mengelola server demo POS & Akuntansi dan server staging QA.",
               },
             ],
           },

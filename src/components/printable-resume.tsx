@@ -23,7 +23,7 @@ export function PrintableResume() {
           {RESUME_DATA.fullName}
         </h1>
         <p className="mt-1 text-[9pt] text-[#3f3f46]">
-          <span>{RESUME_DATA.location}</span>
+          <span>{t(RESUME_DATA.location)}</span>
           <span className="mx-1.5 text-[#a1a1aa]">|</span>
           <span>{RESUME_DATA.phone}</span>
           <span className="mx-1.5 text-[#a1a1aa]">|</span>
@@ -123,11 +123,14 @@ export function PrintableResume() {
         </div>
       </section>
 
-      <section className="print-avoid-break mb-3">
+      <section className="mb-3">
         <SectionHeading>{t(headings.projects)}</SectionHeading>
         <div className="flex flex-col gap-2 text-[9.3pt]">
           {RESUME_DATA.featuredProjects.map((project) => (
-            <div key={project.url} className="flex flex-col gap-0.5">
+            <div
+              key={project.url}
+              className="print-avoid-break flex flex-col gap-0.5"
+            >
               <div className="flex items-baseline justify-between gap-4">
                 <span className="font-bold text-[#09090b]">{project.name}</span>
                 <a

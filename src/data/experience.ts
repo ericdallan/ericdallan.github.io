@@ -90,8 +90,8 @@ export const EXPERIENCE_ROLES: ExperienceRole[] = [
     internalLink: {
       path: "/commercial",
       label: {
-        en: "Open Live Demos & 5 Case Studies",
-        id: "Buka Demo Langsung & 5 Studi Kasus",
+        en: "Open Live Demos & 6 Case Studies",
+        id: "Buka Demo Langsung & 6 Studi Kasus",
       },
     },
     externalLink: {
