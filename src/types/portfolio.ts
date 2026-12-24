@@ -58,6 +58,12 @@ export interface CaseMetric {
   label: LocalizedText
 }
 
+export interface ExperienceOriginRef {
+  label: LocalizedText
+  isWork: boolean
+  path?: string
+}
+
 export interface CaseStudy {
   slug: string
   code: string
@@ -65,6 +71,7 @@ export interface CaseStudy {
   category: LocalizedText
   title: LocalizedText
   scopeBadge?: LocalizedText
+  experienceRef?: ExperienceOriginRef
   isInternal?: boolean
   liveUrl?: string
   disclaimer?: LocalizedText
@@ -84,6 +91,7 @@ export interface CaseStudy {
 export interface LiveDemoItem {
   id: string
   tag: LocalizedText
+  experienceRef?: ExperienceOriginRef
   title: LocalizedText
   description: LocalizedText
   features: Record<Locale, string[]>

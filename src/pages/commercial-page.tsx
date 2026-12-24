@@ -1,6 +1,11 @@
 import * as React from "react"
-import { useNavigate, useParams } from "react-router-dom"
-import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react"
+import { Link, useNavigate, useParams } from "react-router-dom"
+import {
+  ArrowRightIcon,
+  BriefcaseIcon,
+  ExternalLinkIcon,
+  SparklesIcon,
+} from "lucide-react"
 
 import { CaseStudyView } from "@/components/case-study-view"
 import { DemoPreviewCard } from "@/components/demo-preview-card"
@@ -80,6 +85,27 @@ export function CommercialPage() {
                           {t(demo.title)}
                         </h2>
                         <Badge variant="secondary">{t(demo.tag)}</Badge>
+                        {demo.experienceRef &&
+                          (demo.experienceRef.isWork &&
+                          demo.experienceRef.path ? (
+                            <Link to={demo.experienceRef.path}>
+                              <Badge
+                                variant="outline"
+                                className="border-brand-border bg-brand-soft text-brand transition-colors hover:bg-brand-soft/80"
+                              >
+                                <BriefcaseIcon data-icon="inline-start" />
+                                {t(demo.experienceRef.label)}
+                              </Badge>
+                            </Link>
+                          ) : (
+                            <Badge
+                              variant="outline"
+                              className="text-muted-foreground"
+                            >
+                              <SparklesIcon data-icon="inline-start" />
+                              {t(demo.experienceRef.label)}
+                            </Badge>
+                          ))}
                       </div>
                       <p className="text-sm leading-relaxed text-muted-foreground">
                         {t(demo.description)}

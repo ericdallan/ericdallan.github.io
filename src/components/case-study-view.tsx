@@ -1,14 +1,17 @@
 import * as React from "react"
+import { Link } from "react-router-dom"
 import {
   AlertTriangleIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  BriefcaseIcon,
   CircleAlertIcon,
   ExternalLinkIcon,
   GaugeIcon,
   GitBranchIcon,
   LayersIcon,
   LockIcon,
+  SparklesIcon,
   WrenchIcon,
 } from "lucide-react"
 
@@ -136,6 +139,26 @@ export function CaseStudyView({
           <Badge variant="secondary" className="text-[11px]">
             {t(study.category)}
           </Badge>
+          {study.experienceRef &&
+            (study.experienceRef.isWork && study.experienceRef.path ? (
+              <Link to={study.experienceRef.path}>
+                <Badge
+                  variant="outline"
+                  className="border-brand-border bg-brand-soft text-[11px] text-brand transition-colors hover:bg-brand-soft/80"
+                >
+                  <BriefcaseIcon data-icon="inline-start" />
+                  {t(study.experienceRef.label)}
+                </Badge>
+              </Link>
+            ) : (
+              <Badge
+                variant="outline"
+                className="text-[11px] text-muted-foreground"
+              >
+                <SparklesIcon data-icon="inline-start" />
+                {t(study.experienceRef.label)}
+              </Badge>
+            ))}
           {study.scopeBadge && (
             <Badge variant="outline" className="text-[11px]">
               {t(study.scopeBadge)}

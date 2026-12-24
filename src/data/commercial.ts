@@ -4,6 +4,14 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
   {
     id: "website-iklan-jmrb",
     tag: { en: "Laravel 13 · Neon PG", id: "Laravel 13 · Neon PG" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "Work · PT Jasamarga Related Business (2022 → 2026)",
+        id: "Pengalaman · PT Jasamarga Related Business (2022 → 2026)",
+      },
+    },
     title: {
       en: "Website Iklan JMRB — Toll Road Ad Portal & Simulator",
       id: "Website Iklan JMRB — Portal Iklan Tol & Simulator",
@@ -13,8 +21,8 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
       id: "Portal pemesanan iklan untuk jalur Tol Purbaleunyi (88,5 km). Di-upgrade dari Laravel 9 ke Laravel 13.48 dengan simulator lokasi di peta tol, panel Admin & Tenant, serta database Neon Postgres.",
     },
     disclaimer: {
-      en: "Note: Modernized portfolio demo based on my 2022 JMRB internship project — running on seeded demo data, not the live corporate system.",
-      id: "Catatan: Demo portofolio hasil modernisasi proyek magang JMRB 2022 — menggunakan data demo, bukan sistem produksi resmi perusahaan.",
+      en: "Note: Built from my 2022 internship project and modernized in 2026 as a portfolio prototype using demo data only — not an official system, not used by JMRB, and unrelated to JMRB's current live website.",
+      id: "Catatan: Proyek magang tahun 2022 yang diperbarui ulang di tahun 2026 — dibuat sebagai prototipe portofolio dengan data demo, bukan sistem resmi, belum/tidak digunakan oleh JMRB, dan tidak ada sangkut pautnya dengan web JMRB sekarang.",
     },
     features: {
       en: [
@@ -44,6 +52,10 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
   {
     id: "footballnesia",
     tag: { en: "Sports Data · Live", id: "Data Bola · Live" },
+    experienceRef: {
+      isWork: false,
+      label: { en: "Personal Project", id: "Proyek Mandiri" },
+    },
     title: {
       en: "Footballnesia — Global Football Stats & Formations",
       id: "Footballnesia — Portal Statistik & Formasi Sepak Bola",
@@ -51,6 +63,10 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
     description: {
       en: "Football stats and match lineup portal built with Laravel 12, React 19, and shadcn/ui. Browse 5 leagues, 96 clubs, 3,055 player profiles, and visual Starting XI formations on a pitch.",
       id: "Portal statistik dan formasi sepak bola dengan Laravel 12, React 19, dan shadcn/ui. Lihat data 5 liga, 96 klub, 3.055 pemain, dan visual Starting XI langsung di lapangan.",
+    },
+    disclaimer: {
+      en: "Note: Personal portfolio project modernized from a 2021 build. Match and player stats come from public feeds for demo purposes only — not affiliated with any official league or club.",
+      id: "Catatan: Proyek portofolio pribadi hasil modernisasi web lama (2021 → 2026). Data pertandingan dan pemain diambil dari feed publik untuk demo statistik, bukan situs resmi liga atau klub mana pun.",
     },
     features: {
       en: [
@@ -80,6 +96,10 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
   {
     id: "sibkat-cianjur",
     tag: { en: "Demo · Dummy Data", id: "Demo · Data Dummy" },
+    experienceRef: {
+      isWork: false,
+      label: { en: "Personal Demo", id: "Demo Mandiri" },
+    },
     title: {
       en: "SIBKAT Cianjur — Regional Asset & GIS Portal",
       id: "SIBKAT Cianjur — Portal Aset & GIS Daerah",
@@ -117,10 +137,22 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
   {
     id: "akun-digi",
     tag: { en: "Accounting App", id: "Aplikasi Akuntansi" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "Work · PT. Integrasindo Multi Kreasi",
+        id: "Pengalaman · PT. Integrasindo Multi Kreasi",
+      },
+    },
     title: { en: "inni Akun Digi", id: "inni Akun Digi" },
     description: {
       en: "Business accounting app covering transaction vouchers, general ledger, balance sheets, profit & loss reports, inventory, and live financial dashboards.",
       id: "Aplikasi pembukuan bisnis lengkap: catat voucher, buku besar, neraca, laba rugi, stok, sampai dashboard keuangan real-time.",
+    },
+    disclaimer: {
+      en: "Note: Commercial product built during my role at PT. Integrasindo Multi Kreasi. The public demo uses sample business data for testing.",
+      id: "Catatan: Produk komersial yang saya kembangkan di PT. Integrasindo Multi Kreasi. Demo publik menggunakan data simulasi untuk uji coba.",
     },
     features: {
       en: [
@@ -147,10 +179,22 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
   {
     id: "inni-pos",
     tag: { en: "Point of Sale", id: "Kasir (POS)" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "Work · PT. Integrasindo Multi Kreasi",
+        id: "Pengalaman · PT. Integrasindo Multi Kreasi",
+      },
+    },
     title: { en: "inni POS", id: "inni POS" },
     description: {
       en: "Retail cashier app with barcode scanning, QRIS/e-wallet/cash checkout, automatic stock deduction across warehouses, and shift sales reports.",
       id: "Aplikasi kasir toko dengan scan barcode, pembayaran QRIS/e-wallet/tunai, potong stok otomatis antar gudang, dan laporan per shift.",
+    },
+    disclaimer: {
+      en: "Note: Commercial product built during my role at PT. Integrasindo Multi Kreasi. The public demo runs on sample store data for testing.",
+      id: "Catatan: Produk komersial yang saya kembangkan di PT. Integrasindo Multi Kreasi. Demo publik menggunakan data toko simulasi untuk uji coba.",
     },
     features: {
       en: [
@@ -180,6 +224,14 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
   {
     id: "full-suite",
     tag: { en: "Full Version", id: "Versi Lengkap" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "Work · PT. Integrasindo Multi Kreasi",
+        id: "Pengalaman · PT. Integrasindo Multi Kreasi",
+      },
+    },
     title: {
       en: "Accounting + POS Integrated",
       id: "Akuntansi + Kasir Terhubung Otomatis",
@@ -187,6 +239,10 @@ export const LIVE_DEMOS: LiveDemoItem[] = [
     description: {
       en: "All-in-one POS and Accounting bundle where every cashier sale posts directly to accounting journals automatically, with offline Windows installer support.",
       id: "Paket gabungan Kasir + Akuntansi: setiap penjualan di kasir otomatis jadi jurnal akuntansi, dan bisa jalan offline di Windows.",
+    },
+    disclaimer: {
+      en: "Note: Commercial suite developed at PT. Integrasindo Multi Kreasi; product website is managed by the company for client inquiries.",
+      id: "Catatan: Paket produk komersial yang dikembangkan di PT. Integrasindo Multi Kreasi; situs produk dikelola perusahaan untuk informasi klien.",
     },
     features: {
       en: [
@@ -214,9 +270,21 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
     code: "01",
     tabLabel: { en: "POS Sync", id: "POS Sync" },
     category: { en: "System Integration", id: "Integrasi Sistem" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "PT. Integrasindo Multi Kreasi",
+        id: "PT. Integrasindo Multi Kreasi",
+      },
+    },
     title: {
       en: "POS → Accounting Sync Engine",
       id: "POS → Accounting Sync Engine",
+    },
+    disclaimer: {
+      en: "Developed during my role at PT. Integrasindo Multi Kreasi. Technical details are summarized for portfolio review without exposing proprietary client data.",
+      id: "Dikembangkan saat bekerja di PT. Integrasindo Multi Kreasi. Detail teknis dirangkum untuk portofolio tanpa membuka data klien atau kode rahasia perusahaan.",
     },
     problem: {
       en: "Cashier sales and accounting books were completely separate. Staff had to re-type every sale as a journal entry by hand, which caused number mismatches and slowed down month-end closing.",
@@ -296,9 +364,21 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
     code: "02",
     tabLabel: { en: "WAC Inventory", id: "Stok WAC" },
     category: { en: "Inventory Engineering", id: "Manajemen Stok" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "PT. Integrasindo Multi Kreasi",
+        id: "PT. Integrasindo Multi Kreasi",
+      },
+    },
     title: {
       en: "Weighted Average Cost Inventory Valuation",
       id: "Weighted Average Cost Inventory Valuation",
+    },
+    disclaimer: {
+      en: "Developed during my role at PT. Integrasindo Multi Kreasi. Calculation flow is summarized for portfolio review without exposing proprietary source code.",
+      id: "Dikembangkan saat bekerja di PT. Integrasindo Multi Kreasi. Alur perhitungan dirangkum untuk portofolio tanpa membuka source code rahasia perusahaan.",
     },
     problem: {
       en: "Whenever new stock arrived at a different supplier price, the system didn't update average item cost. That made profit margins and balance sheets inaccurate.",
@@ -392,9 +472,21 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
     code: "03",
     tabLabel: { en: "Licensing", id: "Lisensi" },
     category: { en: "Product Security", id: "Keamanan Software" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "PT. Integrasindo Multi Kreasi",
+        id: "PT. Integrasindo Multi Kreasi",
+      },
+    },
     title: {
       en: "Proprietary Software Licensing Ecosystem",
       id: "Proprietary Software Licensing Ecosystem",
+    },
+    disclaimer: {
+      en: "Developed during my role at PT. Integrasindo Multi Kreasi. Security algorithms and key formats are intentionally omitted to protect product licensing integrity.",
+      id: "Dikembangkan saat bekerja di PT. Integrasindo Multi Kreasi. Algoritma keamanan dan format kunci disamarkan demi menjaga keamanan lisensi produk.",
     },
     problem: {
       en: "Clients could copy our installer to any PC without paying for extra seats, and our team had no central list of which clients held active licenses.",
@@ -520,9 +612,21 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
     code: "04",
     tabLabel: { en: "Code Protection", id: "Proteksi Kode" },
     category: { en: "Source Code Protection", id: "Proteksi Source Code" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "PT. Integrasindo Multi Kreasi",
+        id: "PT. Integrasindo Multi Kreasi",
+      },
+    },
     title: {
       en: "Custom PHP Obfuscation Engine",
       id: "Custom PHP Obfuscation Engine",
+    },
+    disclaimer: {
+      en: "Developed during my role at PT. Integrasindo Multi Kreasi. Internal transformation rules are summarized without exposing proprietary protection scripts.",
+      id: "Dikembangkan saat bekerja di PT. Integrasindo Multi Kreasi. Aturan transformasi internal dirangkum tanpa membuka script proteksi milik perusahaan.",
     },
     problem: {
       en: "Because the offline desktop installer shipped PHP files directly, anyone who opened the install folder could read and copy our business logic.",
@@ -621,9 +725,21 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
     code: "05",
     tabLabel: { en: "Hybrid Desktop", id: "Desktop Offline" },
     category: { en: "Software Architecture", id: "Packaging Software" },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "PT. Integrasindo Multi Kreasi",
+        id: "PT. Integrasindo Multi Kreasi",
+      },
+    },
     title: {
       en: "Web App → Hybrid Desktop Packaging",
       id: "Web App → Hybrid Desktop Packaging",
+    },
+    disclaimer: {
+      en: "Developed during my role at PT. Integrasindo Multi Kreasi. Packaging architecture is summarized for portfolio review; installers are distributed only to licensed clients.",
+      id: "Dikembangkan saat bekerja di PT. Integrasindo Multi Kreasi. Arsitektur packaging dirangkum untuk portofolio; file installer hanya didistribusikan ke klien berlisensi.",
     },
     problem: {
       en: "Many retail clients had unstable internet and needed our Laravel web app to work fully offline, with a simple next-next Windows installer instead of manual server setup.",
@@ -729,6 +845,10 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
     code: "06",
     tabLabel: { en: "SIBKAT GIS", id: "SIBKAT GIS" },
     category: { en: "GovTech Concept · GIS Demo", id: "Konsep GovTech · Demo GIS" },
+    experienceRef: {
+      isWork: false,
+      label: { en: "Personal Demo", id: "Demo Mandiri" },
+    },
     title: {
       en: "SIBKAT Cianjur — Regional Asset GIS & Public Aspiration Platform",
       id: "SIBKAT Cianjur — Sistem Informasi Aset Daerah & Aspirasi Publik",
@@ -875,6 +995,10 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       en: "Sports Data & Full-Stack Modernization",
       id: "Data Olahraga & Modernisasi Full-Stack",
     },
+    experienceRef: {
+      isWork: false,
+      label: { en: "Personal Project", id: "Proyek Mandiri" },
+    },
     title: {
       en: "Footballnesia — Global Football Stats & Visual Formations Portal",
       id: "Footballnesia — Portal Statistik Sepak Bola & Formasi Visual",
@@ -884,6 +1008,10 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       id: "Modernisasi Full-Stack · Live di Vercel",
     },
     liveUrl: "https://football-stats-cdhs.vercel.app/",
+    disclaimer: {
+      en: "Personal portfolio project modernized from a 2021 build. Match and player statistics are synced from public feeds for demonstration only — not affiliated with any official football league or club.",
+      id: "Proyek portofolio pribadi hasil modernisasi web lama (2021 → 2026). Data laga dan statistik pemain diambil dari feed publik untuk demo saja — bukan situs resmi liga atau klub mana pun.",
+    },
     problem: {
       en: "My old 2021 college football website used plain PHP with separate login tables, unencrypted passwords, and static HTML pages. It had no real way to pull live matches, formations, or player stats across leagues.",
       id: "Website sepak bola lama buatan saya tahun 2021 masih pakai PHP biasa dengan tabel login terpisah, password belum di-hash, dan halaman statis. Belum ada cara untuk menarik jadwal laga, formasi, atau statistik pemain lintas liga.",
@@ -1024,6 +1152,14 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
       en: "Toll Corridor GIS & Legacy Modernization",
       id: "GIS Koridor Tol & Modernisasi Legacy",
     },
+    experienceRef: {
+      isWork: true,
+      path: "/experience",
+      label: {
+        en: "PT Jasamarga Related Business (2022 → 2026)",
+        id: "PT Jasamarga Related Business (2022 → 2026)",
+      },
+    },
     title: {
       en: "Website Iklan JMRB — Tol Purbaleunyi Ad Booking & Roadside Simulator",
       id: "Website Iklan JMRB — Portal Iklan Tol Purbaleunyi & Simulator Lokasi",
@@ -1034,8 +1170,8 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
     },
     liveUrl: "https://website-iklan-jmrb.vercel.app/",
     disclaimer: {
-      en: "Modernized portfolio demo rebuilt from my 2022 JMRB internship project, running on Neon Postgres with seeded demo data (not the live corporate portal).",
-      id: "Demo portofolio hasil modernisasi proyek magang JMRB 2022, berjalan di Neon Postgres dengan data demo (bukan portal resmi produksi perusahaan).",
+      en: "Built from my 2022 internship project and updated in 2026 as a portfolio prototype with demo data — not an official system, not used by JMRB, and unrelated to JMRB's current live systems.",
+      id: "Proyek lama tahun 2022 yang diperbarui ulang di tahun 2026 — dibuat sebagai prototipe portofolio dengan data demo, bukan sistem resmi, belum/tidak digunakan oleh JMRB, dan tidak ada sangkut pautnya dengan web JMRB sekarang.",
     },
     problem: {
       en: "My 2022 internship project was stuck on Laravel 9 with bloated controllers, inline styles, separate login pages for admins and tenants, and plain text inputs for highway zones and KM markers with no map check.",

@@ -376,8 +376,8 @@ export const RESUME_DATA = {
       urlLabel: "website-iklan-jmrb.vercel.app",
       stack: "Laravel 13.48, PHP 8.3, Vite 8.4, Bootstrap 5.3, Yajra DataTables v13, Leaflet + OSRM, Neon Postgres, Vercel PHP",
       summary: {
-        en: "Modernized 2022 JMRB internship project from Laravel 9 to Laravel 13.48 with 6 Service classes, 24 B-Tree DB indexes, highway-snapped Leaflet + OSRM Tol Purbaleunyi maps (88.5 km, 40 m roadside proximity simulator), dual collapsible Admin/Tenant panels, monthly Survey Calendar, Chat/Forum, unified auto-guard auth, and dynamic DB SMTP — live on Vercel + Neon Postgres.",
-        id: "Modernisasi proyek magang JMRB 2022 dari Laravel 9 ke Laravel 13.48 dengan 6 kelas Service, 24 indeks B-Tree, peta Leaflet + OSRM koridor Tol Purbaleunyi (88,5 km, simulator jarak 40 m), panel ganda Admin/Tenant, Kalender Survei, Chat/Forum, login terpadu auto-guard, dan SMTP dinamis — live di Vercel + Neon Postgres.",
+        en: "My 2022 internship project modernized in 2026 (Laravel 9 to 13.48) as a portfolio prototype with demo data — not an official system, not used by JMRB, and unrelated to JMRB's current live site: features 6 Service classes, 24 B-Tree DB indexes, highway-snapped Leaflet + OSRM Tol Purbaleunyi maps (88.5 km, 40 m roadside simulator), dual Admin/Tenant panels, Survey Calendar, Chat/Forum, unified auth, and dynamic DB SMTP on Vercel + Neon Postgres.",
+        id: "Proyek magang 2022 yang diperbarui ulang di 2026 (Laravel 9 ke 13.48) — dibuat sebagai prototipe portofolio dengan data demo, bukan sistem resmi, belum/tidak digunakan oleh JMRB, dan tidak ada sangkut pautnya dengan web JMRB sekarang: mencakup 6 kelas Service, 24 indeks B-Tree, peta Leaflet + OSRM Tol Purbaleunyi (88,5 km, simulator 40 m), panel Admin/Tenant, Kalender Survei, Chat/Forum, login terpadu, dan SMTP dinamis di Vercel + Neon Postgres.",
       } satisfies LocalizedText,
     },
     {
