@@ -63,16 +63,16 @@ export const RESUME_DATA = {
     {
       label: { en: "Frameworks", id: "Framework" },
       items:
-        "Laravel (5.8–13), Livewire 3, Inertia.js, React 19, Alpine.js, Tailwind CSS 4, Bootstrap",
+        "Laravel (5.8–13), Livewire 3, Inertia.js, React 19, Three.js / R3F, Fabric.js, Zustand, Alpine.js, Tailwind CSS 4, Bootstrap",
     },
     {
       label: { en: "Tools", id: "Tools" },
       items:
-        "Git/GitHub, Sourcetree, VS Code, Laragon, Postman, Vercel, PHPUnit, PHPExeDesktop, InnoSetup",
+        "Git/GitHub, Sourcetree, VS Code, Vite 8, Laragon, Postman, Vercel, PHPUnit, Vitest, PHPExeDesktop, InnoSetup",
     },
     {
       label: { en: "Data & BI", id: "Data & BI" },
-      items: "MySQL, PostgreSQL (Neon), SQLite, Pentaho, Tableau",
+      items: "MySQL, PostgreSQL (Neon), SQLite, IndexedDB, Pentaho, Tableau",
     },
     {
       label: { en: "Design", id: "Desain" },
@@ -374,6 +374,16 @@ export const RESUME_DATA = {
     },
   ] as ResumeExperienceEntry[],
   featuredProjects: [
+    {
+      name: "MerchStudio — Client-Side 2D/3D Apparel & Merch Design Simulator",
+      url: "https://merch-studio-one.vercel.app/",
+      urlLabel: "merch-studio-one.vercel.app",
+      stack: "React 19, Vite 8, TypeScript, Fabric.js v7, Three.js / React Three Fiber, Zustand, IndexedDB, Tailwind CSS 4, Vitest",
+      summary: {
+        en: "Zero-backend browser apparel studio supporting 6 garments (front & back), draggable multi-zone print areas, curved typography (18 fonts), client-side BFS flood-fill background removal, real-time On-Model photo try-on, hollow 360° 3D garment meshes with .webm video capture, live print-DPI & WCAG ink-contrast QA, hybrid localStorage + IndexedDB storage with orphan GC, and 2x Mockup PNG / 3x DTG PNG / Vector SVG exports.",
+        id: "Studio desain apparel 100% di browser tanpa backend untuk 6 produk (depan & belakang): dilengkapi zona cetak multi-area fleksibel, teks melengkung (18 font), hapus background 1 klik (BFS flood-fill), try-on foto model, preview 3D 360° berongga + rekam video .webm, cek kualitas DPI & kontras tinta WCAG, penyimpanan localStorage + IndexedDB dengan pembersih aset otomatis, serta ekspor Mockup 2x, PNG DTG 3x, dan Vector SVG.",
+      } satisfies LocalizedText,
+    },
     {
       name: "SmartPOS Hybrid — Retail & PPOB Agency Cashier (Demo)",
       url: "https://kelontong-wandi.vercel.app/",

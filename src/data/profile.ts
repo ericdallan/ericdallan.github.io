@@ -76,8 +76,8 @@ export const PROFILE_FACTS: ProfileFact[] = [
   {
     label: { en: "Portfolio Scope", id: "Isi Portofolio" },
     value: {
-      en: "15 Case Studies · 8 Demos & Sites",
-      id: "15 Studi Kasus · 8 Demo & Situs",
+      en: "16 Case Studies · 9 Demos & Sites",
+      id: "16 Studi Kasus · 9 Demo & Situs",
     },
   },
 ]
@@ -97,10 +97,10 @@ export const QUICK_ENTRIES: QuickEntry[] = [
   {
     path: "/commercial",
     title: { en: "Projects & Demos", id: "Proyek & Demo" },
-    count: { en: "8 Demos + 10", id: "8 Demo + 10" },
+    count: { en: "9 Demos + 11", id: "9 Demo + 11" },
     description: {
-      en: "Try 8 live demos & product sites (SmartPOS Hybrid, Family Finance, Website Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS, Company Profile) plus 10 case studies.",
-      id: "Coba langsung 8 demo aplikasi & situs produk (SmartPOS Hybrid, Keuangan Keluarga, Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS, Company Profile) beserta 10 studi kasus.",
+      en: "Try 9 live demos & product sites (MerchStudio 3D, SmartPOS Hybrid, Family Finance, Website Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS, Company Profile) plus 11 case studies.",
+      id: "Coba langsung 9 demo aplikasi & situs produk (MerchStudio 3D, SmartPOS Hybrid, Keuangan Keluarga, Iklan JMRB, Footballnesia, SIBKAT Cianjur, inni Akun Digi, inni POS, Company Profile) beserta 11 studi kasus.",
     },
     actionLabel: { en: "Open Projects & Demos", id: "Buka Proyek & Demo" },
     icon: FolderKanbanIcon,
@@ -227,8 +227,8 @@ export const UI_COPY = {
       id: "Buka halaman, studi kasus, demo, atau ubah preferensi dengan cepat.",
     },
     placeholder: {
-      en: "Search pages, case studies (E1–E5, 01–10), demos, or actions…",
-      id: "Cari halaman, studi kasus (E1–E5, 01–10), demo, atau aksi…",
+      en: "Search pages, case studies (E1–E5, 01–11), demos, or actions…",
+      id: "Cari halaman, studi kasus (E1–E5, 01–11), demo, atau aksi…",
     },
     empty: { en: "No matching results.", id: "Tidak ada hasil yang cocok." },
     groups: {
@@ -355,16 +355,16 @@ export const UI_COPY = {
   commercialPage: {
     title: { en: "Live Demos & Case Studies", id: "Demo Langsung & Studi Kasus" },
     subtitle: {
-      en: "Try my live web apps and commercial products, or read how the backend works across 10 case studies.",
-      id: "Coba langsung aplikasi web dan produk komersial yang saya bangun, atau baca cara kerjanya di 10 studi kasus.",
+      en: "Try my live web apps and commercial products, or read how they work across 11 case studies.",
+      id: "Coba langsung aplikasi web dan produk komersial yang saya bangun, atau baca cara kerjanya di 11 studi kasus.",
     },
     demosTab: { en: "Live Demos & Products", id: "Demo & Produk" },
     casesTab: { en: "Case Studies", id: "Studi Kasus" },
     casesCallout: {
-      en: "Curious how these apps work under the hood? Read all 10 case studies covering hybrid POS, approval locking, maps, data sync, inventory math, and licensing.",
-      id: "Penasaran gimana cara kerja di balik layar? Baca 10 studi kasus mulai dari kasir hybrid, approval locking, peta, sinkronisasi data, hitung stok, sampai lisensi.",
+      en: "Curious how these apps work under the hood? Read all 11 case studies covering 2D/3D browser graphics, hybrid POS, approval locking, maps, data sync, inventory math, and licensing.",
+      id: "Penasaran gimana cara kerja di balik layar? Baca 11 studi kasus mulai dari studio desain 2D/3D, kasir hybrid, approval locking, peta, sinkronisasi data, hitung stok, sampai lisensi.",
     },
-    inspectCases: { en: "Open 10 case studies", id: "Buka 10 studi kasus" },
+    inspectCases: { en: "Open 11 case studies", id: "Buka 11 studi kasus" },
   },
   analystPage: {
     title: { en: "System Analyst Portfolio", id: "Portofolio Analis Sistem" },

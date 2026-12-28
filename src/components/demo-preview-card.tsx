@@ -31,6 +31,77 @@ function BrowserChrome({
   )
 }
 
+function MerchStudioVisual() {
+  return (
+    <div className="grid size-full grid-cols-12 gap-1.5">
+      {/* Mini Garment Silhouette + Print Zone + 360° 3D Badge */}
+      <div className="relative col-span-8 flex items-center justify-center overflow-hidden rounded border border-brand-border/70 bg-muted/35 p-1">
+        <svg
+          viewBox="0 0 160 100"
+          className="size-full"
+          fill="none"
+          aria-hidden="true"
+        >
+          {/* Tee silhouette */}
+          <path
+            d="M56 14 C64 22, 96 22, 104 14 L132 28 L122 48 L108 42 L108 88 L52 88 L52 42 L38 48 L28 28 Z"
+            className="fill-card stroke-brand/80"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          {/* Dashed print zone */}
+          <rect
+            x="64"
+            y="32"
+            width="32"
+            height="36"
+            rx="2"
+            className="fill-brand/15 stroke-brand"
+            strokeWidth="1.2"
+            strokeDasharray="3 2"
+          />
+          {/* Curved arch graphic inside print zone */}
+          <path
+            d="M69 47 Q80 38 91 47"
+            className="stroke-brand"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <circle cx="80" cy="56" r="4.5" className="fill-brand/70" />
+        </svg>
+        <span className="absolute top-1 left-1 rounded bg-background/90 px-1 py-0.5 font-mono text-[7px] font-semibold text-brand">
+          360° 3D
+        </span>
+        <span className="absolute right-1 bottom-1 rounded bg-background/90 px-1 py-0.5 font-mono text-[7px] font-medium text-foreground">
+          300 DPI ✓
+        </span>
+      </div>
+
+      {/* Studio KPI Tiles */}
+      <div className="col-span-4 flex flex-col justify-between gap-1">
+        <div className="rounded border border-brand-border/60 bg-brand-soft/40 px-1.5 py-1">
+          <div className="font-mono text-[7px] text-brand">ENGINE</div>
+          <div className="font-mono text-[8.5px] font-bold text-foreground">
+            Three·Fabric
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">GARMENTS</div>
+          <div className="font-mono text-[9px] font-semibold text-foreground">
+            6 + Try-On
+          </div>
+        </div>
+        <div className="rounded border border-border/80 bg-card px-1.5 py-1">
+          <div className="font-mono text-[7px] text-muted-foreground">EXPORT</div>
+          <div className="font-mono text-[8.5px] font-semibold text-brand">
+            3× PNG · SVG
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function SmartPosHybridVisual() {
   return (
     <div className="grid size-full grid-cols-12 gap-1.5">
@@ -439,7 +510,9 @@ export function DemoPreviewCard({
   return (
     <div className={cn("w-full shrink-0 md:w-56 lg:w-64", className)}>
       <BrowserChrome urlLabel={urlLabel}>
-        {demoId === "smartpos-hybrid" ? (
+        {demoId === "merch-studio" ? (
+          <MerchStudioVisual />
+        ) : demoId === "smartpos-hybrid" ? (
           <SmartPosHybridVisual />
         ) : demoId === "sistem-keuangan-keluarga" ? (
           <FamilyFinanceVisual />

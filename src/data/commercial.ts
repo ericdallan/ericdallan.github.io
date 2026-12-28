@@ -2,6 +2,53 @@ import type { CaseStudy, LiveDemoItem } from "@/types/portfolio"
 
 export const LIVE_DEMOS: LiveDemoItem[] = [
   {
+    id: "merch-studio",
+    tag: {
+      en: "2D/3D Studio · Three.js",
+      id: "Studio 2D/3D · Three.js",
+    },
+    experienceRef: {
+      isWork: false,
+      label: { en: "Personal Project", id: "Proyek Mandiri" },
+    },
+    title: {
+      en: "MerchStudio — 2D/3D Apparel & Merch Design Simulator",
+      id: "MerchStudio — Simulator Desain Apparel & Merch 2D/3D",
+    },
+    description: {
+      en: "Browser-based custom apparel studio built with React 19, Fabric.js v7, and Three.js. Design across 6 garments (front & back) with custom print zones, curved text, 1-click background removal, On-Model photo try-on, 360° 3D spin + video capture, and print-ready PNG/SVG exports.",
+      id: "Studio desain baju & merchandise di browser berbasis React 19, Fabric.js v7, dan Three.js. Dukung 6 jenis produk (depan & belakang) dengan zona cetak fleksibel, teks melengkung, hapus background 1 klik, try-on foto model, putar 3D 360° + rekam video, serta ekspor PNG/SVG siap cetak.",
+    },
+    disclaimer: {
+      en: "Note: Independent portfolio project running 100% client-side in your browser (localStorage + IndexedDB). No server upload required; projects stay saved on your own device.",
+      id: "Catatan: Proyek portofolio mandiri yang berjalan 100% di browser (localStorage + IndexedDB) tanpa backend. Gambar dan proyek tersimpan langsung di perangkat pengguna.",
+    },
+    features: {
+      en: [
+        "6 Garments (Front/Back)",
+        "360° 3D + Video Capture",
+        "On-Model Lookbook Try-On",
+        "1-Click BG Removal",
+        "Print DPI & Contrast QA",
+        "3x DTG PNG & Vector SVG",
+      ],
+      id: [
+        "6 Produk (Depan/Belakang)",
+        "Putar 3D 360° + Rekam Video",
+        "Try-On Foto Model",
+        "Hapus Background 1 Klik",
+        "Cek DPI & Kontras Cetak",
+        "Ekspor 3x PNG & Vector SVG",
+      ],
+    },
+    href: "https://merch-studio-one.vercel.app/",
+    urlLabel: {
+      en: "merch-studio-one.vercel.app",
+      id: "merch-studio-one.vercel.app",
+    },
+    ctaLabel: { en: "Open live demo", id: "Buka demo langsung" },
+  },
+  {
     id: "smartpos-hybrid",
     tag: { en: "Retail + PPOB · Laravel 13", id: "Retail + PPOB · Laravel 13" },
     experienceRef: {
@@ -1718,6 +1765,160 @@ export const COMMERCIAL_CASES: CaseStudy[] = [
         label: {
           en: "Owner, Admin & Cashier role-based access",
           id: "Hak akses terpisah Owner, Admin & Kasir",
+        },
+      },
+    ],
+  },
+  {
+    slug: "merch-studio",
+    code: "11",
+    tabLabel: { en: "MerchStudio 3D", id: "MerchStudio 3D" },
+    category: {
+      en: "2D/3D Web Graphics & Client-Side Studio",
+      id: "Editor Grafis 2D/3D & Studio Berbasis Browser",
+    },
+    experienceRef: {
+      isWork: false,
+      label: { en: "Personal Project", id: "Proyek Mandiri" },
+    },
+    title: {
+      en: "MerchStudio — Client-Side 2D/3D Apparel Design & Print QA Simulator",
+      id: "MerchStudio — Simulator Desain Apparel 2D/3D & Cek Kualitas Cetak",
+    },
+    scopeBadge: {
+      en: "React 19 · Fabric.js v7 · Three.js · Zero Backend",
+      id: "React 19 · Fabric.js v7 · Three.js · Tanpa Backend",
+    },
+    liveUrl: "https://merch-studio-one.vercel.app/",
+    disclaimer: {
+      en: "Independent portfolio project deployed on Vercel. Runs 100% client-side using browser Canvas, WebGL, localStorage, and IndexedDB with no external backend.",
+      id: "Proyek portofolio mandiri yang di-deploy di Vercel. Berjalan 100% di sisi browser menggunakan Canvas, WebGL, localStorage, dan IndexedDB tanpa server backend.",
+    },
+    problem: {
+      en: "Most online t-shirt customizers either depend on paid backend APIs just to remove image backgrounds and save drafts, or show flat 2D mockups without warning users when low-resolution artwork or low-contrast ink colors will turn out blurry on real fabric.",
+      id: "Kebanyakan aplikasi desain baju online butuh server backend berbayar hanya untuk hapus background gambar dan simpan draf, atau cuma menampilkan gambar 2D datar tanpa memberi tahu kalau resolusi gambar pecah atau warna tinta terlalu mirip dengan warna kain.",
+    },
+    built: {
+      en: "Built a pure browser apparel studio with React 19, Fabric.js v7, Three.js (React Three Fiber), and Zustand. Users can design across 6 garments (front & back), customize print zones, curve text across 18 fonts, knock out solid image backgrounds in 1 click, preview artwork on studio model photos or hollow 360° 3D meshes (with .webm video recording), check live DPI and WCAG ink contrast, and export 2x mockups, 3x DTG transparent PNGs, or vector SVGs.",
+      id: "Saya membangun studio desain apparel murni di browser memakai React 19, Fabric.js v7, Three.js (React Three Fiber), dan Zustand. Pengguna bisa mendesain di 6 jenis produk (depan & belakang), mengatur ukuran zona cetak, membuat teks melengkung dengan 18 font, menghapus background gambar dalam 1 klik, melihat hasil di foto model maupun objek 3D 360° berongga (lengkap dengan rekam video .webm), mengecek skor DPI serta kontras warna tinta, lalu mengekspor mockup 2x, PNG transparan 3x siap cetak DTG, atau Vector SVG.",
+    },
+    flowHeading: {
+      en: "2D Stage, Hybrid Browser Storage & 3D Export Pipeline",
+      id: "Alur Kanvas 2D, Penyimpanan Browser & Pipeline 3D",
+    },
+    flows: [
+      {
+        label: {
+          en: "Canvas, QA & Hybrid Persistence",
+          id: "Kanvas, Cek Cetak & Penyimpanan Lokal",
+        },
+        steps: {
+          en: [
+            "Fabric.js Multi-Zone Stage",
+            "1-Click BFS BG Removal & DPI/WCAG QA",
+            "Zustand JSON (localStorage)",
+            "WebP Blobs + Auto GC (IndexedDB)",
+          ],
+          id: [
+            "Kanvas Multi-Zona Fabric.js",
+            "Hapus BG 1 Klik & Cek DPI/Kontras",
+            "JSON Ringan (localStorage)",
+            "Blob WebP + Auto GC (IndexedDB)",
+          ],
+        },
+      },
+      {
+        label: {
+          en: "3D Inflation & Production Output",
+          id: "Pembentukan Mesh 3D & Ekspor Produksi",
+        },
+        steps: {
+          en: [
+            "2D SVG Silhouette Mask",
+            "Hollow 3D Garment Mesh + Bump Weave",
+            "On-Model Try-On / 360° .webm Capture",
+            "2x Mockup, 3x DTG PNG & Vector SVG",
+          ],
+          id: [
+            "Masking Siluet SVG 2D",
+            "Mesh 3D Baju Berongga + Tekstur Kain",
+            "Try-On Model / Rekam Video 360° .webm",
+            "Mockup 2x, PNG Cetak 3x & Vector SVG",
+          ],
+        },
+      },
+    ],
+    extraSection: {
+      label: { en: "Key Capabilities", id: "Fitur Utama" },
+      items: {
+        en: [
+          "6 Garments (Tee, Long Sleeve, Hoodie, Crewneck, Tank, Tote) + 14 Dyes",
+          "Preset & Custom Draggable Print Zones with Per-Zone Clipping",
+          "18 Google Fonts, Curved Arch Text (-100° to +100°) & Vector Stickers",
+          "Client-Side Border-Seeded BFS Background Removal with Edge Feathering",
+          "Live Physical Print DPI & WCAG 2.1 Ink-to-Fabric Contrast Warnings",
+          "On-Model Front/Back Lookbook Try-On + Hollow 360° 3D Mesh & .webm Export",
+          "40-Step Per-Side Undo/Redo + Multi-Project Gallery with IndexedDB GC",
+          "2x Studio Mockup PNG, 3x High-DPI DTG PNG & Embedded-Font Vector SVG",
+        ],
+        id: [
+          "6 Produk (Kaos, Lengan Panjang, Hoodie, Crewneck, Tank, Tote) + 14 Warna",
+          "Zona Cetak Preset & Custom yang Bisa Digeser/Diubah Ukurannya",
+          "18 Google Fonts, Teks Melengkung (-100° s/d +100°) & Stiker Vektor",
+          "Hapus Background Otomatis di Browser (BFS Flood-Fill) Tanpa Merusak Isi Logo",
+          "Peringatan Real-Time Resolusi Cetak (DPI) & Kontras Tinta terhadap Kain",
+          "Try-On Foto Model Depan/Belakang + Preview 3D 360° Berongga & Rekam .webm",
+          "Undo/Redo 40 Langkah per Sisi + Galeri Multi-Proyek dengan Pembersih IndexedDB",
+          "Ekspor Mockup Studio 2x, PNG Transparan 3x (DTG) & Vector SVG siap Sablon",
+        ],
+      },
+    },
+    challenge: {
+      en: "Storing high-res uploaded artwork directly in localStorage quickly hits the browser's 5 MB quota, while naively extruding 2D garment SVGs into 3D pinches collar, cuff, and hem holes flat shut. I split persistence so lightweight Fabric JSON stays in localStorage while >2 MB images compress to WebP blobs in IndexedDB (with automatic orphan garbage collection on project delete), and wrote a custom silhouette mask inflator that preserves open 3D collar, sleeve, hem, and tote-bag openings.",
+      id: "Menyimpan gambar resolusi tinggi langsung di localStorage cepat menabrak batas kuota 5 MB browser, sedangkan mengubah siluet SVG baju 2D ke 3D secara polos membuat lubang kerah, lengan, dan bawah baju tertutup rapat. Solusinya, saya pisahkan JSON kanvas yang ringan di localStorage dan menyimpan file gambar sebagai Blob WebP terkompresi di IndexedDB (lengkap dengan pembersih otomatis aset tak terpakai saat proyek dihapus), serta menulis pembentuk mesh 3D khusus yang menjaga lubang kerah, lengan, bawah baju, dan mulut tote bag tetap terbuka alami.",
+    },
+    stack: {
+      en: [
+        "React 19 & TypeScript",
+        "Vite 8 (Rolldown Code-Split)",
+        "Fabric.js v7 (2D Canvas)",
+        "Three.js & React Three Fiber",
+        "Zustand (40-Step Undo/Redo)",
+        "IndexedDB (idb-keyval + GC)",
+        "Tailwind CSS v4",
+        "Vitest (9 Unit Tests)",
+      ],
+      id: [
+        "React 19 & TypeScript",
+        "Vite 8 (Rolldown Code-Split)",
+        "Fabric.js v7 (Kanvas 2D)",
+        "Three.js & React Three Fiber",
+        "Zustand (Undo/Redo 40 Langkah)",
+        "IndexedDB (idb-keyval + GC)",
+        "Tailwind CSS v4",
+        "Vitest (9 Unit Tests)",
+      ],
+    },
+    metrics: [
+      {
+        value: { en: "6 Garments", id: "6 Produk" },
+        label: {
+          en: "Front/Back 2D, On-Model lookbook & 360° 3D",
+          id: "Editor 2D Depan/Belakang, Try-On Model & 3D 360°",
+        },
+      },
+      {
+        value: { en: "3 Exports", id: "3 Ekspor" },
+        label: {
+          en: "2x Mockup PNG, 3x DTG PNG & Vector SVG",
+          id: "Mockup 2x, PNG Cetak DTG 3x & Vector SVG",
+        },
+      },
+      {
+        value: { en: "0 Backend", id: "0 Backend" },
+        label: {
+          en: "100% browser Canvas, WebGL & IndexedDB GC",
+          id: "100% berjalan di browser dengan IndexedDB GC",
         },
       },
     ],
