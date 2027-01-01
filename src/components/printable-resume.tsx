@@ -16,7 +16,7 @@ export function PrintableResume() {
   return (
     <article
       aria-label="Curriculum Vitae"
-      className="hidden bg-white text-[9.6pt] leading-[1.36] text-[#111827] print:block"
+      className="hidden box-border bg-white px-[16mm] text-[9.6pt] leading-[1.36] text-[#111827] print:block"
     >
       <header className="mb-3 text-center">
         <h1 className="text-[19pt] leading-tight font-bold tracking-[-0.01em] text-[#09090b]">

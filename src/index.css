@@ -196,7 +196,7 @@
 
 @page {
   size: A4;
-  margin: 15mm 20mm;
+  margin: 15mm 4mm;
 }
 
 @media print {
